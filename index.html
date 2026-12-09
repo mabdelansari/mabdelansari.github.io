@@ -163,7 +163,7 @@ h1,h2{font-weight:600;font-stretch:80%;letter-spacing:-.03em;line-height:.98}
   .nmsvg path{fill:none;stroke-linejoin:miter}
   .nmsvg .b{stroke:var(--muted);stroke-width:28;animation:nmflash 9s linear 1.2s infinite}
   /* cuando el haz termina la última letra, todo el contorno se ilumina un instante */
-  @keyframes nmflash{0%,77%{stroke:var(--muted);filter:none}83%,88%{stroke:light-dark(#6B49F2,#D6CBFF);filter:drop-shadow(0 0 3px light-dark(#512BD4,#8F6BFF)) drop-shadow(0 0 10px light-dark(#512BD4,#7C62FF))}97%,100%{stroke:var(--muted);filter:none}}
+  @keyframes nmflash{0%,77%{stroke:var(--muted);filter:none}83%,88%{stroke:light-dark(#4A22D0,#D6CBFF);stroke-width:40;filter:drop-shadow(0 0 3px light-dark(#512BD4,#8F6BFF)) drop-shadow(0 0 10px light-dark(#7C62FF,#7C62FF))}97%,100%{stroke:var(--muted);filter:none}}
   .nmsvg .l{stroke:light-dark(#6B49F2,#D6CBFF);stroke-width:34;filter:drop-shadow(0 0 3px light-dark(#512BD4,#8F6BFF)) drop-shadow(0 0 9px light-dark(#512BD4,#7C62FF));stroke-dasharray:.2 2;stroke-dashoffset:.2;animation:nmtrace 9s linear infinite;animation-delay:calc(1.2s + var(--i)*.9s)}
   @keyframes nmtrace{0%{stroke-dashoffset:.2}19%,100%{stroke-dashoffset:-1}}
   @media (prefers-reduced-motion:reduce){.nmsvg .l{display:none}.nmsvg .b{animation:none}}
@@ -1905,12 +1905,12 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
           put(val, L()[val.dataset.k] || '', 0); put(pt, rq.dataset.path, 0);
           await waitVisible(); if (my !== token) return;
           await sleep(450); if (my !== token) return;
-          if (!await type(pt, () => rq.dataset.path, 28, my)) return;
+          if (!await type(pt, () => rq.dataset.path, 48, my)) return;
           rq.dataset.ph = '1'; await sleep(650); if (my !== token) return;
           rq.dataset.ph = '2'; await sleep(350); if (my !== token) return;
           for (const p of parts) {
             p.classList.add('on');
-            if (p.contains(val)) { if (!await type(val, () => L()[val.dataset.k] || '', 16, my)) return; await sleep(200); }
+            if (p.contains(val)) { if (!await type(val, () => L()[val.dataset.k] || '', 30, my)) return; await sleep(200); }
             else await sleep(220);
             if (my !== token) return;
           }
