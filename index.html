@@ -444,8 +444,22 @@ dl div:not(.lg) dd{margin-top:4px;text-wrap:balance;font-size:clamp(20px,min(1.7
   .about > .facts{grid-template-columns:minmax(0,1fr);align-self:center;margin:0}
   .about > .facts div{border-left:0;padding-left:0}
   .about > .facts div + div{border-top:1px solid var(--line)}
-  #idiomas .me{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(32px,5vw,96px)}
+  .fm{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,72px);align-items:start}
 }
+.fm{display:grid;gap:36px}
+.fcol > .cl{margin-bottom:10px}
+#formacion .tl.edu{margin-top:2px}
+#formacion .creds{grid-template-columns:minmax(0,1fr);row-gap:0}
+#formacion .creds::before{display:none}
+#formacion .creds .cl{margin-bottom:10px}
+#formacion .md{grid-row:auto;grid-template-columns:44px minmax(0,1fr);justify-items:start;align-items:center;column-gap:14px;row-gap:2px;text-align:left;padding:9px 0}
+#formacion .md .mc{grid-row:1 / span 2;width:44px;height:44px;padding:8px}
+#formacion .md strong,#formacion .md > span:last-child{grid-column:2;margin:0}
+#formacion .md strong{font-size:14.5px}
+#formacion .md > span:last-child{justify-content:flex-start;font-size:13px}
+#formacion .langviz{grid-template-columns:minmax(0,1fr);justify-items:center;gap:18px}
+#formacion .lgd{width:100%}
+#formacion .rings{width:clamp(130px,min(13vw,22vh),190px)}
 .tj.ms{padding-block:8px;cursor:default}
 .tj.ms .dot{width:12px;height:12px;margin:4px 0 0 4px;border-width:2px;border-color:var(--line)}
 .tj.ms strong{font-size:15px;font-stretch:100%;color:var(--muted)}
@@ -758,7 +772,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   html,body{height:auto;overflow:visible}
   .app{display:block;height:auto;overflow:clip}
   .app::before{position:fixed}
-  .top{position:sticky;top:0;z-index:3}
+  .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent)}
   .stage{overflow:visible}
   .track{display:block;height:auto;transform:none;transition:none}
   .slide{height:auto;overflow:visible;scroll-margin-top:64px}
@@ -777,7 +791,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   .tj:not(.ms) .co::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .35s var(--ease)}
   .tj[aria-pressed=true] .co::after{transform:rotate(225deg)}
   .tl .tj:not(.ms){padding-bottom:12px}
-  .sheet:not([hidden]){position:fixed}
+  .sheet:not([hidden]){position:fixed;z-index:4}
 }
 
 /* inicio en móvil */
@@ -856,7 +870,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
       <a class="tab" href="#inicio" data-k="t.inicio">Inicio</a>
       <a class="tab" href="#sobre-mi" data-k="t.sobre">Sobre mí</a>
       <a class="tab" href="#experiencia" data-k="t.xp">Experiencia</a>
-      <a class="tab" href="#idiomas" data-k="t.cred">Credenciales</a>
+      <a class="tab" href="#formacion" data-k="edu">Formación</a>
       <a class="tab" href="#habilidades" data-k="t.sk">Habilidades</a>
       <a class="tab" href="#proyectos" data-k="t.pj">Proyectos</a>
       <a class="tab" href="#contacto" data-k="t.ct">Contacto</a>
@@ -879,7 +893,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
       <a class="sn" href="#inicio"><svg class="ui" aria-hidden="true"><use href="#i-arrow"/></svg><span data-k="t.inicio">Inicio</span></a>
       <a class="sn" href="#sobre-mi"><svg class="ui" aria-hidden="true"><use href="#i-arrow"/></svg><span data-k="t.sobre">Sobre mí</span></a>
       <a class="sn" href="#experiencia"><svg class="ui" aria-hidden="true"><use href="#i-arrow"/></svg><span data-k="t.xp">Experiencia</span></a>
-      <a class="sn" href="#idiomas"><svg class="ui" aria-hidden="true"><use href="#i-arrow"/></svg><span data-k="t.cred">Credenciales</span></a>
+      <a class="sn" href="#formacion"><svg class="ui" aria-hidden="true"><use href="#i-arrow"/></svg><span data-k="edu">Formación</span></a>
       <a class="sn" href="#habilidades"><svg class="ui" aria-hidden="true"><use href="#i-arrow"/></svg><span data-k="t.sk">Habilidades</span></a>
       <a class="sn" href="#proyectos"><svg class="ui" aria-hidden="true"><use href="#i-arrow"/></svg><span data-k="t.pj">Proyectos</span></a>
       <a class="sn" href="#contacto"><svg class="ui" aria-hidden="true"><use href="#i-arrow"/></svg><span data-k="t.ct">Contacto</span></a>
@@ -935,23 +949,28 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
       <!-- Experiencia -->
       <section class="slide" id="experiencia" aria-labelledby="h-xp"><div class="wrap">
         <div class="xpw">
-          <div class="xpl"><h2 id="h-xp" data-k="t.xp">Experiencia</h2><ol class="tl" id="jobs" aria-label="Recorrido: elige un empleo" data-ka="xpnav"></ol>
-            <h3 class="xedu" data-k="edu">Formación</h3><ol class="tl edu" id="edu"></ol></div>
+          <div class="xpl"><h2 id="h-xp" data-k="t.xp">Experiencia</h2><ol class="tl" id="jobs" aria-label="Recorrido: elige un empleo" data-ka="xpnav"></ol></div>
           <article class="detail" id="detail" aria-live="polite"></article>
         </div>
       </div></section>
 
-      <!-- Idiomas y certificaciones -->
-      <section class="slide" id="idiomas" aria-labelledby="h-cred"><div class="wrap">
-        <div class="sh"><h2 id="h-cred" data-k="t.cred2">Idiomas y certificaciones</h2></div>
-        <div class="me">
-          <div class="langviz" id="langviz"></div>
-          <div class="creds">
+      <!-- Formación: estudios, certificaciones e idiomas -->
+      <section class="slide" id="formacion" aria-labelledby="h-cred"><div class="wrap">
+        <div class="sh"><h2 id="h-cred" data-k="edu">Formación</h2></div>
+        <div class="fm">
+          <div class="fcol">
+            <h3 class="cl"><svg class="ui" aria-hidden="true"><use href="#i-cap"/></svg><span data-k="edu">Formación</span></h3>
+            <ol class="tl edu" id="edu"></ol>
+          </div>
+          <div class="fcol">
+            <div class="creds">
             <h3 class="cl c"><svg class="ui" aria-hidden="true"><use href="#i-award"/></svg><span data-k="certs">Certificaciones</span></h3>
             <a class="md" href="https://learn.microsoft.com/en-us/users/mostafaabdelillahelansari-7255/credentials/d594234a6d2d6ef9" target="_blank" rel="noopener"><span class="mc" aria-hidden="true"><svg viewBox="0 0 23 23"><path fill="#F25022" d="M1 1h10v10H1z"/><path fill="#7FBA00" d="M12 1h10v10H12z"/><path fill="#00A4EF" d="M1 12h10v10H1z"/><path fill="#FFB900" d="M12 12h10v10H12z"/></svg></span><strong>Azure Fundamentals (AZ-900)</strong><span><span data-k="cred.ms">Microsoft, ver credencial</span><svg class="ui go" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
             <a class="md" href="https://www.freecodecamp.org/certification/mostabdel07/foundational-c-sharp-with-microsoft" target="_blank" rel="noopener"><span class="mc" aria-hidden="true"><i class="bm" style="--m:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/freecodecamp.svg);color:#0A0A23"></i></span><strong>Foundational C# with Microsoft</strong><span><span data-k="cred.fcc">freeCodeCamp, ver credencial</span><svg class="ui go" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
             <div class="md"><span class="mc" aria-hidden="true"><img src="img/cambridge.png" alt="" width="56" height="56" loading="lazy"></span><strong>Cambridge First Certificate (B2)</strong><span>Cambridge English</span></div>
+            </div>
           </div>
+          <div class="fcol"><div class="langviz" id="langviz"></div></div>
         </div>
       </div></section>
 
@@ -1026,7 +1045,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
     es: {
       title: 'Mostafa Abdel-illah El Ansari', desc: 'Backend Developer .NET en Barcelona. APIs REST y microservicios con C#, ASP.NET Core y Microsoft Azure.',
       lang: 'Idioma', menu: 'Menú', brand: 'Mostafa Abdel-illah, ir al inicio', nav: 'Secciones', theme: 'Cambiar entre modo claro y oscuro', contact: 'Contactar',
-      't.inicio': 'Inicio', 't.sobre': 'Sobre mí', 't.xp': 'Experiencia', 't.cred': 'Credenciales', 't.cred2': 'Idiomas y certificaciones', 't.sk': 'Habilidades', 't.pj': 'Proyectos', 't.ct': 'Contacto',
+      't.inicio': 'Inicio', 't.sobre': 'Sobre mí', 't.xp': 'Experiencia', 't.sk': 'Habilidades', 't.pj': 'Proyectos', 't.ct': 'Contacto',
       avail: 'Abierto a nuevas oportunidades', role: 'Backend Developer .NET, C# y Azure',
       lead: 'Desarrollo APIs REST y microservicios con C# y ASP.NET Core sobre Microsoft Azure. Más de 3 años construyendo, manteniendo y dando soporte a sistemas en producción.',
       cv: 'Ver CV', photo: 'Foto de Mostafa Abdel-illah El Ansari', 'cap.role': 'Backend Developer en Raona', 'cap.since': 'Desde diciembre de 2023', career: 'Trayectoria',
@@ -1051,7 +1070,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
     ca: {
       title: 'Mostafa Abdel-illah El Ansari', desc: 'Backend Developer .NET a Barcelona. APIs REST i microserveis amb C#, ASP.NET Core i Microsoft Azure.',
       lang: 'Idioma', menu: 'Menú', brand: "Mostafa Abdel-illah, anar a l'inici", nav: 'Seccions', theme: 'Canviar entre mode clar i fosc', contact: 'Contactar',
-      't.inicio': 'Inici', 't.sobre': 'Sobre mi', 't.xp': 'Experiència', 't.cred': 'Credencials', 't.cred2': 'Idiomes i certificacions', 't.sk': 'Habilitats', 't.pj': 'Projectes', 't.ct': 'Contacte',
+      't.inicio': 'Inici', 't.sobre': 'Sobre mi', 't.xp': 'Experiència', 't.sk': 'Habilitats', 't.pj': 'Projectes', 't.ct': 'Contacte',
       avail: 'Obert a noves oportunitats', role: 'Backend Developer .NET, C# i Azure',
       lead: 'Desenvolupo APIs REST i microserveis amb C# i ASP.NET Core sobre Microsoft Azure. Més de 3 anys construint, mantenint i donant suport a sistemes en producció.',
       cv: 'Veure el CV', photo: 'Foto de Mostafa Abdel-illah El Ansari', 'cap.role': 'Backend Developer a Raona', 'cap.since': 'Des de desembre de 2023', career: 'Trajectòria',
@@ -1076,7 +1095,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
     en: {
       title: 'Mostafa Abdel-illah El Ansari', desc: '.NET Backend Developer in Barcelona. REST APIs and microservices with C#, ASP.NET Core and Microsoft Azure.',
       lang: 'Language', menu: 'Menu', brand: 'Mostafa Abdel-illah, go to top', nav: 'Sections', theme: 'Switch between light and dark mode', contact: 'Contact me',
-      't.inicio': 'Home', 't.sobre': 'About', 't.xp': 'Experience', 't.cred': 'Credentials', 't.cred2': 'Languages and certifications', 't.sk': 'Skills', 't.pj': 'Projects', 't.ct': 'Contact',
+      't.inicio': 'Home', 't.sobre': 'About', 't.xp': 'Experience', 't.sk': 'Skills', 't.pj': 'Projects', 't.ct': 'Contact',
       avail: 'Open to new opportunities', role: '.NET Backend Developer, C# and Azure',
       lead: 'I build REST APIs and microservices with C# and ASP.NET Core on Microsoft Azure. Over 3 years building, maintaining and supporting production systems.',
       cv: 'View CV', photo: 'Photo of Mostafa Abdel-illah El Ansari', 'cap.role': 'Backend Developer at Raona', 'cap.since': 'Since December 2023', career: 'Career path',
