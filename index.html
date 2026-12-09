@@ -650,7 +650,8 @@ a.tj.ms:is(:hover,:focus-visible) .tt .ui{color:var(--accent);transform:translat
 .hub{position:relative;z-index:1;display:grid;justify-items:center;align-content:center;padding-block:20px 0}
 /* orbe: una esfera violeta con brillo en el centro; alrededor, la órbita (una pista fina con una estela que gira)
    y las seis tecnologías base sobre ella */
-.sys{position:relative;width:var(--hw);aspect-ratio:1;display:grid;place-items:center;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.sys{position:relative;width:var(--hw);aspect-ratio:1;display:grid;place-items:center;touch-action:pan-y;cursor:grab;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* touch-action:pan-y: el dedo sobre el orbe sigue desplazando la página en vertical; el giro se hace con gestos horizontales (el navegador se queda con los verticales) */
 /* el texto del orbe y de las tecnologías no se selecciona (tampoco al arrastrar para girar) */
 .sys,.sys *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .sys ::selection{background:transparent}
@@ -2028,10 +2029,29 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
   const flowMQ = matchMedia('(max-width:820px)'), flow = () => true;
   // mientras dura el desplazamiento suave hacia una sección, el observador no cambia la sección actual
   // (si no, el indicador rebota por las secciones intermedias)
+  // desplazamiento propio con curva de aceleración y frenado (el suave del navegador es corto y casi lineal); se cancela si la persona toca o usa la rueda
+  let anim = 0;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  function smoothTo(y, done) {
+    cancelAnimationFrame(anim);
+    const y0 = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    y = Math.max(0, Math.min(max, Math.round(y)));
+    const d = y - y0;
+    if (Math.abs(d) < 2 || reduce.matches) { scrollTo({top: y, behavior: 'instant'}); done && done(); return; }
+    const dur = Math.min(1600, Math.max(700, 420 + Math.abs(d) * .42)), t0 = performance.now();
+    const tick = now => {
+      const t = Math.min(1, (now - t0) / dur);
+      scrollTo({top: y0 + d * ease(t), behavior: 'instant'});
+      if (t < 1) anim = requestAnimationFrame(tick); else { anim = 0; done && done(); }
+    };
+    anim = requestAnimationFrame(tick);
+  }
+  const topOf = el => el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
   let navTo = false, navT = 0;
   const navDone = () => { if (!navTo) return; navTo = false; clearTimeout(navT); removeEventListener('scrollend', navDone); syncCur(); };
   // si la persona interviene (rueda o toque) mientras se desplaza solo, se suelta el bloqueo y el indicador vuelve a seguir el scroll
-  ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => { if (navTo) navDone(); }, {passive: true}));
+  ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => { if (ev !== 'keydown') { cancelAnimationFrame(anim); anim = 0; } if (navTo) navDone(); }, {passive: true}));
   // la sección actual es la que cruza la línea del 47% de la pantalla
   function syncCur() {
     if (!flow()) return;
@@ -2051,8 +2071,8 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
     labels();
     if (flow()) {
       if (!opts.silent && (i || !opts.force)) {
-        if (!opts.force) { navTo = true; clearTimeout(navT); navT = setTimeout(navDone, 1600); addEventListener('scrollend', navDone, {once: true}); }
-        slides[i].scrollIntoView({behavior: opts.force ? 'auto' : 'smooth', block: 'start'});
+        if (opts.force) slides[i].scrollIntoView({behavior: 'auto', block: 'start'});
+        else { navTo = true; clearTimeout(navT); navT = setTimeout(navDone, 2500); smoothTo(topOf(slides[i]), navDone); }
       }
     }
     else slides[i].scrollTop = 0;
@@ -2068,7 +2088,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
       go(ids.indexOf(st.dataset.go), {again: true});
       // en móvil el detalle queda debajo del recorrido / del índice: se desplaza hasta él
       const tgt = st.dataset.job != null ? $('jobs') : st.dataset.proj != null ? $('pdetail') : null;
-      if (tgt && flow()) setTimeout(() => tgt.scrollIntoView({behavior: 'smooth', block: 'start'}), 120);
+      if (tgt && flow()) setTimeout(() => smoothTo(topOf(tgt)), 120);
       return;
     }
     const a = e.target.closest('a[href^="#"]');
