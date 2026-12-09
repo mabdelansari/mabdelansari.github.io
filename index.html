@@ -573,7 +573,7 @@ a.tj.ms:is(:hover,:focus-visible) .tt .ui{color:var(--accent);transform:translat
 .orb strong i{display:block;width:calc(var(--hw) * .11);height:1px;background:color-mix(in srgb,var(--on-accent) 55%,transparent)}
 .orb .lk2{font-size:calc(var(--hw) * .062);font-weight:400;letter-spacing:.01em;opacity:.88}
 /* «Stack principal» debajo del sistema, en pequeño */
-.hub .k{display:block;margin-top:30px;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.01em}
+.hub .k{display:block;justify-self:start;margin-bottom:10px;font-size:14px;font-weight:500;color:var(--muted)}
 .orb::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;opacity:0}
 .orb.pulse::after{animation:pulse .8s var(--ease)}
 @keyframes pulse{from{opacity:1;box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}to{opacity:0;box-shadow:0 0 0 40px color-mix(in srgb,var(--accent) 0%,transparent)}}
@@ -727,10 +727,12 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   .top{grid-template-columns:auto 1fr auto}
   .tabs{justify-self:center}
   .brand > span:last-child,.actions .btn{display:none}
-  .about{grid-template-columns:minmax(0,1fr);align-items:start}
-  .about > .photo{grid-row:auto;width:120px;border-radius:20px}
-  .about > .txt,.about > .facts{grid-column:1;grid-row:auto}
-  .about .txt{max-width:72ch}
+  .about{grid-template-columns:auto minmax(0,1fr);column-gap:clamp(16px,3vw,32px);align-items:start}
+  .about > .photo{grid-column:1;grid-row:1;width:clamp(104px,18vw,160px);border-radius:20px}
+  .about > .txt{display:contents}
+  .about .txt .big{grid-column:2;grid-row:1;align-self:center;font-size:clamp(16px,2.4vw,21px)}
+  .about .txt p:not(.big){grid-column:1 / -1;max-width:72ch}
+  .about > .facts{grid-column:1 / -1;grid-row:auto}
   .skg{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sg:not(:nth-child(3n+1)),.sg:nth-child(n+4){border-left:0;border-top:0}
   .sg:nth-child(even){border-left:1px solid var(--line)}
@@ -779,7 +781,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   .career{grid-template-columns:minmax(0,1fr);border-top:0;border-left:1px solid var(--line);margin-left:4px}
   .step{padding:2px 0 16px 22px}
   .step::before{top:6px;left:-5px}
-  .about,.ct,.xp{grid-template-columns:minmax(0,1fr)}
+  .ct,.xp{grid-template-columns:minmax(0,1fr)}
   dl{grid-template-columns:minmax(0,1fr)}
   dl{grid-template-columns:repeat(3,minmax(0,1fr))}
   .langs{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -1015,7 +1017,7 @@ html,body{height:auto;overflow:visible}
             <figcaption><span class="logo sm"><img src="img/raona.png" alt="Logo de Raona" width="300" height="300"></span><div><strong data-k="cap.role">Backend Developer en Raona</strong><span data-k="cap.since">Desde diciembre de 2023</span></div></figcaption>
           </figure>
           <div class="txt">
-            <p class="big" data-k="big">Soy desarrollador backend especializado en el ecosistema .NET y Microsoft Azure. Me gusta el código mantenible, bien testeado y pensado para crecer.</p>
+            <p class="big" data-k="big">«Soy desarrollador backend especializado en el ecosistema .NET y Microsoft Azure. Me gusta el código mantenible, bien testeado y pensado para crecer.»</p>
             <p data-k="p1">En Raona desarrollo funcionalidades de principio a fin: APIs y microservicios, procesos asíncronos con colas, almacenamiento en Azure y servicios de Windows para la transferencia de ficheros. También participo en el análisis y la estimación de tareas y en la resolución de incidencias en producción.</p>
             <p data-k="p2">Aplico SOLID, Clean Architecture y patrones de diseño, y uso herramientas de IA como Claude y OpenAI Codex para trabajar de forma más rápida y precisa.</p>
           </div>
@@ -1128,14 +1130,14 @@ html,body{height:auto;overflow:visible}
       avail: 'Abierto a nuevas oportunidades', role: 'Backend Developer .NET, C# y Azure',
       lead: 'Desarrollo APIs REST y microservicios con C# y ASP.NET Core sobre Microsoft Azure. Más de 3 años construyendo, manteniendo y dando soporte a sistemas en producción.',
       cv: 'Ver CV', photo: 'Foto de Mostafa Abdel-illah El Ansari', 'cap.role': 'Backend Developer en Raona', 'cap.since': 'Desde diciembre de 2023', career: 'Trayectoria',
-      big: 'Soy desarrollador backend especializado en el ecosistema .NET y Microsoft Azure. Me gusta el código mantenible, bien testeado y pensado para crecer.',
+      big: '«Soy desarrollador backend especializado en el ecosistema .NET y Microsoft Azure. Me gusta el código mantenible, bien testeado y pensado para crecer.»',
       p1: 'En Raona desarrollo funcionalidades de principio a fin: APIs y microservicios, procesos asíncronos con colas, almacenamiento en Azure y servicios de Windows para la transferencia de ficheros. También participo en el análisis y la estimación de tareas y en la resolución de incidencias en producción.',
       p2: 'Aplico SOLID, Clean Architecture y patrones de diseño, y uso herramientas de IA como Claude y OpenAI Codex para trabajar de forma más rápida y precisa.',
       'f.xp': 'Experiencia', 'f.xpv': '+3 años', 'f.sp': 'Especialidad', 'f.spv': 'Backend', 'f.loc': 'Ubicación',
       cats: 'Categorías de habilidades', edcert: 'Formación y certificaciones', edu: 'Formación', certs: 'Certificaciones', cfgs: 'CFGS Desarrollo de Aplicaciones Web', 'cred.ms': 'Microsoft, ver credencial', 'cred.fcc': 'freeCodeCamp, ver credencial',
       langs: 'Idiomas', nlangs: 'idiomas',
       xpnav: 'Recorrido: elige un empleo', now: 'Ahora', present: 'Actualidad', today: 'Hoy', open: 'Abierto a oportunidades', nowRole: 'Backend .NET y Azure', logo: 'Logo de',
-      where: 'Lo he usado en:', all: 'Todo', mine: 'Proyectos', core: 'Stack principal', coreName: '.NET y Azure',
+      where: 'Lo he usado en:', all: 'Todo', mine: 'Proyectos', core: 'Mi stack principal:', coreName: '.NET y Azure',
       alsoT: 'También he trabajado con:', alsoL: 'React, Next.js, Node.js, Express, Laravel, Java, MongoDB, Firestore, Tailwind CSS, Linux y NGINX. <span class="hint-sk">Pulsa una tecnología para ver dónde la he usado.</span>',
       shp: 'Lo que construyo fuera del trabajo.', pjnav: 'Elige un proyecto', preview: 'Vista previa de', visit: 'Visitar', code: 'Ver el código en GitHub',
       ct: '¿Hablamos?', ctp: 'Estoy abierto a ofertas de Backend Developer .NET en Barcelona o en remoto. Escríbeme y te respondo lo antes posible.',
@@ -1153,14 +1155,14 @@ html,body{height:auto;overflow:visible}
       avail: 'Obert a noves oportunitats', role: 'Backend Developer .NET, C# i Azure',
       lead: 'Desenvolupo APIs REST i microserveis amb C# i ASP.NET Core sobre Microsoft Azure. Més de 3 anys construint, mantenint i donant suport a sistemes en producció.',
       cv: 'Veure el CV', photo: 'Foto de Mostafa Abdel-illah El Ansari', 'cap.role': 'Backend Developer a Raona', 'cap.since': 'Des de desembre de 2023', career: 'Trajectòria',
-      big: "Soc desenvolupador backend especialitzat en l'ecosistema .NET i Microsoft Azure. M'agrada el codi mantenible, ben testejat i pensat per créixer.",
+      big: "«Soc desenvolupador backend especialitzat en l'ecosistema .NET i Microsoft Azure. M'agrada el codi mantenible, ben testejat i pensat per créixer.»",
       p1: "A Raona desenvolupo funcionalitats de principi a fi: APIs i microserveis, processos asíncrons amb cues, emmagatzematge a Azure i serveis de Windows per a la transferència de fitxers. També participo en l'anàlisi i l'estimació de tasques i en la resolució d'incidències en producció.",
       p2: "Aplico SOLID, Clean Architecture i patrons de disseny, i faig servir eines d'IA com Claude i OpenAI Codex per treballar de manera més ràpida i precisa.",
       'f.xp': 'Experiència', 'f.xpv': '+3 anys', 'f.sp': 'Especialitat', 'f.spv': 'Backend', 'f.loc': 'Ubicació',
       cats: "Categories d'habilitats", edcert: 'Formació i certificacions', edu: 'Formació', certs: 'Certificacions', cfgs: "CFGS Desenvolupament d'Aplicacions Web", 'cred.ms': 'Microsoft, veure la credencial', 'cred.fcc': 'freeCodeCamp, veure la credencial',
       langs: 'Idiomes', nlangs: 'idiomes',
       xpnav: 'Recorregut: tria una feina', now: 'Ara', present: 'Actualitat', today: 'Avui', open: 'Obert a oportunitats', nowRole: 'Backend .NET i Azure', logo: 'Logotip de',
-      where: "L'he fet servir a:", all: 'Tot', mine: 'Projectes', core: 'Stack principal', coreName: '.NET i Azure',
+      where: "L'he fet servir a:", all: 'Tot', mine: 'Projectes', core: 'El meu stack principal:', coreName: '.NET i Azure',
       alsoT: "També he treballat amb:", alsoL: "React, Next.js, Node.js, Express, Laravel, Java, MongoDB, Firestore, Tailwind CSS, Linux i NGINX. <span class=\"hint-sk\">Prem una tecnologia per veure on l'he fet servir.</span>",
       shp: 'El que construeixo fora de la feina.', pjnav: 'Tria un projecte', preview: 'Previsualització de', visit: 'Visitar', code: 'Veure el codi a GitHub',
       ct: 'En parlem?', ctp: "Estic obert a ofertes de Backend Developer .NET a Barcelona o en remot. Escriu-me i et respondré tan aviat com pugui.",
@@ -1178,14 +1180,14 @@ html,body{height:auto;overflow:visible}
       avail: 'Open to new opportunities', role: '.NET Backend Developer, C# and Azure',
       lead: 'I build REST APIs and microservices with C# and ASP.NET Core on Microsoft Azure. Over 3 years building, maintaining and supporting production systems.',
       cv: 'View CV', photo: 'Photo of Mostafa Abdel-illah El Ansari', 'cap.role': 'Backend Developer at Raona', 'cap.since': 'Since December 2023', career: 'Career path',
-      big: "I'm a backend developer specialised in the .NET ecosystem and Microsoft Azure. I like code that is maintainable, well tested and built to grow.",
+      big: "“I'm a backend developer specialised in the .NET ecosystem and Microsoft Azure. I like code that is maintainable, well tested and built to grow.”",
       p1: 'At Raona I build features end to end: APIs and microservices, asynchronous processing with queues, Azure storage and Windows services for file transfer. I also take part in task analysis and estimation and in resolving production incidents.',
       p2: 'I apply SOLID, Clean Architecture and design patterns, and use AI tools such as Claude and OpenAI Codex to work faster and more precisely.',
       'f.xp': 'Experience', 'f.xpv': '3+ years', 'f.sp': 'Focus', 'f.spv': 'Backend', 'f.loc': 'Location',
       cats: 'Skill categories', edcert: 'Education and certifications', edu: 'Education', certs: 'Certifications', cfgs: 'Higher VET Diploma in Web Application Development', 'cred.ms': 'Microsoft, view credential', 'cred.fcc': 'freeCodeCamp, view credential',
       langs: 'Languages', nlangs: 'languages',
       xpnav: 'Career path: choose a job', now: 'Now', present: 'Present', today: 'Today', open: 'Open to opportunities', nowRole: '.NET and Azure backend', logo: 'Logo of',
-      where: "Used at:", all: 'All', mine: 'Projects', core: 'Core stack', coreName: '.NET and Azure',
+      where: "Used at:", all: 'All', mine: 'Projects', core: 'My core stack:', coreName: '.NET and Azure',
       alsoT: 'I have also worked with:', alsoL: 'React, Next.js, Node.js, Express, Laravel, Java, MongoDB, Firestore, Tailwind CSS, Linux and NGINX. <span class="hint-sk">Tap a technology to see where I have used it.</span>',
       shp: 'What I build outside work.', pjnav: 'Choose a project', preview: 'Preview of', visit: 'Visit', code: 'View the code on GitHub',
       ct: "Let's talk", ctp: "I'm open to .NET Backend Developer roles in Barcelona or remote. Write to me and I'll get back to you as soon as I can.",
@@ -1400,8 +1402,8 @@ html,body{height:auto;overflow:visible}
       <ul class="pills">${s.items.map(i => `<li data-u="${where(i)}"><button class="pb" type="button" aria-pressed="false" data-t="${esc(i)}">${ic(i)}${esc(tn(i))}</button></li>`).join('')}</ul></section>`;
     $('skills').innerHTML = `<div class="skcol l">${[0, 2, 3].map(k => group(skills[k], k)).join('')}</div>
       <div class="sktabs" role="group" aria-label="${esc(L().cats)}">${[0, 2, 3, 1, 4, 5].map(k => [skills[k], k]).map(([g, k]) => `<button class="skt" type="button" data-g="${k}" aria-pressed="${k === skTab}">${esc(tx(g.name))}</button>`).join('')}</div>
-      <div class="hub"><div class="sys"><div class="orbit" aria-hidden="true"><i class="beam"></i></div><div class="orb"><strong><span class="sr">${esc(L().coreName)}</span><span class="lk1" aria-hidden="true">.NET</span><i aria-hidden="true"></i><span class="lk2" aria-hidden="true">Azure</span></strong></div>
-        <ul class="core">${core.map((i, k) => `<li style="--a:${k * 360 / core.length - 90}deg"><button class="pb" type="button" aria-pressed="false" data-t="${esc(i)}" title="${esc(i)}" aria-label="${esc(i)}">${ic(i)}</button></li>`).join('')}</ul></div><span class="k">${esc(L().core)}</span></div>
+      <div class="hub"><span class="k">${esc(L().core)}</span><div class="sys"><div class="orbit" aria-hidden="true"><i class="beam"></i></div><div class="orb"><strong><span class="sr">${esc(L().coreName)}</span><span class="lk1" aria-hidden="true">.NET</span><i aria-hidden="true"></i><span class="lk2" aria-hidden="true">Azure</span></strong></div>
+        <ul class="core">${core.map((i, k) => `<li style="--a:${k * 360 / core.length - 90}deg"><button class="pb" type="button" aria-pressed="false" data-t="${esc(i)}" title="${esc(i)}" aria-label="${esc(i)}">${ic(i)}</button></li>`).join('')}</ul></div></div>
       <div class="skcol r">${[1, 4, 5].map(k => group(skills[k], k)).join('')}</div>`;
   }
   // móvil: solo se ve la categoría elegida; las demás se eligen con las pestañas
