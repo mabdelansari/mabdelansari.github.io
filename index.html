@@ -240,13 +240,10 @@ h1,h2{font-weight:600;font-stretch:80%;letter-spacing:-.03em;line-height:.98}
 
 /* entradas al desplazar: las pone el script (sin JS o con movimiento reducido todo se ve desde el principio) */
 .rv{opacity:0}
-.rv.vis{animation:rise .4s var(--ease) var(--rd,0s) both}
-.st .wd{opacity:0}
-.st.vis .wd{animation:word .25s ease both;animation-delay:calc(var(--w) * 5ms)}
-.dlg p.on .wd{animation:word .25s ease both;animation-delay:calc(.05s + var(--w) * 14ms)}
-@keyframes word{from{opacity:0;filter:blur(5px)}to{opacity:1;filter:none}}
+.rv.vis{animation:fadeup .7s ease-out var(--rd,0s) both}
+@keyframes fadeup{from{opacity:0;transform:translateY(32px)}}
 .pills.pst:not(.vis) li{opacity:0}
-.pills.pst.vis li{animation:rise .3s var(--ease) backwards;animation-delay:calc(var(--n) * 15ms)}
+.pills.pst.vis li{animation:fadeup .5s ease-out backwards;animation-delay:calc(var(--n) * 40ms)}
 .detail.swap .grp li{animation:rise .3s var(--ease) backwards;animation-delay:.04s}
 .detail.swap .grp li:nth-child(2){animation-delay:.07s}
 .detail.swap .grp li:nth-child(3){animation-delay:.1s}
@@ -259,7 +256,7 @@ h1,h2{font-weight:600;font-stretch:80%;letter-spacing:-.03em;line-height:.98}
 .about > .facts{grid-column:2;grid-row:2;align-self:start;margin:0}
 /* presentación como diálogo: dos burbujas planas que se relevan en la misma celda (el alto es el de la más alta) */
 .dlg{display:grid;font-size:clamp(21px,min(1.9vw,3.3vh),28px);line-height:1.35;font-weight:500;letter-spacing:-.01em}
-.dlg p{grid-area:1 / 1;align-self:stretch;justify-self:stretch;margin:0;padding:16px 20px;border-radius:20px 20px 20px 6px;background:var(--accent-soft);opacity:0;transform:translateY(10px) scale(.94);transform-origin:left bottom;transition:opacity .4s var(--ease),transform .5s var(--ease)}
+.dlg p{grid-area:1 / 1;align-self:stretch;justify-self:stretch;margin:0;padding:16px 20px;border-radius:20px 20px 20px 6px;background:var(--accent-soft);opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .6s ease}
 .dlg p.on{opacity:1;transform:none}
 .dlg.static{gap:12px}
 .dlg.static p{grid-area:auto;align-self:start;justify-self:start;opacity:1;transform:none}
@@ -720,8 +717,6 @@ a.tj.ms:is(:hover,:focus-visible) .tt .ui{color:var(--accent);transform:translat
 .langviz.vis .ring{stroke-dashoffset:calc(100 - var(--p))}
 .rings text{opacity:0;transition:opacity .6s .5s}
 .langviz.vis .rings text{opacity:1}
-.langviz .lgd li{translate:16px 0;visibility:hidden;transition:opacity .3s,translate .5s var(--ease),visibility 0s .5s}
-.langviz.vis .lgd li{translate:none;visibility:visible;transition:opacity .3s,translate .35s var(--ease) calc(var(--n) * .06s),visibility 0s calc(var(--n) * .06s)}
 .rings text{transform:rotate(90deg);transform-origin:120px 120px;text-anchor:middle;fill:var(--ink)}
 .rings .n{font:600 34px var(--font);font-stretch:80%}
 .rings .t{font:500 12px var(--font);fill:var(--muted)}
@@ -1116,9 +1111,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-inline-start:0;border-top:0}
 [dir=rtl] .skinfo .x{right:auto;left:0}
 [dir=rtl] .skcol.l .sg::after{left:auto;right:100%;background:linear-gradient(to left,var(--line),color-mix(in srgb,var(--accent) 45%,var(--line)))}
 [dir=rtl] .skcol.r .sg::after{right:auto;left:100%;background:linear-gradient(to right,var(--line),color-mix(in srgb,var(--accent) 45%,var(--line)))}
-[dir=rtl] .dlg p{border-radius:20px 20px 6px 20px;transform-origin:right bottom}
-[dir=rtl] .langviz .lgd li{translate:-16px 0}
-[dir=rtl] .langviz.vis .lgd li{translate:none}
+[dir=rtl] .dlg p{border-radius:20px 20px 6px 20px}
 [dir=rtl] svg:has(> use[href="#i-arrow"]){scale:-1 1}
 [dir=rtl] .links a:is(:hover,:focus-visible) .ci{transform:translateX(-8px)}
 [dir=rtl] .netbg{scale:-1 1}
@@ -1717,18 +1710,6 @@ dl div:nth-child(2),dl div:nth-child(3){border-inline-start:0;border-top:0}
   const tags = t => `<div class="tags">${t.map(x => `<span>${ic(x)}${esc(tn(x))}</span>`).join('')}</div>`;
   const host = u => u.replace(/^https?:\/\//, '');
 
-  // párrafos y diálogo: cada palabra en su propio span para escribirlos como una respuesta en streaming
-  function splitWords() {
-    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-    document.querySelectorAll('#sobre-mi .txt p, #proyectos .shp, #contacto .txt p').forEach(p => {
-      p.replaceChildren(...p.textContent.trim().split(/\s+/).flatMap((w, n) => {
-        const s = document.createElement('span');
-        s.className = 'wd'; s.style.setProperty('--w', n); s.textContent = w;
-        return n ? [' ', s] : [s];
-      }));
-    });
-  }
-
   /* ---- textos fijos del HTML ---- */
   function applyStatic() {
     const d = L();
@@ -1744,7 +1725,6 @@ dl div:nth-child(2),dl div:nth-child(3){border-inline-start:0;border-top:0}
     document.querySelectorAll('.lng .lv').forEach(v => { v.textContent = lang.toUpperCase(); });
     // CV en español para ES y CA; en inglés para EN, FR y AR
     document.querySelectorAll('[data-cv]').forEach(c => { c.href = lang === 'es' || lang === 'ca' ? 'Mostafa-Abdel-ES.pdf' : 'Mostafa-Abdel-EN.pdf'; });
-    splitWords();
   }
 
   /* ---- render de los datos ---- */
@@ -2242,7 +2222,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-inline-start:0;border-top:0}
       else {
         let i = 0, on = false, t = null;
         const next = () => { ps[i].classList.remove('on'); i = (i + 1) % ps.length; ps[i].classList.add('on'); };
-        new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !t) { ps[i].classList.remove('on'); void d.offsetWidth; ps[i].classList.add('on'); t = setInterval(next, 5200); } else if (!v && t) { clearInterval(t); t = null; } }, {threshold: .3}).observe(d);
+        new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !t) t = setInterval(next, 5200); else if (!v && t) { clearInterval(t); t = null; } }, {threshold: .3}).observe(d);
       }
     }
   }
@@ -2483,15 +2463,14 @@ dl div:nth-child(2),dl div:nth-child(3){border-inline-start:0;border-top:0}
         e.target.classList.add('vis'); seenIn.unobserve(e.target);
       }), {rootMargin: '0px 0px -24px 0px'});
       const order = new Map();
-      document.querySelectorAll('.slide:not(#inicio) h2, .about .photo, .facts > div, #jobs > li, #detail, #edu > li, #habilidades .flt, #skills .hub, .skbar, .skfoot, #pjs > li, #deck, #pdetail, .links > li').forEach(el => {
+      document.querySelectorAll('.slide:not(#inicio) h2, .about .photo, .facts > div, #jobs > li, #detail, #edu > li, #habilidades .flt, #skills .hub, .skbar, .skfoot, #pjs > li, #deck, #pdetail, .links > li, .lgd li, #sobre-mi .txt > p, #sobre-mi .dlg, #proyectos .shp, #contacto .txt p').forEach(el => {
         const n = order.get(el.parentElement) || 0; order.set(el.parentElement, n + 1);
-        el.style.setProperty('--rd', Math.min(n * 40, 200) + 'ms');
+        el.style.setProperty('--rd', Math.min(n * 100, 400) + 'ms');
         el.classList.add('rv');
         // al terminar se quitan las clases para no pisar hovers ni atenuados
         el.addEventListener('animationend', function done(ev) { if (ev.target !== el) return; el.classList.remove('rv', 'vis'); el.removeEventListener('animationend', done); });
         seenIn.observe(el);
       });
-      document.querySelectorAll('#sobre-mi .txt > p, #proyectos .shp, #contacto .txt p').forEach(p => { p.classList.add('st'); seenIn.observe(p); });
       document.querySelectorAll('#skills .pills').forEach(u => { u.classList.add('pst'); seenIn.observe(u); });
     }
   }
