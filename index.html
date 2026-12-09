@@ -437,7 +437,9 @@ dl div:not(.lg) dd{margin-top:4px;text-wrap:balance;font-size:clamp(20px,min(1.7
 .tj:hover .dot{border-color:var(--accent)}
 .tj[aria-pressed=true] .dot{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px var(--accent-soft)}
 .tj[aria-pressed=true] strong{color:var(--accent)}
-.tj.ms{padding-block:8px}
+.xpl .xedu{margin:clamp(18px,3.4vh,34px) 0 clamp(4px,1vh,10px);font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:.01em}
+.tl.edu::before{background:var(--line)}
+.tj.ms{padding-block:8px;cursor:default}
 .tj.ms .dot{width:12px;height:12px;margin:4px 0 0 4px;border-width:2px;border-color:var(--line)}
 .tj.ms strong{font-size:15px;font-stretch:100%;color:var(--muted)}
 .tj.ms .co{margin-top:4px;font-size:13px}
@@ -755,6 +757,9 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   .slide{height:auto;overflow:visible;scroll-margin-top:64px}
   .slide + .slide{border-top:1px solid var(--line)}
   .wrap{min-height:0}
+  #inicio{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);display:flex;flex-direction:column}
+  #inicio .wrap{flex:1;align-content:center}
+  #detail,#pdetail{scroll-margin-top:72px}
   .sheet:not([hidden]){position:fixed}
 }
 
@@ -920,7 +925,8 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
       <!-- Experiencia -->
       <section class="slide" id="experiencia" aria-labelledby="h-xp"><div class="wrap">
         <div class="xpw">
-          <div class="xpl"><h2 id="h-xp" data-k="t.xp">Experiencia</h2><ol class="tl" id="jobs" aria-label="Recorrido: elige un empleo" data-ka="xpnav"></ol></div>
+          <div class="xpl"><h2 id="h-xp" data-k="t.xp">Experiencia</h2><ol class="tl" id="jobs" aria-label="Recorrido: elige un empleo" data-ka="xpnav"></ol>
+            <h3 class="xedu" data-k="edu">Formación</h3><ol class="tl edu" id="edu"></ol></div>
           <article class="detail" id="detail" aria-live="polite"></article>
         </div>
       </div></section>
@@ -1061,7 +1067,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
       also: '<strong>I have also worked with</strong> React, Next.js, Node.js, Express, Laravel, Java, MongoDB, Firestore, Tailwind CSS, Linux and NGINX. <span class="hint-sk">Tap a technology to see where I have used it.</span>',
       shp: 'What I build outside work.', pjnav: 'Choose a project', preview: 'Preview of', visit: 'Visit', code: 'View the code on GitHub',
       ct: "Let's talk", ctp: "I'm open to .NET Backend Developer roles in Barcelona or remote. Write to me and I'll get back to you as soon as I can.",
-      cvrow: 'Résumé', cvsub: 'Open as PDF',
+      cvrow: 'Resume', cvsub: 'Open as PDF',
       prev: 'Previous section', next: 'Next section', hint: 'Move with <kbd>←</kbd> <kbd>→</kbd> or the mouse wheel', of: 'of', close: 'Close',
       y: ['year', 'years'], m: ['month', 'months'], and: 'and',
       fused: (n, w) => `${n} technologies used at ${w}`, fall: 'All technologies', fmine: 'my projects',
@@ -1248,8 +1254,9 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
       `<li><button class="tj" type="button" data-job="${k}" data-now="${esc(L().now)}" aria-pressed="false" aria-controls="detail">
         <span class="dot" aria-hidden="true"></span><b>${esc(fmtWhen(j.when))}</b><strong>${esc(j.role)}</strong>
         <span class="co">${logo(j)}${esc(j.short)}<i>${dur(j.when)}</i></span></button></li>`).join('')
-      + career.filter(c => c.go === 'sobre-mi').map(c =>
-      `<li><button class="tj ms" type="button" data-go="sobre-mi"><span class="dot" aria-hidden="true"></span><b>${esc(c.when)}</b><strong>${esc(tx(c.what))}</strong><span class="co"><span class="logo edu"><img src="${c.logo}" alt="${esc(L().logo)} ${esc(c.where)}" width="24" height="24"></span>${esc(c.where)}</span></button></li>`).reverse().join('');
+    ;
+    $('edu').innerHTML = career.filter(c => c.go === 'sobre-mi').map(c =>
+      `<li><div class="tj ms"><span class="dot" aria-hidden="true"></span><b>${esc(c.when)}</b><strong>${esc(tx(c.what))}</strong><span class="co"><span class="logo edu"><img src="${c.logo}" alt="${esc(L().logo)} ${esc(c.where)}" width="24" height="24"></span>${esc(c.where)}</span></div></li>`).reverse().join('');
   }
 
   // mapa: el stack principal en el centro y los seis grupos a los lados, unidos a él
@@ -1545,7 +1552,15 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
 
   document.addEventListener('click', e => {
     const st = e.target.closest('[data-go]');
-    if (st) { go(ids.indexOf(st.dataset.go)); if (st.dataset.job != null) showJob(+st.dataset.job); if (st.dataset.proj != null) showProj(+st.dataset.proj); return; }
+    if (st) {
+      if (st.dataset.job != null) showJob(+st.dataset.job);
+      if (st.dataset.proj != null) showProj(+st.dataset.proj);
+      go(ids.indexOf(st.dataset.go));
+      // en móvil el detalle queda debajo del recorrido / del índice: se desplaza hasta él
+      const tgt = st.dataset.job != null ? 'detail' : st.dataset.proj != null ? 'pdetail' : null;
+      if (tgt && flow()) setTimeout(() => $(tgt).scrollIntoView({behavior: 'smooth', block: 'start'}), 60);
+      return;
+    }
     const sg = e.target.closest('.seg');
     if (sg) { go(+sg.dataset.iSeg); return; }
     const a = e.target.closest('a[href^="#"]');
