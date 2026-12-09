@@ -237,11 +237,10 @@ dd{margin:2px 0 0;font-weight:600;line-height:1.3}
 .also strong{color:var(--ink);font-weight:600}
 /* «También he trabajado con»: desplegable cerrado por defecto */
 details.also{margin-top:clamp(10px,2vh,20px)}
-.also summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none;color:var(--ink);font-weight:600;border-radius:8px}
+.also summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none;color:var(--ink);font-weight:500;border-radius:8px}
 .also summary::-webkit-details-marker{display:none}
 .also summary::after{content:"";width:7px;height:7px;margin:-3px 0 0 2px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .3s var(--ease)}
 .also[open] summary::after{transform:rotate(225deg);margin-top:3px}
-.also summary:hover{color:var(--accent)}
 .also[open] > p{animation:rise .35s var(--ease) both}
 .also > p{margin:2px 0 0;color:var(--muted);max-width:92ch;font-size:15px}
 
@@ -408,12 +407,10 @@ dl .lg{grid-column:1 / -1;border-top:1px solid var(--line)}
 .flt{flex-wrap:nowrap;gap:10px}
 .flt-l{margin-right:0;white-space:nowrap}
 .fdd{position:relative}
-.fsel{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:500 14px var(--font);cursor:pointer;transition:border-color .2s}
-.fsel:hover,.fsel[aria-expanded=true]{border-color:var(--muted)}
+.fsel{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;border:0;border-radius:8px;background:none;color:var(--ink);font:500 14px var(--font);cursor:pointer}
 .fsel .ui{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--accent)}
 .fsel .chev{width:14px;height:14px;color:var(--muted);transition:transform .25s var(--ease)}
 .fsel[aria-expanded=true] .chev{transform:rotate(180deg)}
-.fsel.on{border-color:var(--accent)}
 .fmenu{position:absolute;z-index:6;top:calc(100% + 6px);right:0;min-width:100%;display:grid;gap:2px;padding:6px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 18px 36px -14px rgba(10,8,30,.4);animation:rise .22s var(--ease) both}
 .fmenu[hidden]{display:none}
 .fmenu .fb{border:0;border-radius:10px;text-align:left;white-space:nowrap;padding:0 14px}
@@ -1052,7 +1049,7 @@ html,body{height:auto;overflow:visible}
       <!-- Habilidades -->
       <section class="slide" id="habilidades" aria-labelledby="h-sk"><div class="wrap">
         <div class="sh xsh"><h2 id="h-sk" data-k="t.sk">Habilidades</h2>
-          <div class="flt" role="group" aria-label="Dónde lo he usado" data-ka="where"><span class="flt-l" data-k="where">Dónde lo he usado</span>
+          <div class="flt" role="group" aria-label="Lo he usado en" data-ka="where"><span class="flt-l" data-k="where">Lo he usado en:</span>
             <div class="fdd">
               <button class="fsel" id="fsel" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="fmenu"><svg class="ui" aria-hidden="true"><use href="#i-filter"/></svg><span id="fselv">Todo</span><svg class="ui chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
               <div class="fmenu" id="fmenu" hidden>
@@ -1064,7 +1061,7 @@ html,body{height:auto;overflow:visible}
         <p class="sr" id="sk-live" aria-live="polite"></p>
         <div class="skfoot">
           <details class="also">
-            <summary data-k="alsoT">También he trabajado con</summary>
+            <summary data-k="alsoT">También he trabajado con:</summary>
             <p data-kh="alsoL">React, Next.js, Node.js, Express, Laravel, Java, MongoDB, Firestore, Tailwind CSS, Linux y NGINX. <span class="hint-sk">Pulsa una tecnología para ver dónde la he usado.</span></p>
           </details>
           <div class="skinfo" id="skinfo" aria-live="polite" hidden></div>
@@ -1138,8 +1135,8 @@ html,body{height:auto;overflow:visible}
       cats: 'Categorías de habilidades', edcert: 'Formación y certificaciones', edu: 'Formación', certs: 'Certificaciones', cfgs: 'CFGS Desarrollo de Aplicaciones Web', 'cred.ms': 'Microsoft, ver credencial', 'cred.fcc': 'freeCodeCamp, ver credencial',
       langs: 'Idiomas', nlangs: 'idiomas',
       xpnav: 'Recorrido: elige un empleo', now: 'Ahora', present: 'Actualidad', today: 'Hoy', open: 'Abierto a oportunidades', nowRole: 'Backend .NET y Azure', logo: 'Logo de',
-      where: 'Dónde lo he usado', all: 'Todo', mine: 'Proyectos', core: 'Stack principal', coreName: '.NET y Azure',
-      alsoT: 'También he trabajado con', alsoL: 'React, Next.js, Node.js, Express, Laravel, Java, MongoDB, Firestore, Tailwind CSS, Linux y NGINX. <span class="hint-sk">Pulsa una tecnología para ver dónde la he usado.</span>',
+      where: 'Lo he usado en:', all: 'Todo', mine: 'Proyectos', core: 'Stack principal', coreName: '.NET y Azure',
+      alsoT: 'También he trabajado con:', alsoL: 'React, Next.js, Node.js, Express, Laravel, Java, MongoDB, Firestore, Tailwind CSS, Linux y NGINX. <span class="hint-sk">Pulsa una tecnología para ver dónde la he usado.</span>',
       shp: 'Lo que construyo fuera del trabajo.', pjnav: 'Elige un proyecto', preview: 'Vista previa de', visit: 'Visitar', code: 'Ver el código en GitHub',
       ct: '¿Hablamos?', ctp: 'Estoy abierto a ofertas de Backend Developer .NET en Barcelona o en remoto. Escríbeme y te respondo lo antes posible.',
       cvrow: 'Currículum', cvsub: 'Abrir en PDF',
@@ -1163,8 +1160,8 @@ html,body{height:auto;overflow:visible}
       cats: "Categories d'habilitats", edcert: 'Formació i certificacions', edu: 'Formació', certs: 'Certificacions', cfgs: "CFGS Desenvolupament d'Aplicacions Web", 'cred.ms': 'Microsoft, veure la credencial', 'cred.fcc': 'freeCodeCamp, veure la credencial',
       langs: 'Idiomes', nlangs: 'idiomes',
       xpnav: 'Recorregut: tria una feina', now: 'Ara', present: 'Actualitat', today: 'Avui', open: 'Obert a oportunitats', nowRole: 'Backend .NET i Azure', logo: 'Logotip de',
-      where: "On l'he fet servir", all: 'Tot', mine: 'Projectes', core: 'Stack principal', coreName: '.NET i Azure',
-      alsoT: "També he treballat amb", alsoL: "React, Next.js, Node.js, Express, Laravel, Java, MongoDB, Firestore, Tailwind CSS, Linux i NGINX. <span class=\"hint-sk\">Prem una tecnologia per veure on l'he fet servir.</span>",
+      where: "L'he fet servir a:", all: 'Tot', mine: 'Projectes', core: 'Stack principal', coreName: '.NET i Azure',
+      alsoT: "També he treballat amb:", alsoL: "React, Next.js, Node.js, Express, Laravel, Java, MongoDB, Firestore, Tailwind CSS, Linux i NGINX. <span class=\"hint-sk\">Prem una tecnologia per veure on l'he fet servir.</span>",
       shp: 'El que construeixo fora de la feina.', pjnav: 'Tria un projecte', preview: 'Previsualització de', visit: 'Visitar', code: 'Veure el codi a GitHub',
       ct: 'En parlem?', ctp: "Estic obert a ofertes de Backend Developer .NET a Barcelona o en remot. Escriu-me i et respondré tan aviat com pugui.",
       cvrow: 'Currículum', cvsub: 'Obrir en PDF',
@@ -1188,8 +1185,8 @@ html,body{height:auto;overflow:visible}
       cats: 'Skill categories', edcert: 'Education and certifications', edu: 'Education', certs: 'Certifications', cfgs: 'Higher VET Diploma in Web Application Development', 'cred.ms': 'Microsoft, view credential', 'cred.fcc': 'freeCodeCamp, view credential',
       langs: 'Languages', nlangs: 'languages',
       xpnav: 'Career path: choose a job', now: 'Now', present: 'Present', today: 'Today', open: 'Open to opportunities', nowRole: '.NET and Azure backend', logo: 'Logo of',
-      where: "Where I've used it", all: 'All', mine: 'Projects', core: 'Core stack', coreName: '.NET and Azure',
-      alsoT: 'I have also worked with', alsoL: 'React, Next.js, Node.js, Express, Laravel, Java, MongoDB, Firestore, Tailwind CSS, Linux and NGINX. <span class="hint-sk">Tap a technology to see where I have used it.</span>',
+      where: "Used at:", all: 'All', mine: 'Projects', core: 'Core stack', coreName: '.NET and Azure',
+      alsoT: 'I have also worked with:', alsoL: 'React, Next.js, Node.js, Express, Laravel, Java, MongoDB, Firestore, Tailwind CSS, Linux and NGINX. <span class="hint-sk">Tap a technology to see where I have used it.</span>',
       shp: 'What I build outside work.', pjnav: 'Choose a project', preview: 'Preview of', visit: 'Visit', code: 'View the code on GitHub',
       ct: "Let's talk", ctp: "I'm open to .NET Backend Developer roles in Barcelona or remote. Write to me and I'll get back to you as soon as I can.",
       cvrow: 'Resume', cvsub: 'Open as PDF',
