@@ -42,10 +42,12 @@
  "knowsLanguage":["es","ca","en","ar","fr"]}
 </script>
 <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/russo-one-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Instrument Sans (SIL OFL), variable en peso y ancho; alojada en el sitio, sin peticiones a Google */
 @font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 700;font-stretch:75% 100%;font-display:swap;src:url(fonts/instrument-sans-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 700;font-stretch:75% 100%;font-display:swap;src:url(fonts/instrument-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Russo One";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/russo-one-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* IDEA    una sola página con scroll vertical: cabecera fija con pestañas y siete secciones apiladas.
            Cada sección ocupa al menos la pantalla; dentro, lo que se toca cambia el contenido (empleos, habilidades, proyectos).
    COLOR   gris frío #F5F6F8, tinta #0F1222, violeta .NET #512BD4 como único acento. Oscuro: #0C0E14 con violeta #A08BFF.
@@ -145,8 +147,28 @@ h1,h2{font-weight:600;font-stretch:80%;letter-spacing:-.03em;line-height:.98}
 .avail i{animation:ping 2.4s var(--ease) infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 55%,transparent)}70%,100%{box-shadow:0 0 0 12px transparent}}
 @media (prefers-reduced-motion:reduce){.avail i{animation:none}}
-.hero h1{font-size:clamp(52px,min(10.5vw,17vh),168px);line-height:.98;letter-spacing:-.035em;margin-top:clamp(16px,3vh,28px)}
-.hero h1 span{display:block}
+.hero h1{font-size:clamp(56px,min(11vw,19vh),190px);line-height:.98;letter-spacing:-.035em;margin-top:clamp(16px,3vh,28px)}
+/* «Soy» pequeño y discreto; el nombre grande; los dos apellidos debajo, en una sola línea y más pequeños */
+.hero h1 .iam{display:inline-block;vertical-align:baseline;font-size:max(15px,.22em);font-weight:500;font-stretch:100%;letter-spacing:0;line-height:1;color:var(--muted);margin-right:.25em}
+.hero h1 .nm{display:inline-block;vertical-align:baseline}
+/* nombre y apellidos en Russo One (SIL OFL), en mayúsculas: nombre en contorno hueco y apellidos macizos */
+.hero h1 .nm,.hero h1 .ap{font-family:"Russo One",var(--font);font-weight:400;font-stretch:100%;letter-spacing:0;text-transform:uppercase}
+.hero h1 span{display:block;width:fit-content;white-space:nowrap;padding-bottom:.06em;color:var(--ink);background-clip:text;-webkit-background-clip:text}
+/* nombre con relleno degradado: el apellido en el color de marca; el nombre pasa de tinta a marca */
+@supports (background-clip:text) or (-webkit-background-clip:text){
+  .hero h1 span{color:transparent;-webkit-text-fill-color:transparent}
+  /* el nombre es un SVG con el contorno de cada letra (glifos de Russo One); un haz de luz recorre cada contorno, letra a letra */
+  .hero h1 .nm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .hero h1 .nm .nmsvg{display:block;height:.78em;width:auto;margin-bottom:-.04em;overflow:visible}
+  .nmsvg path{fill:none;stroke-linejoin:miter}
+  .nmsvg .b{stroke:var(--muted);stroke-width:28;animation:nmflash 9s linear 1.2s infinite}
+  /* cuando el haz termina la última letra, todo el contorno se ilumina un instante */
+  @keyframes nmflash{0%,77%{stroke:var(--muted);filter:none}83%,88%{stroke:light-dark(#6B49F2,#D6CBFF);filter:drop-shadow(0 0 3px light-dark(#512BD4,#8F6BFF)) drop-shadow(0 0 10px light-dark(#512BD4,#7C62FF))}97%,100%{stroke:var(--muted);filter:none}}
+  .nmsvg .l{stroke:light-dark(#6B49F2,#D6CBFF);stroke-width:34;filter:drop-shadow(0 0 3px light-dark(#512BD4,#8F6BFF)) drop-shadow(0 0 9px light-dark(#512BD4,#7C62FF));stroke-dasharray:.2 2;stroke-dashoffset:.2;animation:nmtrace 9s linear infinite;animation-delay:calc(1.2s + var(--i)*.9s)}
+  @keyframes nmtrace{0%{stroke-dashoffset:.2}19%,100%{stroke-dashoffset:-1}}
+  @media (prefers-reduced-motion:reduce){.nmsvg .l{display:none}.nmsvg .b{animation:none}}
+  .hero h1 .ap{font-size:.4em;letter-spacing:.02em;word-spacing:.06em;margin-top:.2em;-webkit-text-fill-color:var(--accent)}
+}
 /* fila inferior: rol y descripción a la izquierda, botones a la derecha, bajo un filete fino */
 .hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:clamp(20px,4vw,64px);margin-top:clamp(24px,5vh,52px);padding-top:clamp(18px,3.2vh,30px);border-top:1px solid var(--line)}
 .hrow .role{margin-top:0}
@@ -963,12 +985,23 @@ html,body{height:auto;overflow:visible}
   .hrow{display:block;margin-top:0;padding-top:0;border-top:0}
   .avail{grid-column:1;margin:0;font-size:14px;line-height:1.35;align-items:flex-start}
   .avail i{margin-top:5px;flex:none}
-  .hero h1{margin-top:22px;font-size:clamp(38px,11.5vw,52px)}
+  .hero h1{margin-top:22px;font-size:clamp(40px,16vw,72px)}
   .hero .hl{margin-top:20px}
   .api{font-size:12.5px}
   .hero .btns{display:grid;grid-template-columns:1fr 1fr;gap:18px 10px;margin-top:24px}
   .hero .btns .btn{justify-content:center;padding-inline:12px}
   .hero .career{margin-top:32px}
+  /* al soltar el dedo cerca del inicio de una sección, la página se asienta en él (Inicio no deja ver el título de la siguiente) */
+  html{scroll-snap-type:y proximity}
+  .slide{scroll-snap-align:start}
+  /* inicio repartido por toda la pantalla: etiqueta arriba, título y petición en el centro, botones abajo */
+  #inicio .wrap{padding-block:20px calc(28px + env(safe-area-inset-bottom))}
+  #inicio .hero{flex:1;grid-template-rows:minmax(0,1fr)}
+  #inicio .intro{align-self:stretch;display:flex;flex-direction:column;min-height:100%}
+  #inicio .avail{margin-top:clamp(8px,3svh,32px)}
+  #inicio .hero h1{margin-top:auto;font-size:clamp(40px,16vw,72px)}
+  #inicio .hrow{display:contents}
+  #inicio .hero .btns{margin-top:auto;padding-top:24px}
   /* sobre mí: los tres datos en una fila */
   .facts{grid-template-columns:repeat(3,auto);justify-content:start}
   .facts div:nth-child(2),.facts div:nth-child(3){border-top:0;border-left:1px solid var(--line);padding-left:14px}
@@ -1104,7 +1137,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
         <div class="netbg" aria-hidden="true"><canvas id="nn"></canvas></div><div class="wrap hero">
         <div class="intro">
           <p class="avail in" style="--d:.05s"><i aria-hidden="true"></i><span data-k="avail">Abierto a nuevas oportunidades</span></p>
-          <h1 class="in" style="--d:.15s"><span>Mostafa Abdel&#8209;illah</span> <span>El Ansari</span></h1>
+          <h1 class="in" style="--d:.15s"><small class="iam" data-k="iam">Soy</small> <span class="nm"><span class="sr">Mostafa</span><svg class="nmsvg" viewBox="30 -740 4795 780" aria-hidden="true" focusable="false"><g style="--i:0"><path class="b" d="M660 0L660 -390L520 -140L380 -140L240 -390L240 0L60 0L60 -700L250 -700L450 -330L650 -700L840 -700L840 0L660 0Z"/><path class="l" pathLength="1" d="M660 0L660 -390L520 -140L380 -140L240 -390L240 0L60 0L60 -700L250 -700L450 -330L650 -700L840 -700L840 0L660 0Z"/></g><g style="--i:1"><path class="b" d="M1410 -190L1410 -510Q1410 -570 1350 -570L1350 -570L1180 -570Q1120 -570 1120 -510L1120 -510L1120 -190Q1120 -130 1180 -130L1180 -130L1350 -130Q1410 -130 1410 -190L1410 -190Z"/><path class="b" d="M1590 -510L1590 -190Q1590 -85 1542.5 -37.5Q1495 10 1390 10L1390 10L1140 10Q1035 10 987.5 -37.5Q940 -85 940 -190L940 -190L940 -510Q940 -615 987.5 -662.5Q1035 -710 1140 -710L1140 -710L1390 -710Q1495 -710 1542.5 -662.5Q1590 -615 1590 -510L1590 -510Z"/><path class="l" pathLength="1" d="M1410 -190L1410 -510Q1410 -570 1350 -570L1350 -570L1180 -570Q1120 -570 1120 -510L1120 -510L1120 -190Q1120 -130 1180 -130L1180 -130L1350 -130Q1410 -130 1410 -190L1410 -190Z"/><path class="l" pathLength="1" d="M1590 -510L1590 -190Q1590 -85 1542.5 -37.5Q1495 10 1390 10L1390 10L1140 10Q1035 10 987.5 -37.5Q940 -85 940 -190L940 -190L940 -510Q940 -615 987.5 -662.5Q1035 -710 1140 -710L1140 -710L1390 -710Q1495 -710 1542.5 -662.5Q1590 -615 1590 -510L1590 -510Z"/></g><g style="--i:2"><path class="b" d="M1669 -10L1669 -145Q1943 -130 2040 -130L2040 -130Q2063 -130 2076.5 -143.5Q2090 -157 2090 -180L2090 -180L2090 -270L1860 -270Q1755 -270 1707.5 -317.5Q1660 -365 1660 -470L1660 -470L1660 -500Q1660 -605 1707.5 -652.5Q1755 -700 1860 -700L1860 -700L2211 -700L2211 -560L1900 -560Q1840 -560 1840 -500L1840 -500L1840 -480Q1840 -420 1900 -420L1900 -420L2080 -420Q2178 -420 2224 -374Q2270 -328 2270 -230L2270 -230L2270 -180Q2270 -82 2224 -36Q2178 10 2080 10L2080 10Q2029 10 1972 8L1972 8L1880 4Q1778 -1 1669 -10L1669 -10Z"/><path class="l" pathLength="1" d="M1669 -10L1669 -145Q1943 -130 2040 -130L2040 -130Q2063 -130 2076.5 -143.5Q2090 -157 2090 -180L2090 -180L2090 -270L1860 -270Q1755 -270 1707.5 -317.5Q1660 -365 1660 -470L1660 -470L1660 -500Q1660 -605 1707.5 -652.5Q1755 -700 1860 -700L1860 -700L2211 -700L2211 -560L1900 -560Q1840 -560 1840 -500L1840 -500L1840 -480Q1840 -420 1900 -420L1900 -420L2080 -420Q2178 -420 2224 -374Q2270 -328 2270 -230L2270 -230L2270 -180Q2270 -82 2224 -36Q2178 10 2080 10L2080 10Q2029 10 1972 8L1972 8L1880 4Q1778 -1 1669 -10L1669 -10Z"/></g><g style="--i:3"><path class="b" d="M2650 -560L2650 0L2470 0L2470 -560L2260 -560L2260 -700L2860 -700L2860 -560L2650 -560Z"/><path class="l" pathLength="1" d="M2650 -560L2650 0L2470 0L2470 -560L2260 -560L2260 -700L2860 -700L2860 -560L2650 -560Z"/></g><g style="--i:4"><path class="b" d="M3030 -125L2985 0L2790 0L3055 -700L3255 -700L3520 0L3325 0L3280 -125L3030 -125Z"/><path class="b" d="M3155 -490L3075 -255L3235 -255L3155 -490Z"/><path class="l" pathLength="1" d="M3030 -125L2985 0L2790 0L3055 -700L3255 -700L3520 0L3325 0L3280 -125L3030 -125Z"/><path class="l" pathLength="1" d="M3155 -490L3075 -255L3235 -255L3155 -490Z"/></g><g style="--i:5"><path class="b" d="M3750 -255L3750 0L3570 0L3570 -700L4125 -700L4125 -560L3750 -560L3750 -395L4045 -395L4045 -255L3750 -255Z"/><path class="l" pathLength="1" d="M3750 -255L3750 0L3570 0L3570 -700L4125 -700L4125 -560L3750 -560L3750 -395L4045 -395L4045 -255L3750 -255Z"/></g><g style="--i:6"><path class="b" d="M4305 -125L4260 0L4065 0L4330 -700L4530 -700L4795 0L4600 0L4555 -125L4305 -125Z"/><path class="b" d="M4430 -490L4350 -255L4510 -255L4430 -490Z"/><path class="l" pathLength="1" d="M4305 -125L4260 0L4065 0L4330 -700L4530 -700L4795 0L4600 0L4555 -125L4305 -125Z"/><path class="l" pathLength="1" d="M4430 -490L4350 -255L4510 -255L4430 -490Z"/></g></svg></span> <span class="ap">Abdel&#8209;illah El&nbsp;Ansari</span></h1>
           <div class="hrow">
             <div class="hl in" style="--d:.3s">
               <div class="api" id="api" role="group" aria-label="API">
@@ -1255,7 +1288,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
       title: 'Mostafa Abdel-illah El Ansari · Backend Developer .NET', desc: 'Backend Developer .NET en Barcelona. APIs REST y microservicios con C#, ASP.NET Core y Microsoft Azure.',
       lang: 'Idioma', menu: 'Menú', brand: 'Mostafa Abdel-illah, ir al inicio', nav: 'Secciones', theme: 'Cambiar entre modo claro y oscuro', contact: 'Contactar',
       't.inicio': 'Inicio', 't.sobre': 'Sobre mí', 't.xp': 'Experiencia', 't.sk': 'Habilidades', 't.pj': 'Proyectos', 't.ct': 'Contacto',
-      avail: 'Abierto a nuevas oportunidades', role: 'Backend Developer .NET, C# y Azure',
+      avail: 'Abierto a nuevas oportunidades', iam: 'Soy', role: 'Backend Developer .NET, C# y Azure',
       lead1: 'Desarrollo APIs REST y microservicios con C# y ASP.NET Core sobre Microsoft Azure.', lead2: 'Más de 3 años construyendo, manteniendo y dando soporte a sistemas en producción.',
       cv: 'Ver CV', photo: 'Foto de Mostafa Abdel-illah El Ansari', 'cap.role': 'Backend Developer<span class="at"> en Raona</span>', 'cap.since': 'Desde diciembre de 2023', career: 'Trayectoria',
       big1: '“Soy desarrollador backend especializado en el ecosistema .NET y Microsoft Azure.”',
@@ -1281,7 +1314,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
       title: 'Mostafa Abdel-illah El Ansari · Backend Developer .NET', desc: 'Backend Developer .NET a Barcelona. APIs REST i microserveis amb C#, ASP.NET Core i Microsoft Azure.',
       lang: 'Idioma', menu: 'Menú', brand: "Mostafa Abdel-illah, anar a l'inici", nav: 'Seccions', theme: 'Canviar entre mode clar i fosc', contact: 'Contactar',
       't.inicio': 'Inici', 't.sobre': 'Sobre mi', 't.xp': 'Experiència', 't.sk': 'Habilitats', 't.pj': 'Projectes', 't.ct': 'Contacte',
-      avail: 'Obert a noves oportunitats', role: 'Backend Developer .NET, C# i Azure',
+      avail: 'Obert a noves oportunitats', iam: 'Sóc', role: 'Backend Developer .NET, C# i Azure',
       lead1: 'Desenvolupo APIs REST i microserveis amb C# i ASP.NET Core sobre Microsoft Azure.', lead2: 'Més de 3 anys construint, mantenint i donant suport a sistemes en producció.',
       cv: 'Veure el CV', photo: 'Foto de Mostafa Abdel-illah El Ansari', 'cap.role': 'Backend Developer<span class="at"> a Raona</span>', 'cap.since': 'Des de desembre de 2023', career: 'Trajectòria',
       big1: "“Soc desenvolupador backend especialitzat en l'ecosistema .NET i Microsoft Azure.”",
@@ -1307,7 +1340,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
       title: 'Mostafa Abdel-illah El Ansari · .NET Backend Developer', desc: '.NET Backend Developer in Barcelona. REST APIs and microservices with C#, ASP.NET Core and Microsoft Azure.',
       lang: 'Language', menu: 'Menu', brand: 'Mostafa Abdel-illah, go to top', nav: 'Sections', theme: 'Switch between light and dark mode', contact: 'Contact me',
       't.inicio': 'Home', 't.sobre': 'About', 't.xp': 'Experience', 't.sk': 'Skills', 't.pj': 'Projects', 't.ct': 'Contact',
-      avail: 'Open to new opportunities', role: '.NET Backend Developer, C# and Azure',
+      avail: 'Open to new opportunities', iam: "I'm", role: '.NET Backend Developer, C# and Azure',
       lead1: 'I build REST APIs and microservices with C# and ASP.NET Core on Microsoft Azure.', lead2: 'Over 3 years building, maintaining and supporting production systems.',
       cv: 'View CV', photo: 'Photo of Mostafa Abdel-illah El Ansari', 'cap.role': 'Backend Developer<span class="at"> at Raona</span>', 'cap.since': 'Since December 2023', career: 'Career path',
       big1: "“I'm a backend developer specialised in the .NET ecosystem and Microsoft Azure.”",
