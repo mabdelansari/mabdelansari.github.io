@@ -100,10 +100,19 @@ h1,h2{font-weight:600;font-stretch:80%;letter-spacing:-.03em;line-height:.98}
 .ind{position:absolute;z-index:0;top:4px;left:0;height:36px;border-radius:999px;background:var(--accent);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 6px 18px -6px var(--accent);transition:transform .5s var(--ease),width .5s var(--ease)}
 .actions{display:flex;align-items:center;gap:10px;justify-self:end}
 /* selector de idioma: tres botones en una píldora de filete; el activo, en tinta */
-.lng{display:flex;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--line)}
-.lng button{min-width:40px;height:34px;padding:0 8px;border:0;border-radius:999px;background:none;color:var(--muted);font:600 13px var(--font);letter-spacing:.02em;cursor:pointer;transition:background .2s,color .2s}
-.lng button:hover{color:var(--ink)}
-.lng button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* selector de idioma: desplegable con icono de mundo, el idioma actual y una flecha */
+.lng{position:relative}
+.lsel{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--ink);font:600 13px var(--font);letter-spacing:.04em;cursor:pointer;transition:background .2s}
+.lsel:hover,.lsel[aria-expanded=true]{background:var(--accent-soft)}
+.lsel .ui{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lsel .chev{width:13px;height:13px;color:var(--muted);transition:transform .25s var(--ease)}
+.lsel[aria-expanded=true] .chev{transform:rotate(180deg)}
+.lmenu{position:absolute;z-index:6;top:calc(100% + 6px);right:0;width:max-content;min-width:100%;display:grid;gap:2px;padding:6px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 18px 36px -14px rgba(10,8,30,.4);animation:rise .22s var(--ease) both}
+.lmenu[hidden]{display:none}
+.lmenu button{min-height:40px;padding:0 14px;border:0;border-radius:10px;background:none;color:var(--muted);font:500 14px var(--font);text-align:left;white-space:nowrap;cursor:pointer}
+.lmenu button:hover{background:var(--accent-soft);color:var(--ink)}
+.lmenu button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.sheet-f .lmenu{top:auto;bottom:calc(100% + 6px);right:auto;left:0}
 .icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid transparent;background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:var(--glass-shadow);cursor:pointer;transition:border-color .2s,background .2s}
 .icon:hover{border-color:var(--muted);background:var(--glass-hi)}
 .icon svg{width:18px;height:18px}
@@ -130,27 +139,49 @@ h1,h2{font-weight:600;font-stretch:80%;letter-spacing:-.03em;line-height:.98}
 .hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:clamp(24px,4.5vh,48px) clamp(32px,6vw,112px);justify-content:stretch}
 .intro{align-self:center}
 .avail{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 12px;border-radius:999px;background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:var(--glass-shadow);font-size:14px;font-weight:500}
-.avail i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent)}
+.avail i{position:relative;width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent)}
+/* punto «disponible»: un anillo sale del punto y se desvanece, como una señal en directo */
+.avail i{animation:ping 2.4s var(--ease) infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 55%,transparent)}70%,100%{box-shadow:0 0 0 12px transparent}}
+@media (prefers-reduced-motion:reduce){.avail i{animation:none}}
 .hero h1{font-size:clamp(52px,min(10.5vw,17vh),168px);line-height:.98;letter-spacing:-.035em;margin-top:clamp(16px,3vh,28px)}
 .hero h1 span{display:block}
 /* fila inferior: rol y descripción a la izquierda, botones a la derecha, bajo un filete fino */
 .hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:clamp(20px,4vw,64px);margin-top:clamp(24px,5vh,52px);padding-top:clamp(18px,3.2vh,30px);border-top:1px solid var(--line)}
 .hrow .role{margin-top:0}
-/* Inicio: tres mensajes que se relevan, con un segmento de progreso por mensaje */
-.msg{display:grid}
-.sl{grid-area:1 / 1;margin:0;max-width:54ch;font-size:clamp(19px,min(1.7vw,3vh),24px);line-height:1.3;font-weight:500;color:var(--ink);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .45s var(--ease),transform .6s var(--ease),visibility 0s .6s}
-.sl.s1{font-weight:600;color:var(--accent)}
-.sl.past{transform:translateY(-14px)}
-.sl.on{opacity:1;visibility:visible;transform:none;transition-delay:.15s,.15s,0s}
-.sdots{display:flex;gap:8px;margin-top:6px}
-.sd{position:relative;flex:none;width:44px;height:32px;padding:0;border:0;background:none;cursor:pointer}
-.sd::before,.sd::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;border-radius:2px}
-.sd::before{background:var(--line)}
-.sd::after{background:var(--accent);transform:scaleX(0);transform-origin:left}
-.sd.on::after{animation:sfill var(--t,6s) linear forwards}
-.hl[data-paused] .sd.on::after{animation-play-state:paused}
-@keyframes sfill{to{transform:none}}
-@media (prefers-reduced-motion:reduce){.sl{transition:none}.sd.on::after{animation:none;transform:none}}
+/* Inicio: la presentación como respuesta de una API, escrita en vivo al cargar */
+.api{font:500 clamp(13px,min(1.2vw,2.3vh),17px)/1.65 ui-monospace,"Cascadia Mono","SF Mono",Consolas,Menlo,monospace;color:var(--muted);max-width:78ch;font-variant-ligatures:none}
+.api .req{color:var(--muted);margin-bottom:2px}
+.api .req .v{color:var(--accent);font-weight:700}
+.api .req .st{margin-left:10px;font-size:.92em}
+.api .req .st b{color:var(--ok);font-weight:700}
+.api .f{padding-left:4ch;text-indent:-2ch;margin-left:2ch}
+.api .k{color:var(--muted)}
+.api .s{color:var(--ink);text-wrap:pretty}
+.api .s.a{color:var(--accent);font-weight:700}
+/* secuencia: petición → pendiente → 200 OK → llaves y campos escritos → pausa → nueva petición */
+.api{transition:opacity .5s var(--ease)}
+.api.out{opacity:0}
+.api.anim .br,.api.anim .f{opacity:0;transition:opacity .25s}
+.api.anim .br.on,.api.anim .f.on{opacity:1}
+.api.anim .st{display:none}
+.api.anim .rq[data-ph="1"] .st,.api.anim .rq[data-ph="2"] .st{display:inline}
+.api.stack{display:grid}
+.api.stack .rq{grid-area:1 / 1;visibility:hidden}
+.api.stack .rq.cur{visibility:visible}
+.api .rq + .rq{margin-top:12px}
+.api.stack .rq + .rq{margin-top:0}
+.api .st .pend{display:none}
+.api.anim .rq[data-ph="1"] .st .pend{display:inline;color:var(--muted);animation:blink .6s steps(1) infinite}
+.api.anim .rq[data-ph="1"] .st .ok{display:none}
+.api.anim .rq[data-ph="2"] .st .ok{animation:pop .35s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(3px)}}
+.api .tt{position:relative}
+.api .tr{visibility:hidden}
+.api .ty-on .tt::after{content:"";position:absolute;left:100%;top:.2em;width:.55ch;height:1.1em;margin-left:2px;background:var(--accent);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.api .ty-on .tt::after{animation:none}}
+
 .role{font-size:clamp(19px,min(1.7vw,3vh),24px);font-weight:600;color:var(--accent);margin-top:clamp(14px,2.4vh,22px)}
 .lead{font-size:clamp(16px,min(1.25vw,2.2vh),18.5px);color:var(--muted);max-width:54ch;margin-top:10px}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
@@ -161,6 +192,7 @@ h1,h2{font-weight:600;font-stretch:80%;letter-spacing:-.03em;line-height:.98}
 .photo figcaption{display:flex;align-items:center;gap:12px}
 .photo figcaption div strong{display:block;font-size:15px;line-height:1.25}
 .photo figcaption div span{display:block;font-size:13px;color:var(--muted)}
+.photo figcaption div strong .at{display:inline;font-size:inherit;color:inherit}
 
 .career{grid-column:1 / -1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .career li{position:relative}
@@ -184,10 +216,16 @@ h1,h2{font-weight:600;font-stretch:80%;letter-spacing:-.03em;line-height:.98}
 .about > .photo{grid-row:1 / span 2}
 .about > .txt{grid-column:2;grid-row:1;align-self:end}
 .about > .facts{grid-column:2;grid-row:2;align-self:start;margin:0}
-.about .big{font-size:clamp(21px,min(1.9vw,3.3vh),28px);line-height:1.35;font-weight:500;letter-spacing:-.01em}
-.about .txt p+p{margin-top:14px}
-.about .txt p:not(.big){color:var(--muted)}
-.about .txt .big+p{margin-top:22px}
+/* presentación como diálogo: dos burbujas planas que se relevan en la misma celda (el alto es el de la más alta) */
+.dlg{display:grid;font-size:clamp(21px,min(1.9vw,3.3vh),28px);line-height:1.35;font-weight:500;letter-spacing:-.01em}
+.dlg p{grid-area:1 / 1;align-self:stretch;justify-self:stretch;margin:0;padding:16px 20px;border-radius:20px 20px 20px 6px;background:var(--accent-soft);opacity:0;transform:translateY(6px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.dlg p.on{opacity:1;transform:none}
+.dlg.static{gap:12px}
+.dlg.static p{grid-area:auto;align-self:start;justify-self:start;opacity:1;transform:none}
+.dlg:not(.static) p:not(.on){pointer-events:none}
+.about .txt > p+p{margin-top:14px}
+.about .txt > p{color:var(--muted)}
+.about .txt .dlg+p{margin-top:22px}
 dl{margin:0 0 clamp(20px,4vh,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--glass-edge);border-radius:16px;overflow:hidden;background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:var(--glass-shadow)}
 dl div{background:var(--glass);padding:clamp(12px,2vh,18px) 18px}
 dt{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
@@ -277,6 +315,17 @@ details.also{margin-top:clamp(10px,2vh,20px)}
 .ill p:first-child{color:var(--ink)}
 .ill b{flex:none;min-width:44px;font-size:12px;font-weight:600;font-stretch:100%;text-align:center;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 .ill p:first-child b{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+/* esquema de arquitectura de Learn Code Path: nodos planos unidos por flechas finas; el tamaño sigue al ancho de la ventana */
+.win{container-type:inline-size}
+.win .ill.lcp,.ill.lcp{display:grid;grid-auto-rows:auto;grid-template-columns:1fr 6cqw 1fr 6cqw 1fr;grid-template-rows:1fr 8cqw 1fr;align-content:stretch;align-items:stretch;padding:7cqw 6cqw;gap:0}
+.lcp .n{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqw;min-width:0;padding:1.6cqw;border-radius:2.4cqw;background:light-dark(#fff,#1A1E30);color:var(--ink);text-align:center}
+.lcp .n strong{font-size:3.5cqw;font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.lcp .n span{font-size:2.6cqw;color:var(--muted);line-height:1.1}
+.lcp .n .bm,.lcp .n .ui{width:5.2cqw;height:5.2cqw;flex:none}
+.lcp .n .ui{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lcp .n.acc{background:var(--accent);color:var(--on-accent)}
+.lcp .n.acc span{color:inherit;opacity:.8}
+.lcp .ar{width:100%;height:4.5cqw;place-self:center;fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 /* detalle del proyecto: vista previa grande a la izquierda, datos y acción a la derecha */
 .shp{margin-top:8px}
 
@@ -295,10 +344,11 @@ details.also{margin-top:clamp(10px,2vh,20px)}
 .links small{grid-column:2;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
 .links .go{grid-column:3;grid-row:1 / span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid transparent;background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:var(--glass-shadow);transition:background .25s,border-color .25s,color .25s,transform .35s var(--ease)}
 .links .go svg{width:16px;height:16px}
-.links a:is(:hover,:focus-visible){padding-left:14px}
+.links .ci{transition:color .2s,transform .25s var(--ease)}
+.links a:is(:hover,:focus-visible) .ci{transform:translateX(8px)}
 .links a:is(:hover,:focus-visible) strong{color:var(--accent)}
 .links a:is(:hover,:focus-visible) .go{background:var(--accent);border-color:var(--accent);color:var(--on-accent);transform:rotate(45deg)}
-.foot{color:var(--muted);font-size:13px;margin-top:clamp(24px,5vh,48px)}
+.foot{color:var(--muted);font-size:13px;text-align:center;margin-top:clamp(24px,5vh,48px)}
 
 /* ---------- pie: progreso ---------- */
 .now-s,.menu-b{display:none}
@@ -313,7 +363,7 @@ details.also{margin-top:clamp(10px,2vh,20px)}
 .bm{display:inline-block;width:18px;height:18px;flex:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) img.ti.mono{filter:invert(1)}}
 /* pantallas táctiles: objetivos de al menos 44 px */
-@media (pointer:coarse){.pills .pb{min-height:44px}.lng button{min-height:44px;min-width:44px}.pn,.tj{min-height:44px}}
+@media (pointer:coarse){.pills .pb{min-height:44px}.lsel,.lmenu button{min-height:44px}.pn,.tj{min-height:44px}}
 /* el botón Contactar de la cabecera repite la pestaña Contacto: en pantallas medias invadía las pestañas */
 @media (max-width:1400px){.top .actions .btn{display:none}}
 :root[data-theme=dark] img.ti.mono{filter:invert(1)}
@@ -472,12 +522,11 @@ dl div:not(.lg) dd{margin-top:4px;text-wrap:balance;font-size:clamp(20px,min(1.7
 #jobs.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,48px)}
 #jobs.tl::before{display:none}
 #jobs li{display:grid}
-#jobs .tj{grid-template-columns:minmax(0,1fr);align-content:start;height:100%;padding:8px 0 14px;border-bottom:2px solid var(--line);transition:border-color .3s var(--ease)}
-#jobs .tj > :not(.dot){grid-column:1}
+#jobs .tj{grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-content:start;align-items:center;height:100%;padding:8px 0 14px;border-bottom:2px solid var(--line);transition:border-color .3s var(--ease)}
+#jobs .tj > :not(.dot){grid-column:2}
 #jobs .tj .dot,#jobs li:first-child .tj::after{display:none}
 #jobs .tj .co{flex-wrap:nowrap;gap:6px 8px;white-space:nowrap}
-#jobs .tj .co .logo{flex:none}
-#jobs .tj .co i{flex:none;margin-left:auto}
+#jobs .tj > .logo{grid-column:1;grid-row:1 / span 3;width:52px;height:52px;border-radius:13px;flex:none}
 #jobs .tj[aria-pressed=true]{border-bottom-color:var(--accent)}
 .xpl h2{font-size:clamp(38px,min(3.6vw,6.6vh),58px);margin-bottom:clamp(16px,3vh,32px)}
 .tl{list-style:none;margin:0;padding:0;position:relative}
@@ -748,8 +797,8 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   .about{grid-template-columns:auto minmax(0,1fr);column-gap:clamp(16px,3vw,32px);align-items:start}
   .about > .photo{grid-column:1;grid-row:1;width:clamp(104px,18vw,160px);border-radius:20px}
   .about > .txt{display:contents}
-  .about .txt .big{grid-column:2;grid-row:1;align-self:center;font-size:clamp(16px,2.4vw,21px)}
-  .about .txt p:not(.big){grid-column:1 / -1;max-width:72ch}
+  .about .txt .dlg{grid-column:2;grid-row:1;align-self:center;font-size:clamp(16px,2.4vw,21px)}
+  .about .txt > p{grid-column:1 / -1;max-width:72ch}
   .about > .facts{grid-column:1 / -1;grid-row:auto}
   /* la foto es pequeña: el pie va debajo, sin taparla */
   .photo{aspect-ratio:auto;overflow:visible;background:none;box-shadow:none;border-radius:0;align-self:start}
@@ -759,6 +808,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   .photo figcaption .logo.sm{width:22px;height:22px;border-radius:6px;flex:none}
   .photo figcaption div strong{font-size:12px;line-height:1.25}
   .photo figcaption div span{display:none}
+  .photo figcaption .at{display:none!important}
   .skg{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sg:not(:nth-child(3n+1)),.sg:nth-child(n+4){border-left:0;border-top:0}
   .sg:nth-child(even){border-left:1px solid var(--line)}
@@ -776,8 +826,8 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   .tabs,.actions .lng,.actions #theme,.actions .btn{display:none}
   .menu-b{display:grid;border-color:var(--line)}
   .menu-b path{transition:transform .3s var(--ease);transform-origin:12px 12px}
-  .menu-b[aria-expanded=true] .l1{transform:translateY(3px) rotate(45deg)}
-  .menu-b[aria-expanded=true] .l2{transform:translateY(-3px) rotate(-45deg)}
+  .menu-b[aria-expanded=true] .l1{transform:rotate(45deg) translateY(3px)}
+  .menu-b[aria-expanded=true] .l2{transform:rotate(-45deg) translateY(-3px)}
   .sheet:not([hidden]){position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:space-between;gap:24px;overflow-y:auto;
     padding:calc(72px + env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));
     background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);animation:sheet .35s var(--ease) both}
@@ -791,7 +841,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   .sn[aria-current=true]{color:var(--accent)}
   .sn[aria-current=true] .ui{width:26px;margin-right:12px}
   .sheet-f{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-  .sheet-f .btn{margin-left:auto}
+
   /* ficha de una tecnología: flota sobre el contenido para que se vea al pulsar cualquier tecnología */
   .skfoot:has(.skinfo:not([hidden])){position:sticky;bottom:10px;z-index:3}
   .skinfo{padding:12px 44px 12px 14px;border-radius:16px;background:var(--glass-hi);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow)}
@@ -835,7 +885,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   #habilidades .xsh,#skills{display:contents}
   #habilidades .xsh h2{order:1;margin-bottom:0}
   #skills .hub{order:2;padding-block:clamp(32px,8.5vw,40px) 28px}
-  #habilidades .flt{order:3;margin:6px 0 22px}
+  #habilidades .flt{order:3;margin:6px 0 4px}
   #skills .sktabs{order:4;display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;margin:0 calc(var(--gut) * -1) 14px;padding:0 var(--gut);scrollbar-width:none;border-bottom:1px solid var(--line)}
   .sktabs::-webkit-scrollbar{display:none}
   .skt{flex:none;min-height:44px;padding:0 2px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--muted);font:600 15px var(--font);font-stretch:90%;white-space:nowrap;cursor:pointer;transition:color .25s,border-color .25s var(--ease)}
@@ -894,8 +944,8 @@ html,body{height:auto;overflow:visible}
   #pdetail,#jobs .tj{scroll-margin-top:72px}
   #jobs .tj strong{font-size:16px}
   #jobs .tj .co{gap:6px;font-size:13px}
-  #jobs .tj .co .logo{width:20px;height:20px;border-radius:6px}
-  #jobs .tj .co i{padding:0 7px;font-size:12px}
+  #jobs .tj > .logo{width:40px;height:40px;border-radius:10px}
+  #jobs .tj{column-gap:10px}
   #detail{margin-top:2px}
   .sheet:not([hidden]){position:fixed;z-index:4}
 }
@@ -907,10 +957,10 @@ html,body{height:auto;overflow:visible}
   .avail{grid-column:1;margin:0;font-size:14px;line-height:1.35;align-items:flex-start}
   .avail i{margin-top:5px;flex:none}
   .hero h1{margin-top:22px;font-size:clamp(38px,11.5vw,52px)}
-  .hero .msg{margin-top:18px}
+  .hero .hl{margin-top:20px}
+  .api{font-size:12.5px}
   .hero .btns{display:grid;grid-template-columns:1fr 1fr;gap:18px 10px;margin-top:24px}
   .hero .btns .btn{justify-content:center;padding-inline:12px}
-  .hero .btns .btn.main{grid-column:1 / -1}
   .hero .career{margin-top:32px}
   /* sobre mí: los tres datos en una fila */
   .facts{grid-template-columns:repeat(3,auto);justify-content:start}
@@ -935,12 +985,25 @@ html,body{height:auto;overflow:visible}
   .ring,.win{transition:none}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }
+/* fondo de Inicio: reflejos suaves propios (sin retícula); se suman a los degradados generales de la página */
+#inicio{position:relative;isolation:isolate}
+#inicio::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(46% 55% at 82% 18%,light-dark(rgba(81,43,212,.17),rgba(124,98,255,.22)),transparent 72%),
+    radial-gradient(40% 50% at 8% 88%,light-dark(rgba(56,132,255,.14),rgba(56,132,255,.15)),transparent 72%)}
+/* red neuronal (IA) en 3D: capas de nodos conectadas que giran en perspectiva (canvas, ver script); línea fina y plana, se desvanece hacia el texto */
+.netbg{position:absolute;inset:0;z-index:-1;pointer-events:none;color:light-dark(#512BD4,#A08BFF);
+  -webkit-mask-image:linear-gradient(100deg,transparent 40%,#000 62%),linear-gradient(to bottom,#000 50%,transparent 82%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(100deg,transparent 40%,#000 62%),linear-gradient(to bottom,#000 50%,transparent 82%);mask-composite:intersect}
+.netbg canvas{display:block;width:100%;height:100%}
+@media (max-width:760px){.netbg{inset:0 0 auto 0;height:31%;opacity:.7;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}}
 /* sin líneas divisorias: la separación la dan solo los espacios (se conserva la línea bajo las pestañas de categoría de Habilidades) */
-.top{border-bottom:0}
+.top{border-bottom:0;box-shadow:none}
 .hrow,.career,.links,.pjn,.sheet-n,.slide + .slide{border-top:0}
 dl{border-top:0;border-bottom:0}
 .list li,.ill p+p,dl .lg{border-top:0}
-.links a,.sn,.md,.lgd li:last-child{border-bottom:0}
+.links a,.sn,.md,.pjn li,.lgd li:last-child{border-bottom:0}
+.win .bar{border-bottom:0}
 .lgd li{border-top:0}
 .facts div:nth-child(2),.facts div:nth-child(3){border-left:0;border-top:0}
 .detail .xh,.xpw .detail .xh{border-bottom:0}
@@ -971,7 +1034,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8.5V20l-4-2v-4.5z"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </svg>
 <div class="app">
@@ -993,7 +1056,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
       <a class="tab" href="#contacto" data-k="t.ct">Contacto</a>
     </nav>
     <div class="actions">
-      <div class="lng" role="group" aria-label="Idioma" data-ka="lang"><button type="button" data-l="es" lang="es" aria-pressed="true">ES</button><button type="button" data-l="ca" lang="ca" aria-pressed="false">CA</button><button type="button" data-l="en" lang="en" aria-pressed="false">EN</button></div>
+      <div class="lng" role="group" aria-label="Idioma" data-ka="lang"><button class="lsel" type="button" aria-label="Idioma" data-ka="lang" aria-haspopup="true" aria-expanded="false"><svg class="ui" aria-hidden="true"><use href="#i-globe"/></svg><span class="lv" aria-hidden="true">ES</span><svg class="ui chev" aria-hidden="true"><use href="#i-chev"/></svg></button><div class="lmenu" hidden><button type="button" data-l="es" lang="es" aria-pressed="true">Español</button><button type="button" data-l="ca" lang="ca" aria-pressed="false">Català</button><button type="button" data-l="en" lang="en" aria-pressed="false">English</button></div></div>
       <button class="icon" id="theme" type="button" aria-label="Cambiar entre modo claro y oscuro" data-ka="theme">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>
       </button>
@@ -1016,11 +1079,10 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
       <a class="sn" href="#contacto"><svg class="ui" aria-hidden="true"><use href="#i-arrow"/></svg><span data-k="t.ct">Contacto</span></a>
     </nav>
     <div class="sheet-f">
-      <div class="lng" role="group" aria-label="Idioma" data-ka="lang"><button type="button" data-l="es" lang="es" aria-pressed="true">ES</button><button type="button" data-l="ca" lang="ca" aria-pressed="false">CA</button><button type="button" data-l="en" lang="en" aria-pressed="false">EN</button></div>
+      <div class="lng" role="group" aria-label="Idioma" data-ka="lang"><button class="lsel" type="button" aria-label="Idioma" data-ka="lang" aria-haspopup="true" aria-expanded="false"><svg class="ui" aria-hidden="true"><use href="#i-globe"/></svg><span class="lv" aria-hidden="true">ES</span><svg class="ui chev" aria-hidden="true"><use href="#i-chev"/></svg></button><div class="lmenu" hidden><button type="button" data-l="es" lang="es" aria-pressed="true">Español</button><button type="button" data-l="ca" lang="ca" aria-pressed="false">Català</button><button type="button" data-l="en" lang="en" aria-pressed="false">English</button></div></div>
       <button class="icon theme-t" type="button" aria-label="Cambiar entre modo claro y oscuro" data-ka="theme">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>
       </button>
-      <a class="btn main" href="#contacto"><svg class="ui" aria-hidden="true"><use href="#i-mail"/></svg><span data-k="contact">Contactar</span></a>
     </div>
   </div>
 
@@ -1028,25 +1090,37 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
     <div class="track" id="track">
 
       <!-- Inicio -->
-      <section class="slide" id="inicio" aria-label="Inicio" data-ka="t.inicio"><div class="wrap hero">
+      <section class="slide" id="inicio" aria-label="Inicio" data-ka="t.inicio">
+        <div class="netbg" aria-hidden="true"><canvas id="nn"></canvas></div><div class="wrap hero">
         <div class="intro">
           <p class="avail in" style="--d:.05s"><i aria-hidden="true"></i><span data-k="avail">Abierto a nuevas oportunidades</span></p>
           <h1 class="in" style="--d:.15s"><span>Mostafa Abdel&#8209;illah</span> <span>El Ansari</span></h1>
           <div class="hrow">
-            <div class="hl">
-              <div class="msg in" style="--d:.3s" id="hmsg" role="group" aria-roledescription="carrusel" data-ka="stage" aria-label="Resumen">
-                <p class="sl s1 on" data-k="role">Backend Developer .NET, C# y Azure</p>
-                <p class="sl s2" data-k="lead1" aria-hidden="true">Desarrollo APIs REST y microservicios con C# y ASP.NET Core sobre Microsoft Azure.</p>
-                <p class="sl s3" data-k="lead2" aria-hidden="true">Más de 3 años construyendo, manteniendo y dando soporte a sistemas en producción.</p>
-              </div>
-              <div class="sdots in" style="--d:.38s">
-                <button class="sd on" type="button" data-ka="sl1" aria-label="Texto 1 de 3" aria-current="true"></button><button class="sd" type="button" data-ka="sl2" aria-label="Texto 2 de 3" aria-current="false"></button><button class="sd" type="button" data-ka="sl3" aria-label="Texto 3 de 3" aria-current="false"></button>
+            <div class="hl in" style="--d:.3s">
+              <div class="api" id="api" role="group" aria-label="API">
+                <div class="rq">
+                  <div class="req"><span class="v">GET</span> <span class="pt">/api/role</span><span class="st"><span class="pend" aria-hidden="true">···</span><span class="ok"><b>200</b> OK</span></span></div>
+                  <div class="br">{</div>
+                  <div class="f"><span class="k">"role"</span>: <span class="s a" data-ty data-k="role">Backend Developer .NET, C# y Azure</span></div>
+                  <div class="br">}</div>
+                </div>
+                <div class="rq">
+                  <div class="req"><span class="v">GET</span> <span class="pt">/api/work</span><span class="st"><span class="pend" aria-hidden="true">···</span><span class="ok"><b>200</b> OK</span></span></div>
+                  <div class="br">{</div>
+                  <div class="f"><span class="k">"work"</span>: <span class="s" data-ty data-k="lead1">Desarrollo APIs REST y microservicios con C# y ASP.NET Core sobre Microsoft Azure.</span></div>
+                  <div class="br">}</div>
+                </div>
+                <div class="rq">
+                  <div class="req"><span class="v">GET</span> <span class="pt">/api/experience</span><span class="st"><span class="pend" aria-hidden="true">···</span><span class="ok"><b>200</b> OK</span></span></div>
+                  <div class="br">{</div>
+                  <div class="f"><span class="k">"experience"</span>: <span class="s" data-ty data-k="lead2">Más de 3 años construyendo, manteniendo y dando soporte a sistemas en producción.</span></div>
+                  <div class="br">}</div>
+                </div>
               </div>
             </div>
             <div class="btns in" style="--d:.46s">
               <a class="btn main" href="#contacto"><svg class="ui" aria-hidden="true"><use href="#i-mail"/></svg><span data-k="contact">Contactar</span></a>
               <a class="btn" href="Mostafa-Abdel-ES.pdf" data-cv target="_blank" rel="noopener"><svg class="ui" aria-hidden="true"><use href="#i-doc"/></svg><span data-k="cv">Ver CV</span></a>
-              <a class="btn" href="https://github.com/mabdelansari" target="_blank" rel="noopener"><i class="bm" style="--m:url(icons/d-github.svg)" aria-hidden="true"></i>GitHub</a>
             </div>
           </div>
         </div>
@@ -1058,10 +1132,10 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
         <div class="about">
           <figure class="photo">
             <img src="profile.jpg" alt="Foto de Mostafa Abdel-illah El Ansari" data-kalt="photo" width="800" height="800">
-            <figcaption><span class="logo sm"><img src="img/raona.png" alt="Logo de Raona" width="300" height="300"></span><div><strong data-k="cap.role">Backend Developer en Raona</strong><span data-k="cap.since">Desde diciembre de 2023</span></div></figcaption>
+            <figcaption><span class="logo sm"><img src="img/raona.png" alt="Logo de Raona" width="300" height="300"></span><div><strong data-kh="cap.role">Backend Developer<span class="at"> en Raona</span></strong><span data-k="cap.since">Desde diciembre de 2023</span></div></figcaption>
           </figure>
           <div class="txt">
-            <p class="big" data-kh="big">“Soy desarrollador backend especializado en el ecosistema .NET y Microsoft Azure.<br>Me gusta el código mantenible, bien testeado y pensado para crecer.”</p>
+            <div class="dlg" id="dlg" role="group" aria-label="Presentación"><p class="on" data-k="big1">“Soy desarrollador backend especializado en el ecosistema .NET y Microsoft Azure.”</p><p data-k="big2">“Me gusta el código mantenible, bien testeado y pensado para crecer.”</p></div>
             <p data-k="p1">En Raona desarrollo funcionalidades de principio a fin: APIs y microservicios, procesos asíncronos con colas, almacenamiento en Azure y servicios de Windows para la transferencia de ficheros. También participo en el análisis y la estimación de tareas y en la resolución de incidencias en producción.</p>
             <p data-k="p2">Aplico SOLID, Clean Architecture y patrones de diseño, y uso herramientas de IA como Claude y OpenAI Codex para trabajar de forma más rápida y precisa.</p>
           </div>
@@ -1140,7 +1214,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
             <li><a href="Mostafa-Abdel-ES.pdf" data-cv target="_blank" rel="noopener"><span class="ci" aria-hidden="true"><svg class="ui" aria-hidden="true"><use href="#i-doc"/></svg></span><strong data-k="cvrow">Currículum</strong><small data-k="cvsub">Abrir en PDF</small><span class="go" aria-hidden="true"><svg class="ui" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
           </ul>
         </div>
-        <p class="foot">© <span id="year">2026</span> Mostafa Abdel-illah El Ansari.</p>
+        <p class="foot">© <span id="year">2026</span> mabdelansari</p>
       </div></section>
 
     </div>
@@ -1172,9 +1246,10 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
       lang: 'Idioma', menu: 'Menú', brand: 'Mostafa Abdel-illah, ir al inicio', nav: 'Secciones', theme: 'Cambiar entre modo claro y oscuro', contact: 'Contactar',
       't.inicio': 'Inicio', 't.sobre': 'Sobre mí', 't.xp': 'Experiencia', 't.sk': 'Habilidades', 't.pj': 'Proyectos', 't.ct': 'Contacto',
       avail: 'Abierto a nuevas oportunidades', role: 'Backend Developer .NET, C# y Azure',
-      lead1: 'Desarrollo APIs REST y microservicios con C# y ASP.NET Core sobre Microsoft Azure.', lead2: 'Más de 3 años construyendo, manteniendo y dando soporte a sistemas en producción.', stage: 'Resumen', sl1: 'Texto 1 de 3', sl2: 'Texto 2 de 3', sl3: 'Texto 3 de 3',
-      cv: 'Ver CV', photo: 'Foto de Mostafa Abdel-illah El Ansari', 'cap.role': 'Backend Developer en Raona', 'cap.since': 'Desde diciembre de 2023', career: 'Trayectoria',
-      big: '“Soy desarrollador backend especializado en el ecosistema .NET y Microsoft Azure.<br>Me gusta el código mantenible, bien testeado y pensado para crecer.”',
+      lead1: 'Desarrollo APIs REST y microservicios con C# y ASP.NET Core sobre Microsoft Azure.', lead2: 'Más de 3 años construyendo, manteniendo y dando soporte a sistemas en producción.',
+      cv: 'Ver CV', photo: 'Foto de Mostafa Abdel-illah El Ansari', 'cap.role': 'Backend Developer<span class="at"> en Raona</span>', 'cap.since': 'Desde diciembre de 2023', career: 'Trayectoria',
+      big1: '“Soy desarrollador backend especializado en el ecosistema .NET y Microsoft Azure.”',
+      big2: '“Me gusta el código mantenible, bien testeado y pensado para crecer.”',
       p1: 'En Raona desarrollo funcionalidades de principio a fin: APIs y microservicios, procesos asíncronos con colas, almacenamiento en Azure y servicios de Windows para la transferencia de ficheros. También participo en el análisis y la estimación de tareas y en la resolución de incidencias en producción.',
       p2: 'Aplico SOLID, Clean Architecture y patrones de diseño, y uso herramientas de IA como Claude y OpenAI Codex para trabajar de forma más rápida y precisa.',
       'f.xp': 'Experiencia', 'f.xpv': '+3 años', 'f.sp': 'Especialidad', 'f.spv': 'Backend', 'f.loc': 'Ubicación',
@@ -1197,9 +1272,10 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
       lang: 'Idioma', menu: 'Menú', brand: "Mostafa Abdel-illah, anar a l'inici", nav: 'Seccions', theme: 'Canviar entre mode clar i fosc', contact: 'Contactar',
       't.inicio': 'Inici', 't.sobre': 'Sobre mi', 't.xp': 'Experiència', 't.sk': 'Habilitats', 't.pj': 'Projectes', 't.ct': 'Contacte',
       avail: 'Obert a noves oportunitats', role: 'Backend Developer .NET, C# i Azure',
-      lead1: 'Desenvolupo APIs REST i microserveis amb C# i ASP.NET Core sobre Microsoft Azure.', lead2: 'Més de 3 anys construint, mantenint i donant suport a sistemes en producció.', stage: 'Resum', sl1: 'Text 1 de 3', sl2: 'Text 2 de 3', sl3: 'Text 3 de 3',
-      cv: 'Veure el CV', photo: 'Foto de Mostafa Abdel-illah El Ansari', 'cap.role': 'Backend Developer a Raona', 'cap.since': 'Des de desembre de 2023', career: 'Trajectòria',
-      big: "“Soc desenvolupador backend especialitzat en l'ecosistema .NET i Microsoft Azure.<br>M'agrada el codi mantenible, ben testejat i pensat per créixer.”",
+      lead1: 'Desenvolupo APIs REST i microserveis amb C# i ASP.NET Core sobre Microsoft Azure.', lead2: 'Més de 3 anys construint, mantenint i donant suport a sistemes en producció.',
+      cv: 'Veure el CV', photo: 'Foto de Mostafa Abdel-illah El Ansari', 'cap.role': 'Backend Developer<span class="at"> a Raona</span>', 'cap.since': 'Des de desembre de 2023', career: 'Trajectòria',
+      big1: "“Soc desenvolupador backend especialitzat en l'ecosistema .NET i Microsoft Azure.”",
+      big2: "“M'agrada el codi mantenible, ben testejat i pensat per créixer.”",
       p1: "A Raona desenvolupo funcionalitats de principi a fi: APIs i microserveis, processos asíncrons amb cues, emmagatzematge a Azure i serveis de Windows per a la transferència de fitxers. També participo en l'anàlisi i l'estimació de tasques i en la resolució d'incidències en producció.",
       p2: "Aplico SOLID, Clean Architecture i patrons de disseny, i faig servir eines d'IA com Claude i OpenAI Codex per treballar de manera més ràpida i precisa.",
       'f.xp': 'Experiència', 'f.xpv': '+3 anys', 'f.sp': 'Especialitat', 'f.spv': 'Backend', 'f.loc': 'Ubicació',
@@ -1222,9 +1298,10 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
       lang: 'Language', menu: 'Menu', brand: 'Mostafa Abdel-illah, go to top', nav: 'Sections', theme: 'Switch between light and dark mode', contact: 'Contact me',
       't.inicio': 'Home', 't.sobre': 'About', 't.xp': 'Experience', 't.sk': 'Skills', 't.pj': 'Projects', 't.ct': 'Contact',
       avail: 'Open to new opportunities', role: '.NET Backend Developer, C# and Azure',
-      lead1: 'I build REST APIs and microservices with C# and ASP.NET Core on Microsoft Azure.', lead2: 'Over 3 years building, maintaining and supporting production systems.', stage: 'Summary', sl1: 'Text 1 of 3', sl2: 'Text 2 of 3', sl3: 'Text 3 of 3',
-      cv: 'View CV', photo: 'Photo of Mostafa Abdel-illah El Ansari', 'cap.role': 'Backend Developer at Raona', 'cap.since': 'Since December 2023', career: 'Career path',
-      big: "“I'm a backend developer specialised in the .NET ecosystem and Microsoft Azure.<br>I like code that is maintainable, well tested and built to grow.”",
+      lead1: 'I build REST APIs and microservices with C# and ASP.NET Core on Microsoft Azure.', lead2: 'Over 3 years building, maintaining and supporting production systems.',
+      cv: 'View CV', photo: 'Photo of Mostafa Abdel-illah El Ansari', 'cap.role': 'Backend Developer<span class="at"> at Raona</span>', 'cap.since': 'Since December 2023', career: 'Career path',
+      big1: "“I'm a backend developer specialised in the .NET ecosystem and Microsoft Azure.”",
+      big2: "“I like code that is maintainable, well tested and built to grow.”",
       p1: 'At Raona I build features end to end: APIs and microservices, asynchronous processing with queues, Azure storage and Windows services for file transfer. I also take part in task analysis and estimation and in resolving production incidents.',
       p2: 'I apply SOLID, Clean Architecture and design patterns, and use AI tools such as Claude and OpenAI Codex to work faster and more precisely.',
       'f.xp': 'Experience', 'f.xpv': '3+ years', 'f.sp': 'Focus', 'f.spv': 'Backend', 'f.loc': 'Location',
@@ -1315,7 +1392,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
   const skills = [
     {name:'Backend', icon:'server', items:['C#','.NET','ASP.NET Core','Entity Framework Core','LINQ','Windows Services','PHP','Symfony']},
     {name:{es:'Cloud y DevOps', ca:'Cloud i DevOps', en:'Cloud and DevOps'}, icon:'cloud', items:['Azure Functions','Storage Queues','Blob Storage','Table Storage','Application Insights','Azure DevOps','CI/CD','Docker']},
-    {name:{es:'Datos', ca:'Dades', en:'Data'}, icon:'db', items:['SQL Server','Azure Cosmos DB','MySQL','JSON','XML','XSL/XSLT']},
+    {name:{es:'Bases de datos', ca:'Bases de dades', en:'Databases'}, icon:'db', items:['SQL Server','Azure Cosmos DB','MySQL','JSON','XML','XSL/XSLT']},
     {name:{es:'Arquitectura y calidad', ca:'Arquitectura i qualitat', en:'Architecture and quality'}, icon:'layers', items:['APIs REST','Microservicios','Clean Architecture','SOLID','Patrones de diseño','JWT','OWASP','xUnit','Moq']},
     {name:'Frontend', icon:'monitor', items:['Angular','TypeScript','JavaScript','React Native','HTML5','CSS3 / SCSS','Bootstrap']},
     {name:{es:'IA y herramientas', ca:'IA i eines', en:'AI and tools'}, icon:'spark', items:['Claude','OpenAI Codex','Agentes de IA','Agent Skills','AGENTS.md','Prompt engineering','Git','GitFlow','Jira','Scrum']}
@@ -1338,8 +1415,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
      // repo aji-web: Angular 21 con TypeScript, prerender servido por nginx en Docker
      tags:['Angular','TypeScript','CSS','Docker','NGINX'], uses:['Angular','TypeScript','HTML5','CSS3 / SCSS','Docker']},
     {name:'Learn Code Path', kind:'Web', url:'https://github.com/mabdelansari/learn-code-path', code:true,
-     ill:[['API', {es:'REST con Laravel y JWT', ca:'REST amb Laravel i JWT', en:'REST with Laravel and JWT'}], ['Web', {es:'Next.js con SSR', ca:'Next.js amb SSR', en:'Next.js with SSR'}],
-          [{es:'Pagos', ca:'Pagaments', en:'Payments'}, {es:'Integración con Stripe', ca:'Integració amb Stripe', en:'Stripe integration'}], ['Prod', {es:'NGINX con SSL', ca:'NGINX amb SSL', en:'NGINX with SSL'}]],
+     ill:true, // esquema de arquitectura (ver illHtml)
      text:{es:'Plataforma de cursos con API REST en Laravel, frontend Next.js con SSR, JWT y pagos con Stripe, en producción con NGINX y SSL.',
            ca:'Plataforma de cursos amb API REST en Laravel, frontend Next.js amb SSR, JWT i pagaments amb Stripe, en producció amb NGINX i SSL.',
            en:'Course platform with a Laravel REST API, a Next.js SSR frontend, JWT and Stripe payments, running in production with NGINX and SSL.'},
@@ -1410,7 +1486,8 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
     document.querySelectorAll('[data-kh]').forEach(e => { e.innerHTML = d[e.dataset.kh]; });
     document.querySelectorAll('[data-ka]').forEach(e => { e.setAttribute('aria-label', d[e.dataset.ka]); });
     document.querySelectorAll('[data-kalt]').forEach(e => { e.alt = d[e.dataset.kalt]; });
-    document.querySelectorAll('.lng button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === lang)));
+    document.querySelectorAll('.lng [data-l]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === lang)));
+    document.querySelectorAll('.lng .lv').forEach(v => { v.textContent = lang.toUpperCase(); });
     // el CV se abre en el idioma de la web: inglés en EN; español en ES y CA
     document.querySelectorAll('[data-cv]').forEach(c => { c.href = lang === 'en' ? 'Mostafa-Abdel-EN.pdf' : 'Mostafa-Abdel-ES.pdf'; });
   }
@@ -1420,8 +1497,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
     // recorrido: empleos (se eligen) y, debajo, la formación como hitos anteriores
     $('jobs').innerHTML = jobs.map((j, k) =>
       `<li><button class="tj" type="button" data-job="${k}" data-now="${esc(L().now)}" aria-pressed="false" aria-controls="detail">
-        <span class="dot" aria-hidden="true"></span><b>${esc(fmtWhen(j.when))}</b><strong>${esc(j.role)}</strong>
-        <span class="co">${logo(j)}${esc(j.short)}<i>${dur(j.when)}</i></span></button></li>`).join('')
+        <span class="dot" aria-hidden="true"></span>${logo(j)}<strong>${esc(j.role)}</strong></button></li>`).join('')
     ;
     // una sola línea temporal: estudios y certificaciones, de lo más reciente a lo más antiguo
     const msLogo = '<svg viewBox="0 0 23 23"><path fill="#F25022" d="M1 1h10v10H1z"/><path fill="#7FBA00" d="M12 1h10v10H12z"/><path fill="#00A4EF" d="M1 12h10v10H1z"/><path fill="#FFB900" d="M12 12h10v10H12z"/></svg>';
@@ -1462,19 +1538,31 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
     bar.scrollTo({left: t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2, behavior: 'smooth'});
   });
 
+  // esquema de Learn Code Path: navegador → NGINX (SSL) → Next.js (SSR) → API Laravel (REST, JWT) → Stripe
+  const illHtml = () => {
+    const node = (a, ic, name, sub, cls = '') => `<div class="n ${cls}" style="grid-area:${a}">${ic}<strong>${name}</strong><span>${sub}</span></div>`;
+    const bm = f => `<i class="bm" style="--m:url(icons/${f})"></i>`;
+    const ar = (a, r) => `<svg class="ar" style="grid-area:${a}${r ? ';transform:rotate(' + r + 'deg)' : ''}" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>`;
+    return node('1/1', ui('globe'), esc(tx({es: 'Navegador', ca: 'Navegador', en: 'Browser'})), 'HTTPS')
+      + ar('1/2') + node('1/3', bm('d-nginx.svg'), 'NGINX', 'SSL')
+      + ar('1/4') + node('1/5', bm('d-nextjs.svg'), 'Next.js', 'SSR')
+      + ar('2/5', 90) + node('3/5', bm('d-laravel.svg'), 'Laravel', 'REST · JWT', 'acc')
+      + ar('3/4', 180) + node('3/3', bm('si-stripe.svg'), 'Stripe', esc(tx({es: 'Pagos', ca: 'Pagaments', en: 'Payments'})));
+  };
+
   // índice: los nombres en grande son el selector; a la derecha, las ventanas de los tres proyectos apiladas
   function renderProjects() {
     $('pjs').innerHTML = projects.map((p, k) =>
       `<li><button class="pn" type="button" data-p="${k}" aria-pressed="false" aria-controls="pdetail">${ui('arrow')}<strong>${esc(p.name)}</strong><span>${esc(tx(p.kind))}${p.status ? ', ' + esc(tx(p.status).toLowerCase()) : ''}</span></button></li>`).join('');
     if ($('deck').children.length) {
       $('deck').querySelectorAll('.win').forEach(w => { const p = projects[+w.dataset.p], im = w.querySelector('img');
-        if (im) im.alt = `${L().preview} ${p.name}`; else w.querySelector('.ill').innerHTML = p.ill.map(([a, b]) => `<p><b>${esc(tx(a))}</b>${esc(tx(b))}</p>`).join(''); });
+        if (im) im.alt = `${L().preview} ${p.name}`; else w.querySelector('.ill').innerHTML = illHtml(); });
       return;
     }
     $('deck').innerHTML = projects.map((p, k) =>
       `<figure class="win" data-p="${k}"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(host(p.url))}</span></div>${p.shot
         ? `<img src="${p.shot}" alt="${esc(L().preview)} ${esc(p.name)}">`
-        : `<div class="ill" aria-hidden="true">${p.ill.map(([a, b]) => `<p><b>${esc(tx(a))}</b>${esc(tx(b))}</p>`).join('')}</div>`}</figure>`).join('');
+        : `<div class="ill lcp" aria-hidden="true">${illHtml()}</div>`}</figure>`).join('');
   }
   let proj = -1;
   function showProj(k, quiet) {
@@ -1731,27 +1819,129 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
     const n = names();
     if (cur >= 0) { $('nowS').textContent = n[cur]; }
   }
-  // Inicio: los tres mensajes se relevan solos (cada segmento se llena y pasa al siguiente);
-  // se detiene al pasar el ratón o el foco, con la pestaña oculta o con Inicio fuera de pantalla
+  // Inicio: la presentación como respuesta de una API. Cada vuelta: se escribe la petición, queda pendiente,
+  // llega el 200 OK y se escriben llaves y campos; tras una pausa se desvanece y empieza otra petición.
+  // Los textos salen del diccionario en cada paso (un cambio de idioma a mitad no mezcla idiomas).
   {
-    const hl = document.querySelector('.hl'), sls = [...document.querySelectorAll('#hmsg .sl')], sds = [...document.querySelectorAll('.sd')];
-    let si = 0, hov = false, vis = true;
-    const showS = i => {
-      const prev = si; si = (i + sls.length) % sls.length;
-      sls.forEach((s, k) => { s.classList.toggle('on', k === si); s.classList.toggle('past', k === prev && k !== si); s.setAttribute('aria-hidden', String(k !== si)); });
-      sds.forEach((b, k) => { b.classList.remove('on'); b.setAttribute('aria-current', String(k === si)); });
-      void hl.offsetWidth; sds[si].classList.add('on');
+    const api = $('api'), panels = [...api.querySelectorAll('.rq')];
+    panels.forEach(p => { p.dataset.path = p.querySelector('.pt').textContent; });
+    let token = 0, vis = true, wake = null;
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    // cada texto se pinta en dos trozos: lo escrito y el resto (invisible, pero ocupando su sitio), así
+    // nada cambia de tamaño ni de línea mientras se escribe
+    const put = (el, full, n) => {
+      if (!el._tt || el._tt.parentNode !== el) { el.textContent = ''; el._tt = el.appendChild(document.createElement('span')); el._tt.className = 'tt'; el._tr = el.appendChild(document.createElement('span')); el._tr.className = 'tr'; }
+      el._tt.textContent = full.slice(0, n); el._tr.textContent = full.slice(n);
     };
-    const pause = () => hl.toggleAttribute('data-paused', hov || !vis || document.hidden);
-    sds.forEach((b, k) => { b.addEventListener('click', () => showS(k)); b.addEventListener('animationend', e => { if (e.animationName === 'sfill') showS(si + 1); }); });
-    hl.addEventListener('pointerenter', () => { hov = true; pause(); });
-    hl.addEventListener('pointerleave', () => { hov = false; pause(); });
-    hl.addEventListener('focusin', () => { hov = true; pause(); });
-    hl.addEventListener('focusout', () => { hov = false; pause(); });
-    document.addEventListener('visibilitychange', pause);
-    new IntersectionObserver(es => { vis = es[0].isIntersecting; pause(); }).observe($('inicio'));
+    const type = (el, full, speed, my) => new Promise(res => {
+      let n = 0, last = 0;
+      el.classList.add('ty-on');
+      const step = t => {
+        if (my !== token) return res(false);
+        if (!last) last = t;
+        n += Math.max(1, Math.round((t - last) / speed)); last = t;
+        const f = full();
+        put(el, f, n);
+        if (n >= f.length) { el.classList.remove('ty-on'); return res(true); }
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+    const waitVisible = () => vis ? Promise.resolve() : new Promise(r => { wake = r; });
+    // cada campo tiene su propia petición: GET /api/role, /api/work, /api/experience. Se muestran de una en una
+    // (las tres se apilan en la misma celda, así el alto es el de la más alta y nada salta entre peticiones)
+    async function play() {
+      const my = ++token;
+      api.classList.add('stack', 'anim');
+      for (;;) {
+        for (const rq of panels) {
+          const pt = rq.querySelector('.pt'), val = rq.querySelector('[data-ty]'), parts = [...rq.querySelectorAll('.br, .f')];
+          panels.forEach(p => p.classList.toggle('cur', p === rq));
+          api.classList.remove('out'); rq.dataset.ph = '0';
+          parts.forEach(p => p.classList.remove('on'));
+          put(val, L()[val.dataset.k] || '', 0); put(pt, rq.dataset.path, 0);
+          await waitVisible(); if (my !== token) return;
+          await sleep(450); if (my !== token) return;
+          if (!await type(pt, () => rq.dataset.path, 28, my)) return;
+          rq.dataset.ph = '1'; await sleep(650); if (my !== token) return;
+          rq.dataset.ph = '2'; await sleep(350); if (my !== token) return;
+          for (const p of parts) {
+            p.classList.add('on');
+            if (p.contains(val)) { if (!await type(val, () => L()[val.dataset.k] || '', 16, my)) return; await sleep(200); }
+            else await sleep(220);
+            if (my !== token) return;
+          }
+          await sleep(4500); if (my !== token) return;
+          api.classList.add('out'); await sleep(550);
+        }
+      }
+    }
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+      new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && wake) { wake(); wake = null; } }).observe($('inicio'));
+      play();
+    }
   }
 
+  // diálogo de Sobre mí: las dos frases se relevan cada pocos segundos; quieto fuera de pantalla y con movimiento reducido
+  {
+    const d = document.getElementById('dlg'), ps = d && [...d.children];
+    if (d) {
+      if (matchMedia('(prefers-reduced-motion:reduce)').matches) d.classList.add('static');
+      else {
+        let i = 0, on = false, t = null;
+        const next = () => { ps[i].classList.remove('on'); i = (i + 1) % ps.length; ps[i].classList.add('on'); };
+        new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !t) t = setInterval(next, 5200); else if (!v && t) { clearInterval(t); t = null; } }, {threshold: .3}).observe(d);
+      }
+    }
+  }
+  // red neuronal 3D del fondo de Inicio: nodos en capas que giran en perspectiva; la activación recorre las capas
+  {
+    const cv = document.getElementById('nn'), ctx = cv && cv.getContext('2d');
+    if (ctx) {
+      const layers = [3, 5, 5, 5, 2], act = [[0, 2], [1, 3], [1, 2], [0, 3], [1]];
+      const nodes = layers.map((n, l) => Array.from({length: n}, (_, i) => {
+        const a = i / n * Math.PI * 2 + l * 1.1, r = n === 2 ? .55 : 1.05;
+        return {x: (l - 2) * 1.05, y: n === 1 ? 0 : (i / (n - 1) - .5) * (n === 2 ? 1.6 : 2.6), z: Math.sin(a) * r, on: act[l].includes(i), l};
+      }));
+      let W = 0, H = 0, dpr = 1, col = '81,43,212', bg = '245,246,248', last = 0, raf = 0, vis = true, t0 = performance.now();
+      const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+      const rgb = c => (c.match(/d+(.d+)?/g) || []).slice(0, 3).join(',');
+      const colors = () => { col = rgb(getComputedStyle(cv.parentNode).color) || col; bg = rgb(getComputedStyle(document.body).backgroundColor) || bg; };
+      const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; };
+      const pulse = (t, k) => { const u = (((t / 5.2 - k * .135) % 1) + 1) % 1; return u < .14 ? .18 + .82 * u / .14 : u < .4 ? 1 : u < .7 ? 1 - .82 * (u - .4) / .3 : .18; };
+      const draw = now => {
+        raf = 0;
+        const t = (now - t0) / 1000, th = reduce ? .5 : t * .28, tilt = .42 + (reduce ? 0 : Math.sin(t * .31) * .12);
+        const cs = Math.cos(th), sn = Math.sin(th), ct = Math.cos(tilt), st = Math.sin(tilt);
+        const mob = W < 520, s = mob ? W * .17 : Math.min(W * .1, 150), cx = W * (mob ? .64 : .77), cy = mob ? H * .5 : Math.min(H * .4, 300);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+        const P = nodes.map(c => c.map(n => {
+          const x = n.x * cs + n.z * sn, z0 = -n.x * sn + n.z * cs, y = n.y * ct - z0 * st, z = n.y * st + z0 * ct, k = 7 / (7 + z);
+          return {X: cx + x * s * k, Y: cy + y * s * k, k, d: .45 + .55 * Math.min(1, Math.max(0, (z + 2.5) / -5 + 1)), n};
+        }));
+        ctx.lineCap = 'round';
+        for (let l = 0; l < P.length - 1; l++) for (const a of P[l]) for (const b of P[l + 1]) {
+          const hot = a.n.on && b.n.on, p = hot ? pulse(t, l + .5) : 0, d = (a.d + b.d) / 2;
+          ctx.strokeStyle = 'rgba(' + col + ',' + (hot ? (.15 + .75 * p) * d : .28 * d) + ')'; ctx.lineWidth = hot ? 1.2 + 1.2 * p : 1;
+          ctx.beginPath(); ctx.moveTo(a.X, a.Y); ctx.lineTo(b.X, b.Y); ctx.stroke();
+        }
+        // los nodos más lejanos primero
+        const all = P.flat().sort((u, v) => u.d - v.d);
+        for (const q of all) {
+          const r = (q.n.on ? 6.5 : 5) * q.k * (mob ? .7 : 1), p = q.n.on ? pulse(t, q.n.l) : 0;
+          ctx.beginPath(); ctx.arc(q.X, q.Y, r, 0, 6.2832);
+          ctx.fillStyle = q.n.on ? 'rgba(' + col + ',' + (.3 + .7 * p) * q.d + ')' : 'rgba(' + bg + ',' + (.85 * q.d) + ')'; ctx.fill();
+          ctx.strokeStyle = 'rgba(' + col + ',' + (q.n.on ? .9 : .6) * q.d + ')'; ctx.lineWidth = 1.4; ctx.stroke();
+        }
+        if (!reduce && vis) raf = requestAnimationFrame(draw);
+      };
+      const start = () => { if (!raf) { last = 0; raf = requestAnimationFrame(draw); } };
+      size(); colors(); draw(performance.now());
+      addEventListener('resize', () => { size(); if (reduce || !vis) draw(performance.now()); });
+      setInterval(colors, 800);
+      new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !reduce) start(); }, {threshold: 0}).observe(document.getElementById('inicio'));
+    }
+  }
   // barra de progreso del encabezado: vacía en Inicio y llena al llegar al final, en Contacto
   const appEl = document.querySelector('.app');
   let spTick = false;
@@ -1845,6 +2035,15 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
   if (!LANGS.includes(start)) { try { start = localStorage.getItem('lang'); } catch {} }
   if (!LANGS.includes(start)) { const nav = (navigator.language || 'es').slice(0, 2).toLowerCase(); start = LANGS.includes(nav) ? nav : 'es'; }
   setLang(start, false);
+  // desplegable de idioma: se cierra al elegir, al pulsar fuera o con Escape
+  document.querySelectorAll('.lng').forEach(w => {
+    const b = w.querySelector('.lsel'), m = w.querySelector('.lmenu');
+    const set = o => { b.setAttribute('aria-expanded', String(o)); m.hidden = !o; };
+    b.addEventListener('click', () => set(m.hidden));
+    w.addEventListener('click', e => { if (e.target.closest('[data-l]')) set(false); });
+    document.addEventListener('click', e => { if (!m.hidden && !e.target.closest('.lng')) set(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) { set(false); b.focus(); } });
+  });
   document.addEventListener('click', e => { const b = e.target.closest('.lng button[data-l]'); if (b && b.dataset.l !== lang) setLang(b.dataset.l, true); });
 
   /* ---- menú móvil ---- */
