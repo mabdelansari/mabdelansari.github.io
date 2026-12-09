@@ -439,12 +439,15 @@ dl div:not(.lg) dd{margin-top:4px;text-wrap:balance;font-size:clamp(20px,min(1.7
 .tj[aria-pressed=true] strong{color:var(--accent)}
 .xpl .xedu{margin:clamp(18px,3.4vh,34px) 0 clamp(4px,1vh,10px);font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:.01em}
 .tl.edu::before{background:var(--line)}
-.acc{display:none}
 @media (min-width:821px){
   .about > .facts{grid-template-columns:minmax(0,1fr);align-self:center;margin:0}
   .about > .facts div{border-left:0;padding-left:0}
   .about > .facts div + div{border-top:1px solid var(--line)}
-  .fm{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,72px);align-items:start}
+  /* estudios y certificaciones apilados a la izquierda; a la derecha los idiomas, con los anillos y la leyenda en paralelo */
+  .fm{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(28px,3.4vh,40px) clamp(40px,6vw,112px);align-items:start}
+  .fm > .fcol:nth-child(1){grid-column:1;grid-row:1}
+  .fm > .fcol:nth-child(2){grid-column:1;grid-row:2}
+  .fm > .fcol:nth-child(3){grid-column:2;grid-row:1 / span 2;align-self:center}
 }
 .fm{display:grid;gap:36px}
 .fcol > .cl{margin-bottom:10px}
@@ -457,9 +460,16 @@ dl div:not(.lg) dd{margin-top:4px;text-wrap:balance;font-size:clamp(20px,min(1.7
 #formacion .md strong,#formacion .md > span:last-child{grid-column:2;margin:0}
 #formacion .md strong{font-size:14.5px}
 #formacion .md > span:last-child{justify-content:flex-start;font-size:13px}
-#formacion .langviz{grid-template-columns:minmax(0,1fr);justify-items:center;gap:18px}
-#formacion .lgd{width:100%}
-#formacion .rings{width:clamp(130px,min(13vw,22vh),190px)}
+#formacion .langviz{grid-template-columns:auto minmax(0,1fr);justify-items:stretch;align-items:center;gap:clamp(16px,3vw,44px)}
+#formacion .lgd{width:auto}
+#formacion .rings{width:clamp(150px,min(17vw,34vh),240px)}
+@media (max-width:820px){
+  #formacion .langviz{grid-template-columns:auto minmax(0,1fr);gap:16px}
+  #formacion .rings{width:clamp(104px,30vw,150px)}
+  #formacion .lgd li{gap:8px}
+  #formacion .lgd li strong{font-size:14px}
+  #formacion .lgd li span{font-size:12px}
+}
 .tj.ms{padding-block:8px;cursor:default}
 .tj.ms .dot{width:12px;height:12px;margin:4px 0 0 4px;border-width:2px;border-color:var(--line)}
 .tj.ms strong{font-size:15px;font-stretch:100%;color:var(--muted)}
@@ -781,16 +791,17 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   #inicio{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);display:flex;flex-direction:column}
   #inicio .wrap{flex:1;align-content:center}
   #pdetail,#jobs .tj{scroll-margin-top:72px}
-  #detail{display:none}
-  .acc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
-  .acc-in{min-height:0;overflow:hidden;opacity:0;transform:translateY(-8px);transition:opacity .35s var(--ease),transform .5s var(--ease)}
-  .tj[aria-pressed=true] + .acc{grid-template-rows:1fr}
-  .tj[aria-pressed=true] + .acc > .acc-in{opacity:1;transform:none;transition-delay:.08s}
-  .acc-b{padding:6px 0 18px 38px;overflow:visible}
-  .acc-b .tags{justify-content:flex-start;margin-bottom:14px}
-  .tj:not(.ms) .co::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .35s var(--ease)}
-  .tj[aria-pressed=true] .co::after{transform:rotate(225deg)}
-  .tl .tj:not(.ms){padding-bottom:12px}
+  /* Experiencia: los dos empleos en paralelo, como pestañas; al pulsar uno cambia el contenido de debajo */
+  #jobs.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  #jobs.tl::before{display:none}
+  #jobs .tj{grid-template-columns:minmax(0,1fr);align-content:start;height:100%;padding:8px 0 12px;border-bottom:2px solid var(--line);transition:border-color .3s var(--ease)}
+  #jobs .tj > :not(.dot){grid-column:1}
+  #jobs .tj .dot,#jobs li:first-child .tj::after{display:none}
+  #jobs .tj strong{font-size:16px}
+  #jobs .tj .co{font-size:13px}
+  #jobs .tj[aria-pressed=true]{border-bottom-color:var(--accent)}
+  #jobs li{display:grid}
+  #detail{margin-top:2px}
   .sheet:not([hidden]){position:fixed;z-index:4}
 }
 
@@ -1296,8 +1307,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
     $('jobs').innerHTML = jobs.map((j, k) =>
       `<li><button class="tj" type="button" data-job="${k}" data-now="${esc(L().now)}" aria-pressed="false" aria-controls="detail">
         <span class="dot" aria-hidden="true"></span><b>${esc(fmtWhen(j.when))}</b><strong>${esc(j.role)}</strong>
-        <span class="co">${logo(j)}${esc(j.short)}<i>${dur(j.when)}</i></span></button>
-        <div class="acc"><div class="acc-in"><div class="detail acc-b">${tags(j.tags)}${jobGroups(j)}</div></div></div></li>`).join('')
+        <span class="co">${logo(j)}${esc(j.short)}<i>${dur(j.when)}</i></span></button></li>`).join('')
     ;
     $('edu').innerHTML = career.filter(c => c.go === 'sobre-mi').map(c =>
       `<li><div class="tj ms"><span class="dot" aria-hidden="true"></span><b>${esc(c.when)}</b><strong>${esc(tx(c.what))}</strong><span class="co"><span class="logo edu"><img src="${c.logo}" alt="${esc(L().logo)} ${esc(c.where)}" width="24" height="24"></span>${esc(c.where)}</span></div></li>`).reverse().join('');
@@ -1538,14 +1548,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
       ${jobGroups(j)}`;
     if (!quiet) { d.classList.remove('swap'); void d.offsetWidth; d.classList.add('swap'); }
   }
-  // móvil: cada empleo se despliega en su sitio (acordeón); pulsar el abierto lo pliega. En escritorio, el detalle va a la derecha
-  $('jobs').addEventListener('click', e => {
-    const b = e.target.closest('.tj:not(.ms)'); if (!b) return;
-    const k = +b.dataset.job;
-    if (!flow()) { showJob(k); return; }
-    if (b.getAttribute('aria-pressed') === 'true') { b.setAttribute('aria-pressed', 'false'); return; }
-    job = -1; showJob(k, true);
-  });
+  $('jobs').addEventListener('click', e => { const b = e.target.closest('.tj:not(.ms)'); if (b) showJob(+b.dataset.job); });
 
   // luz que sigue al cursor por las celdas de Experiencia (solo con ratón)
   if (matchMedia('(hover:hover)').matches)
@@ -1608,8 +1611,8 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
       if (st.dataset.proj != null) showProj(+st.dataset.proj);
       go(ids.indexOf(st.dataset.go));
       // en móvil el detalle queda debajo del recorrido / del índice: se desplaza hasta él
-      const tgt = st.dataset.job != null ? $('jobs').querySelector(`[data-job="${st.dataset.job}"]`) : st.dataset.proj != null ? $('pdetail') : null;
-      if (tgt && flow()) setTimeout(() => tgt.scrollIntoView({behavior: 'smooth', block: 'start'}), 450);
+      const tgt = st.dataset.job != null ? $('jobs') : st.dataset.proj != null ? $('pdetail') : null;
+      if (tgt && flow()) setTimeout(() => tgt.scrollIntoView({behavior: 'smooth', block: 'start'}), 120);
       return;
     }
     const sg = e.target.closest('.seg');
