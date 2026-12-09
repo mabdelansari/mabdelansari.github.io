@@ -785,9 +785,9 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   /* móvil: título, orbe, filtro y categorías, en ese orden */
   #habilidades .xsh,#skills{display:contents}
   #habilidades .xsh h2{order:1;margin-bottom:0}
-  #skills .hub{order:2;padding-block:22px 6px}
+  #skills .hub{order:2;padding-block:clamp(40px,9vw,56px) 6px}
   #habilidades .flt{order:3;margin:6px 0 22px}
-  #skills .sktabs{order:4;display:flex;gap:18px;overflow-x:auto;margin:0 calc(var(--gut) * -1) 14px;padding:0 var(--gut);scrollbar-width:none;border-bottom:1px solid var(--line)}
+  #skills .sktabs{order:4;display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;margin:0 calc(var(--gut) * -1) 14px;padding:0 var(--gut);scrollbar-width:none;border-bottom:1px solid var(--line)}
   .sktabs::-webkit-scrollbar{display:none}
   .skt{flex:none;min-height:44px;padding:0 2px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--muted);font:600 15px var(--font);font-stretch:90%;white-space:nowrap;cursor:pointer;transition:color .25s,border-color .25s var(--ease)}
   .skt[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--accent)}
@@ -1382,7 +1382,9 @@ html,body{height:auto;overflow:visible}
     skTab = +t.dataset.g;
     $('skills').querySelectorAll('.skt').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.g === skTab)));
     $('skills').querySelectorAll('.sg').forEach(g => g.classList.toggle('on', +g.dataset.g === skTab));
-    t.scrollIntoView({inline: 'center', block: 'nearest', behavior: 'smooth'});
+    // la barra solo se desplaza en horizontal: se centra la pestaña sin mover la página
+    const bar = t.parentElement;
+    bar.scrollTo({left: t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2, behavior: 'smooth'});
   });
 
   // índice: los nombres en grande son el selector; a la derecha, las ventanas de los tres proyectos apiladas
