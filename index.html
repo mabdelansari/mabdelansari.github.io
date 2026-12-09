@@ -238,6 +238,20 @@ h1,h2{font-weight:600;font-stretch:80%;letter-spacing:-.03em;line-height:.98}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 @keyframes unveil{from{clip-path:inset(100% 0 0 0 round 24px)}to{clip-path:inset(0 0 0 0 round 24px)}}
 
+/* entradas al desplazar: las pone el script (sin JS o con movimiento reducido todo se ve desde el principio) */
+.rv{opacity:0}
+.rv.vis{animation:rise .7s var(--ease) var(--rd,0s) both}
+.st .wd{opacity:0}
+.st.vis .wd{animation:word .5s ease both;animation-delay:calc(var(--w) * 24ms)}
+.dlg p.on .wd{animation:word .45s ease both;animation-delay:calc(.2s + var(--w) * 55ms)}
+@keyframes word{from{opacity:0;filter:blur(5px)}to{opacity:1;filter:none}}
+.pills.pst:not(.vis) li{opacity:0}
+.pills.pst.vis li{animation:rise .45s var(--ease) backwards;animation-delay:calc(var(--n) * 40ms)}
+.detail.swap .grp li{animation:rise .45s var(--ease) backwards;animation-delay:.12s}
+.detail.swap .grp li:nth-child(2){animation-delay:.2s}
+.detail.swap .grp li:nth-child(3){animation-delay:.28s}
+.detail.swap .grp li:nth-child(n+4){animation-delay:.36s}
+
 /* ---------- sobre mí ---------- */
 .about{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(32px,5vw,96px);row-gap:clamp(18px,3vh,32px);align-items:center}
 .about > .photo{grid-row:1 / span 2}
@@ -245,7 +259,7 @@ h1,h2{font-weight:600;font-stretch:80%;letter-spacing:-.03em;line-height:.98}
 .about > .facts{grid-column:2;grid-row:2;align-self:start;margin:0}
 /* presentación como diálogo: dos burbujas planas que se relevan en la misma celda (el alto es el de la más alta) */
 .dlg{display:grid;font-size:clamp(21px,min(1.9vw,3.3vh),28px);line-height:1.35;font-weight:500;letter-spacing:-.01em}
-.dlg p{grid-area:1 / 1;align-self:stretch;justify-self:stretch;margin:0;padding:16px 20px;border-radius:20px 20px 20px 6px;background:var(--accent-soft);opacity:0;transform:translateY(6px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.dlg p{grid-area:1 / 1;align-self:stretch;justify-self:stretch;margin:0;padding:16px 20px;border-radius:20px 20px 20px 6px;background:var(--accent-soft);opacity:0;transform:translateY(10px) scale(.94);transform-origin:left bottom;transition:opacity .4s var(--ease),transform .5s var(--ease)}
 .dlg p.on{opacity:1;transform:none}
 .dlg.static{gap:12px}
 .dlg.static p{grid-area:auto;align-self:start;justify-self:start;opacity:1;transform:none}
@@ -431,7 +445,7 @@ details.also{margin-top:clamp(10px,2vh,20px)}
 .pills li.sel,.skg[data-f] .pills li.sel{opacity:1;background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 /* pie de Habilidades: «también he trabajado con» o la ficha de la tecnología elegida */
 /* barra de categorías: solo en móvil */
-.sktabs{display:none}
+.skbar{display:none}
 .skfoot{margin-top:clamp(14px,2.6vh,28px);min-height:44px;display:grid;align-items:center}
 .skfoot details.also{margin:0}
 .hint-sk{color:var(--muted);display:block;margin-top:6px}
@@ -702,8 +716,12 @@ a.tj.ms:is(:hover,:focus-visible) .tt .ui{color:var(--accent);transform:translat
 .rings{width:clamp(170px,min(16vw,28vh),236px);height:auto;transform:rotate(-90deg);overflow:visible}
 .rings circle{fill:none;stroke-width:12}
 .rings .trk{stroke:var(--line);opacity:.7}
-.ring{stroke:var(--c);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.3s var(--ease) var(--d),opacity .3s}
-.slide.on .ring{stroke-dashoffset:calc(100 - var(--p))}
+.ring{stroke:var(--c);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.5s var(--ease) var(--d),opacity .3s}
+.langviz.vis .ring{stroke-dashoffset:calc(100 - var(--p))}
+.rings text{opacity:0;transition:opacity .6s .5s}
+.langviz.vis .rings text{opacity:1}
+.langviz .lgd li{translate:16px 0;visibility:hidden;transition:opacity .3s,translate .5s var(--ease),visibility 0s .5s}
+.langviz.vis .lgd li{translate:none;visibility:visible;transition:opacity .3s,translate .6s var(--ease) calc(var(--n) * .18s + .1s),visibility 0s calc(var(--n) * .18s + .1s)}
 .rings text{transform:rotate(90deg);transform-origin:120px 120px;text-anchor:middle;fill:var(--ink)}
 .rings .n{font:600 34px var(--font);font-stretch:80%}
 .rings .t{font:500 12px var(--font);fill:var(--muted)}
@@ -923,10 +941,16 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   #habilidades .xsh h2{order:1;margin-bottom:0}
   #skills .hub{order:2;padding-block:clamp(32px,8.5vw,40px) 28px}
   #habilidades .flt{order:3;margin:6px 0 4px}
-  #skills .sktabs{order:4;display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;margin:0 calc(var(--gut) * -1) 14px;padding:0 var(--gut);scrollbar-width:none;border-bottom:1px solid var(--line)}
+  /* selector segmentado dentro de los márgenes: pastilla que se desliza hasta la categoría elegida y bordes difuminados si queda más por ver */
+  #skills .skbar{order:4;display:block;min-width:0;margin:0 0 14px;padding:3px;border:1px solid var(--line);border-radius:14px}
+  .sktabs{--fl:0px;--fr:0px;position:relative;display:flex;gap:2px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:11px;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent)}
   .sktabs::-webkit-scrollbar{display:none}
-  .skt{flex:none;min-height:44px;padding:0 2px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--muted);font:600 15px var(--font);font-stretch:90%;white-space:nowrap;cursor:pointer;transition:color .25s,border-color .25s var(--ease)}
-  .skt[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--accent)}
+  .sktabs.more-l{--fl:36px}
+  .sktabs.more-r{--fr:36px}
+  .skind{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:11px;background:var(--accent);transition:transform .45s var(--ease),width .45s var(--ease)}
+  .skt{position:relative;z-index:1;flex:1 0 auto;min-height:44px;padding:0 14px;border:0;border-radius:11px;background:none;color:var(--muted);font:600 14.5px var(--font);font-stretch:90%;white-space:nowrap;cursor:pointer;transition:color .3s}
+  .skt[aria-pressed=true]{color:var(--on-accent)}
   #skills .skcol{display:contents}
   #skills .sg{display:none;order:5;padding:6px 0 0}
   #skills .sg.on{display:block;animation:rise .45s var(--ease) both}
@@ -1534,6 +1558,18 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
   const tags = t => `<div class="tags">${t.map(x => `<span>${ic(x)}${esc(tn(x))}</span>`).join('')}</div>`;
   const host = u => u.replace(/^https?:\/\//, '');
 
+  // párrafos y diálogo: cada palabra en su propio span para escribirlos como una respuesta en streaming
+  function splitWords() {
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    document.querySelectorAll('#sobre-mi .txt p, #proyectos .shp, #contacto .txt p').forEach(p => {
+      p.replaceChildren(...p.textContent.trim().split(/\s+/).flatMap((w, n) => {
+        const s = document.createElement('span');
+        s.className = 'wd'; s.style.setProperty('--w', n); s.textContent = w;
+        return n ? [' ', s] : [s];
+      }));
+    });
+  }
+
   /* ---- textos fijos del HTML ---- */
   function applyStatic() {
     const d = L();
@@ -1548,6 +1584,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
     document.querySelectorAll('.lng .lv').forEach(v => { v.textContent = lang.toUpperCase(); });
     // el CV se abre en el idioma de la web: inglés en EN; español en ES y CA
     document.querySelectorAll('[data-cv]').forEach(c => { c.href = lang === 'en' ? 'Mostafa-Abdel-EN.pdf' : 'Mostafa-Abdel-ES.pdf'; });
+    splitWords();
   }
 
   /* ---- render de los datos ---- */
@@ -1577,20 +1614,41 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
   const core = ['C#', '.NET', 'ASP.NET Core', 'Azure', 'SQL Server', 'Git'];
   function renderSkills() {
     const group = (s, k) => `<section class="sg${k === skTab ? ' on' : ''}" data-g="${k}"><header>${ui(s.icon)}<h3>${esc(tx(s.name))}</h3></header>
-      <ul class="pills">${s.items.map(i => `<li data-u="${where(i)}"><button class="pb" type="button" aria-pressed="false" data-t="${esc(i)}">${ic(i)}${esc(tn(i))}</button></li>`).join('')}</ul></section>`;
+      <ul class="pills">${s.items.map((i, n) => `<li style="--n:${n}" data-u="${where(i)}"><button class="pb" type="button" aria-pressed="false" data-t="${esc(i)}">${ic(i)}${esc(tn(i))}</button></li>`).join('')}</ul></section>`;
     $('skills').innerHTML = `<div class="skcol l">${[0, 2, 3].map(k => group(skills[k], k)).join('')}</div>
-      <div class="sktabs" role="group" aria-label="${esc(L().cats)}">${[0, 2, 3, 1, 4, 5].map(k => [skills[k], k]).map(([g, k]) => `<button class="skt" type="button" data-g="${k}" aria-pressed="${k === skTab}">${esc(tx(g.name))}</button>`).join('')}</div>
+      <div class="skbar"><div class="sktabs" role="group" aria-label="${esc(L().cats)}">${[0, 2, 3, 1, 4, 5].map(k => [skills[k], k]).map(([g, k]) => `<button class="skt" type="button" data-g="${k}" aria-pressed="${k === skTab}">${esc(tx(g.name))}</button>`).join('')}<i class="skind" aria-hidden="true"></i></div></div>
       <div class="hub"><span class="k">${esc(L().core)}</span><div class="sys"><div class="orbit" aria-hidden="true"><i class="beam"></i></div><div class="orb"><strong><span class="sr">${esc(L().coreName)}</span><span class="lk1" aria-hidden="true">.NET</span><i aria-hidden="true"></i><span class="lk2" aria-hidden="true">Azure</span></strong></div>
         <ul class="core">${core.map((i, k) => `<li style="--a:${k * 360 / core.length - 90}deg"><button class="pb" type="button" aria-pressed="false" data-t="${esc(i)}" title="${esc(i)}" aria-label="${esc(i)}">${ic(i)}</button></li>`).join('')}</ul></div></div>
       <div class="skcol r">${[1, 4, 5].map(k => group(skills[k], k)).join('')}</div>`;
+    watchTabs();
   }
   // móvil: solo se ve la categoría elegida; las demás se eligen con las pestañas
-  let skTab = 0;
+  let skTab = 0, tabsRO = null;
+  function placeTab() {
+    const bar = $('skills').querySelector('.sktabs'), b = bar?.querySelector('.skt[aria-pressed=true]');
+    if (!b) return;
+    const i = bar.querySelector('.skind');
+    i.style.width = b.offsetWidth + 'px';
+    i.style.transform = `translateX(${b.offsetLeft}px)`;
+    edgeTabs(bar);
+  }
+  function edgeTabs(bar) {
+    bar.classList.toggle('more-l', bar.scrollLeft > 4);
+    bar.classList.toggle('more-r', bar.scrollLeft < bar.scrollWidth - bar.clientWidth - 4);
+  }
+  function watchTabs() {
+    const bar = $('skills').querySelector('.sktabs');
+    tabsRO?.disconnect();
+    tabsRO = new ResizeObserver(placeTab);
+    [bar, ...bar.querySelectorAll('.skt')].forEach(e => tabsRO.observe(e));
+    bar.addEventListener('scroll', () => edgeTabs(bar), {passive: true});
+  }
   $('skills').addEventListener('click', e => {
     const t = e.target.closest('.skt'); if (!t) return;
     skTab = +t.dataset.g;
     $('skills').querySelectorAll('.skt').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.g === skTab)));
     $('skills').querySelectorAll('.sg').forEach(g => g.classList.toggle('on', +g.dataset.g === skTab));
+    placeTab();
     // la barra solo se desplaza en horizontal: se centra la pestaña sin mover la página
     const bar = t.parentElement;
     bar.scrollTo({left: t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2, behavior: 'smooth'});
@@ -1642,10 +1700,10 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
   const shade = [100, 80, 64, 50, 38];
   function renderLangs() {
     $('langviz').innerHTML = `<svg class="rings" viewBox="0 0 240 240" aria-hidden="true">${langs.map((l, k) => { const r = 110 - k * 17;
-        return `<circle class="trk" cx="120" cy="120" r="${r}"/><circle class="ring" data-i="${k}" cx="120" cy="120" r="${r}" pathLength="100" style="--p:${l[2]};--d:${k * .12}s;--c:color-mix(in srgb,var(--accent) ${shade[k]}%,transparent)"/>`; }).join('')}
+        return `<circle class="trk" cx="120" cy="120" r="${r}"/><circle class="ring" data-i="${k}" cx="120" cy="120" r="${r}" pathLength="100" style="--p:${l[2]};--d:${k * .18}s;--c:color-mix(in srgb,var(--accent) ${shade[k]}%,transparent)"/>`; }).join('')}
         <text x="120" y="118" class="n">${langs.length}</text><text x="120" y="138" class="t">${esc(L().nlangs)}</text></svg>
       <div class="lgd"><h3><svg class="ui" aria-hidden="true"><use href="#i-globe"/></svg>${esc(L().langs)}</h3><ul>${langs.map((l, k) =>
-        `<li data-i="${k}" tabindex="0" style="--c:color-mix(in srgb,var(--accent) ${shade[k]}%,transparent)"><i aria-hidden="true"></i><strong>${esc(tx(l[0]))}</strong><span>${esc(tx(LV[l[1]]))}</span></li>`).join('')}</ul></div>`;
+        `<li data-i="${k}" tabindex="0" style="--n:${k};--c:color-mix(in srgb,var(--accent) ${shade[k]}%,transparent)"><i aria-hidden="true"></i><strong>${esc(tx(l[0]))}</strong><span>${esc(tx(LV[l[1]]))}</span></li>`).join('')}</ul></div>`;
   }
   // al señalar un idioma de la leyenda, su anillo se queda encendido y el resto se apaga
   const lightRing = k => document.querySelectorAll('#langviz .ring, #langviz li').forEach(e => e.classList.toggle('dim', k != null && e.dataset.i !== String(k)));
@@ -1962,7 +2020,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
       else {
         let i = 0, on = false, t = null;
         const next = () => { ps[i].classList.remove('on'); i = (i + 1) % ps.length; ps[i].classList.add('on'); };
-        new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !t) t = setInterval(next, 5200); else if (!v && t) { clearInterval(t); t = null; } }, {threshold: .3}).observe(d);
+        new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !t) { ps[i].classList.remove('on'); void d.offsetWidth; ps[i].classList.add('on'); t = setInterval(next, 5200); } else if (!v && t) { clearInterval(t); t = null; } }, {threshold: .3}).observe(d);
       }
     }
   }
@@ -2189,6 +2247,32 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
   window.addEventListener('resize', placeInd);
   document.fonts?.ready.then(placeInd);
   go(Math.max(0, ids.indexOf(location.hash.slice(1))), {force: true});
+
+  /* ---- entradas al desplazar ---- */
+  {
+    const lv = $('langviz'), calm = reduce.matches;
+    // los anillos se dibujan cada vez que vuelven a la pantalla
+    if (calm) lv.classList.add('vis');
+    else new IntersectionObserver(es => lv.classList.toggle('vis', es[0].isIntersecting), {threshold: .25}).observe(lv);
+    if (!calm) {
+      // el resto entra una sola vez
+      const seenIn = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('vis'); seenIn.unobserve(e.target);
+      }), {rootMargin: '0px 0px -24px 0px'});
+      const order = new Map();
+      document.querySelectorAll('.slide:not(#inicio) h2, .about .photo, .facts > div, #jobs > li, #detail, #edu > li, #habilidades .flt, #skills .hub, .skbar, .skfoot, #pjs > li, #deck, #pdetail, .links > li').forEach(el => {
+        const n = order.get(el.parentElement) || 0; order.set(el.parentElement, n + 1);
+        el.style.setProperty('--rd', Math.min(n * 90, 450) + 'ms');
+        el.classList.add('rv');
+        // al terminar se quitan las clases para no pisar hovers ni atenuados
+        el.addEventListener('animationend', function done(ev) { if (ev.target !== el) return; el.classList.remove('rv', 'vis'); el.removeEventListener('animationend', done); });
+        seenIn.observe(el);
+      });
+      document.querySelectorAll('#sobre-mi .txt > p, #proyectos .shp, #contacto .txt p').forEach(p => { p.classList.add('st'); seenIn.observe(p); });
+      document.querySelectorAll('#skills .pills').forEach(u => { u.classList.add('pst'); seenIn.observe(u); });
+    }
+  }
 
 
   /* ---- tema: sigue al sistema; el botón lo fija ---- */
