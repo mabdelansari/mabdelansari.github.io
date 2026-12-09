@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mostafa Abdel-illah El Ansari</title>
+<title>Mostafa Abdel-illah El Ansari · Backend Developer .NET</title>
 <meta name="description" content="Backend Developer .NET en Barcelona. APIs REST y microservicios con C#, ASP.NET Core y Microsoft Azure.">
 <meta name="theme-color" content="#F5F6F8">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -32,12 +32,21 @@
 <meta name="twitter:title" content="Mostafa Abdel-illah El Ansari · Backend Developer .NET">
 <meta name="twitter:description" content="APIs REST y microservicios con C#, ASP.NET Core y Microsoft Azure.">
 <meta name="twitter:image" content="https://mabdelansari.github.io/og.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Mostafa Abdel-illah El Ansari","jobTitle":"Backend Developer .NET",
+ "url":"https://mabdelansari.github.io/","image":"https://mabdelansari.github.io/profile.jpg",
+ "address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressCountry":"ES"},
+ "worksFor":{"@type":"Organization","name":"Raona"},
+ "sameAs":["https://github.com/mabdelansari","https://www.linkedin.com/in/mabdelansari"],
+ "knowsAbout":["C#",".NET","ASP.NET Core","Microsoft Azure","SQL Server","REST APIs","Microservices"],
+ "knowsLanguage":["es","ca","en","ar","fr"]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
 <style>
-/* IDEA    una aplicación de una sola pantalla: cabecera con pestañas, escenario que se desliza en horizontal y pie con el progreso.
-           Cada sección cabe en el viewport; dentro, lo que se toca crece (filas de habilidades, tarjetas de proyecto).
+/* IDEA    una sola página con scroll vertical: cabecera fija con pestañas y siete secciones apiladas.
+           Cada sección ocupa al menos la pantalla; dentro, lo que se toca cambia el contenido (empleos, habilidades, proyectos).
    COLOR   gris frío #F5F6F8, tinta #0F1222, violeta .NET #512BD4 como único acento. Oscuro: #0C0E14 con violeta #A08BFF.
    TYPE    una sola familia, Instrument Sans. Titulares estrechos (eje wdth) y apretados; texto a ancho normal.
    MOTION  una única entrada al cargar en Inicio; después, solo responde a la persona. */
@@ -91,13 +100,11 @@ h1,h2{font-weight:600;font-stretch:80%;letter-spacing:-.03em;line-height:.98}
 .actions{display:flex;align-items:center;gap:10px;justify-self:end}
 /* selector de idioma: tres botones en una píldora de filete; el activo, en tinta */
 .lng{display:flex;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--line)}
-.lng button{min-width:36px;height:30px;padding:0 8px;border:0;border-radius:999px;background:none;color:var(--muted);font:600 12px var(--font);letter-spacing:.02em;cursor:pointer;transition:background .2s,color .2s}
+.lng button{min-width:40px;height:34px;padding:0 8px;border:0;border-radius:999px;background:none;color:var(--muted);font:600 13px var(--font);letter-spacing:.02em;cursor:pointer;transition:background .2s,color .2s}
 .lng button:hover{color:var(--ink)}
 .lng button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid transparent;background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:var(--glass-shadow);cursor:pointer;transition:border-color .2s,background .2s}
 .icon:hover{border-color:var(--muted);background:var(--glass-hi)}
-.icon:disabled{opacity:.35;cursor:default}
-.icon:disabled:hover{border-color:transparent;background:var(--glass)}
 .icon svg{width:18px;height:18px}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;
@@ -119,7 +126,7 @@ h1,h2{font-weight:600;font-stretch:80%;letter-spacing:-.03em;line-height:.98}
 .tags span{font-size:13px;font-weight:500;padding:4px 10px;border-radius:8px;background:var(--accent-soft);color:var(--ink)}
 
 /* ---------- inicio ---------- */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto;gap:clamp(24px,4.5vh,48px) clamp(32px,6vw,112px);justify-content:stretch}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:clamp(24px,4.5vh,48px) clamp(32px,6vw,112px);justify-content:stretch}
 .intro{align-self:center}
 .avail{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 12px;border-radius:999px;background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:var(--glass-shadow);font-size:14px;font-weight:500}
 .avail i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent)}
@@ -153,7 +160,10 @@ h1,h2{font-weight:600;font-stretch:80%;letter-spacing:-.03em;line-height:.98}
 @keyframes unveil{from{clip-path:inset(100% 0 0 0 round 24px)}to{clip-path:inset(0 0 0 0 round 24px)}}
 
 /* ---------- sobre mí ---------- */
-.about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,96px);align-items:start}
+.about{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(32px,5vw,96px);row-gap:clamp(18px,3vh,32px);align-items:center}
+.about > .photo{grid-row:1 / span 2}
+.about > .txt{grid-column:2;grid-row:1;align-self:end}
+.about > .facts{grid-column:2;grid-row:2;align-self:start;margin:0}
 .about .big{font-size:clamp(21px,min(1.9vw,3.3vh),28px);line-height:1.35;font-weight:500;letter-spacing:-.01em}
 .about .txt p+p{margin-top:14px}
 .about .txt p:not(.big){color:var(--muted)}
@@ -163,9 +173,6 @@ dl div{background:var(--glass);padding:clamp(12px,2vh,18px) 18px}
 dt{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
 dt .ui{width:15px;height:15px;color:var(--accent)}
 dd{margin:2px 0 0;font-weight:600;line-height:1.3}
-.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-.edu h3{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;margin-bottom:6px}
-.edu h3 .ui{color:var(--accent)}
 .list{list-style:none;margin:0;padding:0}
 .list li{padding:10px 0;border-top:1px solid var(--line)}
 .list strong{display:block;font-weight:600;font-size:15px;line-height:1.35}
@@ -240,7 +247,7 @@ dd{margin:2px 0 0;font-weight:600;line-height:1.3}
 .ill p{display:flex;align-items:center;gap:12px;margin:0;font-weight:600;font-stretch:85%;font-size:clamp(14px,1.9vh,18px);letter-spacing:-.01em;color:var(--muted);white-space:nowrap}
 .ill p+p{border-top:1px solid var(--line)}
 .ill p:first-child{color:var(--ink)}
-.ill b{flex:none;min-width:44px;font-size:11px;font-weight:600;font-stretch:100%;text-align:center;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.ill b{flex:none;min-width:44px;font-size:12px;font-weight:600;font-stretch:100%;text-align:center;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 .ill p:first-child b{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 /* detalle del proyecto: vista previa grande a la izquierda, datos y acción a la derecha */
 .shp{margin-top:8px}
@@ -266,16 +273,7 @@ dd{margin:2px 0 0;font-weight:600;line-height:1.3}
 .foot{color:var(--muted);font-size:13px;margin-top:clamp(24px,5vh,48px)}
 
 /* ---------- pie: progreso ---------- */
-.bot{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:10px var(--gut);background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border-top:1px solid var(--glass-edge);box-shadow:0 1px 0 var(--glass-line) inset}
 .now-s,.menu-b{display:none}
-.where{font-size:14px;color:var(--muted)}
-.where strong{color:var(--ink);font-weight:600;margin-right:8px;white-space:nowrap}
-.pager{display:flex;align-items:center;gap:12px}
-.segs{display:flex;gap:4px;list-style:none;margin:0;padding:0}
-.seg{display:grid;align-items:center;width:34px;height:44px;border:0;background:none;padding:0;cursor:pointer}
-.seg::before{content:"";height:4px;border-radius:4px;background:var(--line);transition:background .3s}
-.seg:hover::before{background:var(--muted)}
-.seg[aria-current=true]::before{background:var(--accent)}
 .hint{justify-self:end;font-size:13.5px;color:var(--muted)}
 .hint kbd{font:600 12px var(--font);color:var(--ink);border:1px solid var(--glass-edge);background:var(--glass-hi);border-radius:6px;padding:1px 7px}
 
@@ -286,6 +284,10 @@ dd{margin:2px 0 0;font-weight:600;line-height:1.3}
 .ti.si,.bm{background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 .bm{display:inline-block;width:18px;height:18px;flex:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) img.ti.mono{filter:invert(1)}}
+/* pantallas táctiles: objetivos de al menos 44 px */
+@media (pointer:coarse){.pills .pb{min-height:44px}.lng button{min-height:44px;min-width:44px}.pn,.tj{min-height:44px}}
+/* el botón Contactar de la cabecera repite la pestaña Contacto: en pantallas medias invadía las pestañas */
+@media (max-width:1400px){.top .actions .btn{display:none}}
 :root[data-theme=dark] img.ti.mono{filter:invert(1)}
 .tags span,.pills li{display:inline-flex;align-items:center;gap:7px}
 .logo{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;overflow:hidden;background:#161A2E;color:#fff;
@@ -306,7 +308,6 @@ dd{margin:2px 0 0;font-weight:600;line-height:1.3}
 .tabs{background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .icon{background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-color:transparent}
 .icon:hover{background:var(--accent-soft);border-color:transparent}
-.icon:disabled:hover{background:none}
 .avail{background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0}
 .btn{background:var(--pane);box-shadow:none;border-color:var(--line)}
 .btn:hover{background:var(--accent-soft);border-color:var(--accent)}
@@ -449,11 +450,8 @@ dl div:not(.lg) dd{margin-top:4px;text-wrap:balance;font-size:clamp(20px,min(1.7
 .tj[aria-pressed=true] .dot{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px var(--accent-soft)}
 .tj[aria-pressed=true] strong{color:var(--accent)}
 .xpl .xedu{margin:clamp(18px,3.4vh,34px) 0 clamp(4px,1vh,10px);font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:.01em}
-.tl.edu::before{background:var(--line)}
+.tl.learn::before{background:var(--line)}
 @media (min-width:821px){
-  .about > .facts{grid-template-columns:minmax(0,1fr);align-self:center;margin:0}
-  .about > .facts div{border-left:0;padding-left:0}
-  .about > .facts div + div{border-top:1px solid var(--line)}
   /* estudios y certificaciones apilados a la izquierda; a la derecha los idiomas, con los anillos y la leyenda en paralelo */
   .fm{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(28px,3.4vh,40px) clamp(40px,6vw,112px);align-items:start}
   .fm > .fcol:nth-child(1){grid-column:1}
@@ -461,7 +459,7 @@ dl div:not(.lg) dd{margin-top:4px;text-wrap:balance;font-size:clamp(20px,min(1.7
 }
 .fm{display:grid;gap:36px}
 .fcol > .cl{margin-bottom:10px}
-#formacion .tl.edu{margin-top:2px}
+#formacion .tl.learn{margin-top:2px}
 #formacion .creds{grid-template-columns:minmax(0,1fr);row-gap:0}
 #formacion .creds::before{display:none}
 #formacion .creds .cl{margin-bottom:10px}
@@ -490,12 +488,12 @@ dl div:not(.lg) dd{margin-top:4px;text-wrap:balance;font-size:clamp(20px,min(1.7
 a.tj.ms{text-decoration:none;cursor:pointer}
 a.tj.ms:is(:hover,:focus-visible) strong,a.tj.ms:is(:hover,:focus-visible) .co{color:var(--accent)}
 a.tj.ms:is(:hover,:focus-visible) .dot{border-color:var(--accent)}
-.tl.edu .tt{display:flex;align-items:center;gap:6px;min-width:0}
-.tl.edu .tt strong{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tl.edu .tt .ui{flex:none;width:12px;height:12px;color:var(--muted);transition:color .2s,transform .2s var(--ease)}
+.tl.learn .tt{display:flex;align-items:center;gap:6px;min-width:0}
+.tl.learn .tt strong{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl.learn .tt .ui{flex:none;width:12px;height:12px;color:var(--muted);transition:color .2s,transform .2s var(--ease)}
 a.tj.ms:is(:hover,:focus-visible) .tt .ui{color:var(--accent);transform:translate(2px,-2px)}
 .tj .co .logo.edu svg,.tj .co .logo.edu .bm{width:100%;height:100%;padding:3px}
-.tl li:first-child .tj[aria-pressed]::after{content:attr(data-now);position:absolute;right:0;top:12px;font-size:11.5px;font-weight:600;color:var(--ok)}
+.tl li:first-child .tj[aria-pressed]::after{content:attr(data-now);position:absolute;right:0;top:12px;font-size:12px;font-weight:600;color:var(--ok)}
 .xpw .detail .xh{grid-template-columns:minmax(0,1fr)}
 .xpw .detail .tags{justify-content:flex-start}
 .xpw .detail .xh{gap:10px;padding-bottom:14px}
@@ -645,7 +643,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
 .win:not(.front):hover{filter:none}
 .win .bar{display:flex;align-items:center;gap:5px;height:24px;padding:0 10px;background:var(--glass-hi);border-bottom:1px solid var(--glass-edge)}
 .win .bar i{width:7px;height:7px;border-radius:50%;background:light-dark(#C9CCD8,#3A3F57)}
-.win .bar span{margin-left:10px;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win .bar span{margin-left:10px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .win img,.win .ill{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center}
 
 /* cambio de idioma: se repinta sin transiciones para que no parpadee */
@@ -701,7 +699,9 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   .top{grid-template-columns:auto 1fr auto}
   .tabs{justify-self:center}
   .brand > span:last-child,.actions .btn{display:none}
-  .about{grid-template-columns:minmax(0,1fr)}
+  .about{grid-template-columns:minmax(0,1fr);align-items:start}
+  .about > .photo{grid-row:auto;width:120px;border-radius:20px}
+  .about > .txt,.about > .facts{grid-column:1;grid-row:auto}
   .about .txt{max-width:72ch}
   .skg{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sg:not(:nth-child(3n+1)),.sg:nth-child(n+4){border-left:0;border-top:0}
@@ -717,7 +717,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   .top::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc((var(--cur,0) + 1) / 6 * 100%);background:var(--accent);transition:width .5s var(--ease)}
   .brand > span:last-child{display:none}
   .now-s{display:block;margin:0;font-weight:600;font-size:16px;font-stretch:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .tabs,.actions .lng,.actions #theme,.actions .btn,.bot{display:none}
+  .tabs,.actions .lng,.actions #theme,.actions .btn{display:none}
   .menu-b{display:grid;border-color:var(--line)}
   .menu-b path{transition:transform .3s var(--ease);transform-origin:12px 12px}
   .menu-b[aria-expanded=true] .l1{transform:translateY(3px) rotate(45deg)}
@@ -746,14 +746,13 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   .ind{border-radius:10px}
   .wrap{padding:24px 16px 32px;justify-content:flex-start}
   .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
-  .photo{grid-row:1;width:112px;border-radius:20px}
   .photo figcaption{display:none}
   .hero h1{margin-top:16px}
   .career{grid-template-columns:minmax(0,1fr);border-top:0;border-left:1px solid var(--line);margin-left:4px}
   .step{padding:2px 0 16px 22px}
   .step::before{top:6px;left:-5px}
   .about,.ct,.xp{grid-template-columns:minmax(0,1fr)}
-  dl,.edu{grid-template-columns:minmax(0,1fr)}
+  dl{grid-template-columns:minmax(0,1fr)}
   dl{grid-template-columns:repeat(3,minmax(0,1fr))}
   .langs{grid-template-columns:repeat(3,minmax(0,1fr))}
   .jobs{width:100%}
@@ -777,6 +776,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   #skills{grid-template-columns:minmax(0,1fr);gap:22px}
   #skills::before,#skills .sg::after{display:none}
   .hub{order:-1;padding-block:30px 10px}
+  .lgd li{min-height:44px}
   /* tecnologías: objetivos táctiles más altos en móvil */
   .pills{gap:8px}
   .pills .pb{min-height:36px;padding:6px 12px}
@@ -790,9 +790,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   dl div{padding-inline:12px}
   dl div:first-child,dl .lg{padding-left:0}
   .ct h2{font-size:clamp(56px,18vw,96px)}
-  .bot{grid-template-columns:1fr auto;padding:8px 16px}
   .hint{display:none}
-  .seg{width:22px}
 }
 /* móvil estrecho: con el selector de idioma, la marca se queda en el monograma */
 @media (max-width:480px){
@@ -803,7 +801,6 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:1px solid var(--line)}
   dl div{padding-left:0}
   .job .logo{display:none}
-  .where span{display:none}
 }
 
 /* una sola página con scroll vertical, en escritorio y en móvil; la cabecera (fija) lleva a cada sección */
@@ -815,7 +812,6 @@ html,body{height:auto;overflow:visible}
 .track{display:block;height:auto;transform:none;transition:none}
 .slide{height:auto;overflow:visible;scroll-margin-top:var(--hh)}
 .slide + .slide{border-top:1px solid var(--line)}
-.bot{display:none}
 @media (min-width:821px){
   .slide{display:flex;flex-direction:column;min-height:calc(100vh - var(--hh));min-height:calc(100svh - var(--hh))}
   .wrap{flex:1;width:100%}
@@ -829,17 +825,16 @@ html,body{height:auto;overflow:visible}
   #jobs .tj strong{font-size:16px}
   #jobs .tj .co{gap:6px;font-size:13px}
   #jobs .tj .co .logo{width:20px;height:20px;border-radius:6px}
-  #jobs .tj .co i{padding:0 7px;font-size:11px}
+  #jobs .tj .co i{padding:0 7px;font-size:12px}
   #detail{margin-top:2px}
   .sheet:not([hidden]){position:fixed;z-index:4}
 }
 
 /* inicio en móvil */
 @media (max-width:820px){
-  .hero{grid-template-columns:auto minmax(0,1fr);column-gap:16px;row-gap:0;align-items:center}
+  .hero{grid-template-columns:minmax(0,1fr);row-gap:0;align-items:center}
   .intro{display:contents}
-  .photo{grid-row:1;grid-column:1;width:84px;border-radius:20px}
-  .avail{grid-row:1;grid-column:2;align-self:center;margin:0;font-size:14px;line-height:1.35;align-items:flex-start}
+  .avail{grid-column:1;margin:0;font-size:14px;line-height:1.35;align-items:flex-start}
   .avail i{margin-top:5px;flex:none}
   .hero h1,.hero .role,.hero .lead,.hero .btns,.hero .career,.hero .sr{grid-column:1 / -1}
   .hero h1{margin-top:22px;font-size:clamp(38px,11vw,52px)}
@@ -963,16 +958,16 @@ html,body{height:auto;overflow:visible}
             <a class="btn" href="https://github.com/mabdelansari" target="_blank" rel="noopener"><i class="bm" style="--m:url(https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg)" aria-hidden="true"></i>GitHub</a>
           </div>
         </div>
-        <figure class="photo in" style="--d:.2s">
-          <img src="profile.jpg" alt="Foto de Mostafa Abdel-illah El Ansari" data-kalt="photo" width="800" height="800">
-          <figcaption><span class="logo sm"><img src="img/raona.png" alt="Logo de Raona" width="300" height="300"></span><div><strong data-k="cap.role">Backend Developer en Raona</strong><span data-k="cap.since">Desde diciembre de 2023</span></div></figcaption>
-        </figure>
       </div></section>
 
       <!-- Sobre mí -->
       <section class="slide" id="sobre-mi" aria-labelledby="h-sobre"><div class="wrap">
         <div class="sh"><h2 id="h-sobre" data-k="t.sobre">Sobre mí</h2></div>
         <div class="about">
+          <figure class="photo">
+            <img src="profile.jpg" alt="Foto de Mostafa Abdel-illah El Ansari" data-kalt="photo" width="800" height="800">
+            <figcaption><span class="logo sm"><img src="img/raona.png" alt="Logo de Raona" width="300" height="300"></span><div><strong data-k="cap.role">Backend Developer en Raona</strong><span data-k="cap.since">Desde diciembre de 2023</span></div></figcaption>
+          </figure>
           <div class="txt">
             <p class="big" data-k="big">Soy desarrollador backend especializado en el ecosistema .NET y Microsoft Azure. Me gusta el código mantenible, bien testeado y pensado para crecer.</p>
             <p data-k="p1">En Raona desarrollo funcionalidades de principio a fin: APIs y microservicios, procesos asíncronos con colas, almacenamiento en Azure y servicios de Windows para la transferencia de ficheros. También participo en el análisis y la estimación de tareas y en la resolución de incidencias en producción.</p>
@@ -999,8 +994,7 @@ html,body{height:auto;overflow:visible}
         <div class="sh"><h2 id="h-cred" data-k="edu">Formación</h2></div>
         <div class="fm">
           <div class="fcol">
-            <h3 class="cl"><svg class="ui" aria-hidden="true"><use href="#i-cap"/></svg><span data-k="edcert">Formación y certificaciones</span></h3>
-            <ol class="tl edu" id="edu"></ol>
+            <ol class="tl learn" id="edu" aria-label="Formación y certificaciones" data-ka="edcert"></ol>
           </div>
           <div class="fcol"><div class="langviz" id="langviz"></div></div>
         </div>
@@ -1051,16 +1045,15 @@ html,body{height:auto;overflow:visible}
 
     </div>
   </main>
-
-  <footer class="bot">
-    <p class="where" aria-live="polite"><strong id="where">Inicio</strong><span id="count">1 de 6</span></p>
-    <div class="pager">
-      <button class="icon" id="prev" type="button" aria-label="Sección anterior" data-ka="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <ol class="segs" id="segs"></ol>
-      <button class="icon" id="next" type="button" aria-label="Sección siguiente" data-ka="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-    </div>
-    <p class="hint" data-kh="hint">Muévete con <kbd>←</kbd> <kbd>→</kbd> o la rueda del ratón</p>
-  </footer>
+  <noscript>
+    <section style="max-width:720px;margin:0 auto;padding:32px 20px;font:16px/1.55 system-ui,sans-serif">
+      <h1>Mostafa Abdel&#8209;illah El Ansari</h1>
+      <p>Backend Developer .NET en Barcelona. APIs REST y microservicios con C#, ASP.NET Core y Microsoft Azure. Más de 3 años de experiencia: Raona (desde 12/2023) y Soficat Xerox (09/2023 – 12/2023).</p>
+      <p>Proyectos: <a href="https://mostrain.com">Mostrain</a>, <a href="https://aji.mostrain.com">AJI</a> y <a href="https://github.com/mabdelansari/learn-code-path">Learn Code Path</a>.</p>
+      <p><a href="Mostafa-Abdel-ES.pdf">CV (ES)</a> · <a href="Mostafa-Abdel-EN.pdf">Resume (EN)</a> · <a href="https://www.linkedin.com/in/mabdelansari">LinkedIn</a> · <a href="https://github.com/mabdelansari">GitHub</a> · <a href="mailto:m.abdelansari@gmail.com">m.abdelansari@gmail.com</a></p>
+      <p>Esta web necesita JavaScript para mostrar el contenido completo.</p>
+    </section>
+  </noscript>
 
 
 </div>
@@ -1075,7 +1068,7 @@ html,body{height:auto;overflow:visible}
   const LANGS = ['es', 'ca', 'en'];
   const I = {
     es: {
-      title: 'Mostafa Abdel-illah El Ansari', desc: 'Backend Developer .NET en Barcelona. APIs REST y microservicios con C#, ASP.NET Core y Microsoft Azure.',
+      title: 'Mostafa Abdel-illah El Ansari · Backend Developer .NET', desc: 'Backend Developer .NET en Barcelona. APIs REST y microservicios con C#, ASP.NET Core y Microsoft Azure.',
       lang: 'Idioma', menu: 'Menú', brand: 'Mostafa Abdel-illah, ir al inicio', nav: 'Secciones', theme: 'Cambiar entre modo claro y oscuro', contact: 'Contactar',
       't.inicio': 'Inicio', 't.sobre': 'Sobre mí', 't.xp': 'Experiencia', 't.sk': 'Habilidades', 't.pj': 'Proyectos', 't.ct': 'Contacto',
       avail: 'Abierto a nuevas oportunidades', role: 'Backend Developer .NET, C# y Azure',
@@ -1100,7 +1093,7 @@ html,body{height:auto;overflow:visible}
       noUse: 'El CV no la asocia a un empleo ni a un proyecto concretos.', see: 'Ver'
     },
     ca: {
-      title: 'Mostafa Abdel-illah El Ansari', desc: 'Backend Developer .NET a Barcelona. APIs REST i microserveis amb C#, ASP.NET Core i Microsoft Azure.',
+      title: 'Mostafa Abdel-illah El Ansari · Backend Developer .NET', desc: 'Backend Developer .NET a Barcelona. APIs REST i microserveis amb C#, ASP.NET Core i Microsoft Azure.',
       lang: 'Idioma', menu: 'Menú', brand: "Mostafa Abdel-illah, anar a l'inici", nav: 'Seccions', theme: 'Canviar entre mode clar i fosc', contact: 'Contactar',
       't.inicio': 'Inici', 't.sobre': 'Sobre mi', 't.xp': 'Experiència', 't.sk': 'Habilitats', 't.pj': 'Projectes', 't.ct': 'Contacte',
       avail: 'Obert a noves oportunitats', role: 'Backend Developer .NET, C# i Azure',
@@ -1125,7 +1118,7 @@ html,body{height:auto;overflow:visible}
       noUse: 'El CV no la vincula a cap feina ni a cap projecte concret.', see: 'Veure'
     },
     en: {
-      title: 'Mostafa Abdel-illah El Ansari', desc: '.NET Backend Developer in Barcelona. REST APIs and microservices with C#, ASP.NET Core and Microsoft Azure.',
+      title: 'Mostafa Abdel-illah El Ansari · .NET Backend Developer', desc: '.NET Backend Developer in Barcelona. REST APIs and microservices with C#, ASP.NET Core and Microsoft Azure.',
       lang: 'Language', menu: 'Menu', brand: 'Mostafa Abdel-illah, go to top', nav: 'Sections', theme: 'Switch between light and dark mode', contact: 'Contact me',
       't.inicio': 'Home', 't.sobre': 'About', 't.xp': 'Experience', 't.sk': 'Skills', 't.pj': 'Projects', 't.ct': 'Contact',
       avail: 'Open to new opportunities', role: '.NET Backend Developer, C# and Azure',
@@ -1600,8 +1593,6 @@ html,body{height:auto;overflow:visible}
   const ids = slides.map(s => s.id);
   const tabs = [...document.querySelectorAll('.tab')];
   const names = () => tabs.map(t => t.textContent);
-  $('segs').innerHTML = tabs.map((t, k) => `<li><button class="seg" type="button" data-i-seg="${k}"></button></li>`).join('');
-  const segs = [...document.querySelectorAll('.seg')];
   let cur = -1;
 
   function placeInd() {
@@ -1613,8 +1604,7 @@ html,body{height:auto;overflow:visible}
   }
   function labels() {
     const n = names();
-    segs.forEach((b, k) => b.setAttribute('aria-label', n[k]));
-    if (cur >= 0) { $('where').textContent = n[cur]; $('nowS').textContent = n[cur]; $('count').textContent = `${cur + 1} ${L().of} ${slides.length}`; }
+    if (cur >= 0) { $('nowS').textContent = n[cur]; }
   }
   const flowMQ = matchMedia('(max-width:820px)'), flow = () => true;
   function go(i, opts = {}) {
@@ -1627,10 +1617,7 @@ html,body{height:auto;overflow:visible}
     slides.forEach((s, k) => { s.inert = !flow() && k !== i; s.classList.toggle('on', flow() || k === i); });
     tabs.forEach((t, k) => t.setAttribute('aria-current', String(k === i)));
     document.querySelectorAll('.sn').forEach((t, k) => t.setAttribute('aria-current', String(k === i)));
-    segs.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
     labels();
-    $('prev').disabled = i === 0;
-    $('next').disabled = i === slides.length - 1;
     if (flow()) { if (!opts.silent && (i || !opts.force)) slides[i].scrollIntoView({behavior: opts.force ? 'auto' : 'smooth', block: 'start'}); }
     else slides[i].scrollTop = 0;
     placeInd();
@@ -1648,13 +1635,9 @@ html,body{height:auto;overflow:visible}
       if (tgt && flow()) setTimeout(() => tgt.scrollIntoView({behavior: 'smooth', block: 'start'}), 120);
       return;
     }
-    const sg = e.target.closest('.seg');
-    if (sg) { go(+sg.dataset.iSeg); return; }
     const a = e.target.closest('a[href^="#"]');
     if (a && ids.includes(a.hash.slice(1))) { e.preventDefault(); go(ids.indexOf(a.hash.slice(1))); }
   });
-  $('prev').addEventListener('click', () => go(cur - 1));
-  $('next').addEventListener('click', () => go(cur + 1));
 
   document.addEventListener('keydown', e => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
