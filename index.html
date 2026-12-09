@@ -113,7 +113,7 @@ h1,h2{font-weight:600;font-stretch:80%;letter-spacing:-.03em;line-height:.98}
 .lsel[aria-expanded=true] .chev{transform:rotate(180deg)}
 .lmenu{position:absolute;z-index:6;top:calc(100% + 6px);right:0;width:max-content;min-width:100%;display:grid;gap:2px;padding:6px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 18px 36px -14px rgba(10,8,30,.4);animation:rise .22s var(--ease) both}
 .lmenu[hidden]{display:none}
-.lmenu button{min-height:40px;padding:0 14px;border:0;border-radius:10px;background:none;color:var(--muted);font:500 14px var(--font);text-align:left;white-space:nowrap;cursor:pointer}
+.lmenu button{min-height:40px;padding:0 14px;border:0;border-radius:10px;background:none;color:var(--muted);font:500 14px var(--font);text-align:start;white-space:nowrap;cursor:pointer}
 .lmenu button:hover{background:var(--accent-soft);color:var(--ink)}
 .lmenu button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .sheet-f .lmenu{top:auto;bottom:calc(100% + 6px);right:auto;left:0}
@@ -150,7 +150,7 @@ h1,h2{font-weight:600;font-stretch:80%;letter-spacing:-.03em;line-height:.98}
 @media (prefers-reduced-motion:reduce){.avail i{animation:none}}
 .hero h1{font-size:clamp(56px,min(11vw,19vh),190px);line-height:.98;letter-spacing:-.035em;margin-top:clamp(16px,3vh,28px)}
 /* «Soy» pequeño y discreto; el nombre grande; los dos apellidos debajo, en una sola línea y más pequeños */
-.hero h1 .iam{display:inline-block;vertical-align:baseline;font-size:max(15px,.22em);font-weight:500;font-stretch:100%;letter-spacing:0;line-height:1;color:var(--muted);margin-right:.25em}
+.hero h1 .iam{display:inline-block;vertical-align:baseline;font-size:max(15px,.22em);font-weight:500;font-stretch:100%;letter-spacing:0;line-height:1;color:var(--muted);margin-inline-end:.25em}
 .hero h1 .nm{display:inline-block;vertical-align:baseline}
 /* nombre y apellidos en Russo One (SIL OFL), en mayúsculas: nombre en contorno hueco y apellidos macizos */
 .hero h1 .nm,.hero h1 .ap{font-family:"Russo One",var(--font);font-weight:400;font-stretch:100%;letter-spacing:0;text-transform:uppercase}
@@ -180,9 +180,9 @@ h1,h2{font-weight:600;font-stretch:80%;letter-spacing:-.03em;line-height:.98}
 .api{font:500 clamp(13px,min(1.2vw,2.3vh),17px)/1.65 ui-monospace,"Cascadia Mono","SF Mono",Consolas,Menlo,monospace;color:var(--muted);max-width:78ch;font-variant-ligatures:none}
 .api .req{color:var(--muted);margin-bottom:2px}
 .api .req .v{color:var(--accent);font-weight:700}
-.api .req .st{margin-left:10px;font-size:.92em}
+.api .req .st{margin-inline-start:10px;font-size:.92em}
 .api .req .st b{color:var(--ok);font-weight:700}
-.api .f{padding-left:4ch;text-indent:-2ch;margin-left:2ch}
+.api .f{padding-inline-start:4ch;text-indent:-2ch;margin-inline-start:2ch}
 .api .k{color:var(--muted)}
 .api .s{color:var(--ink);text-wrap:pretty}
 .api .s.a{color:var(--accent);font-weight:700}
@@ -205,7 +205,7 @@ h1,h2{font-weight:600;font-stretch:80%;letter-spacing:-.03em;line-height:.98}
 @keyframes pop{from{opacity:0;transform:translateY(3px)}}
 .api .tt{position:relative}
 .api .tr{visibility:hidden}
-.api .ty-on .tt::after{content:"";position:absolute;left:100%;top:.2em;width:.55ch;height:1.1em;margin-left:2px;background:var(--accent);animation:blink 1s steps(1) infinite}
+.api .ty-on .tt::after{content:"";position:absolute;left:100%;top:.2em;width:.55ch;height:1.1em;margin-inline-start:2px;background:var(--accent);animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.api .ty-on .tt::after{animation:none}}
 
@@ -223,7 +223,7 @@ h1,h2{font-weight:600;font-stretch:80%;letter-spacing:-.03em;line-height:.98}
 
 .career{grid-column:1 / -1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .career li{position:relative}
-.step{position:relative;display:block;width:100%;text-align:left;border:0;background:none;padding:22px 16px 4px 0;cursor:pointer;border-radius:8px}
+.step{position:relative;display:block;width:100%;text-align:start;border:0;background:none;padding:22px 16px 4px 0;cursor:pointer;border-radius:8px}
 .step::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--muted);transition:background .2s,border-color .2s,transform .3s var(--ease)}
 .step b{display:block;font-size:13px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
 .step strong{display:block;font-size:15.5px;font-weight:600;line-height:1.3;margin-top:4px;transition:color .2s}
@@ -240,17 +240,17 @@ h1,h2{font-weight:600;font-stretch:80%;letter-spacing:-.03em;line-height:.98}
 
 /* entradas al desplazar: las pone el script (sin JS o con movimiento reducido todo se ve desde el principio) */
 .rv{opacity:0}
-.rv.vis{animation:rise .7s var(--ease) var(--rd,0s) both}
+.rv.vis{animation:rise .4s var(--ease) var(--rd,0s) both}
 .st .wd{opacity:0}
-.st.vis .wd{animation:word .5s ease both;animation-delay:calc(var(--w) * 24ms)}
-.dlg p.on .wd{animation:word .45s ease both;animation-delay:calc(.2s + var(--w) * 55ms)}
+.st.vis .wd{animation:word .25s ease both;animation-delay:calc(var(--w) * 5ms)}
+.dlg p.on .wd{animation:word .25s ease both;animation-delay:calc(.05s + var(--w) * 14ms)}
 @keyframes word{from{opacity:0;filter:blur(5px)}to{opacity:1;filter:none}}
 .pills.pst:not(.vis) li{opacity:0}
-.pills.pst.vis li{animation:rise .45s var(--ease) backwards;animation-delay:calc(var(--n) * 40ms)}
-.detail.swap .grp li{animation:rise .45s var(--ease) backwards;animation-delay:.12s}
-.detail.swap .grp li:nth-child(2){animation-delay:.2s}
-.detail.swap .grp li:nth-child(3){animation-delay:.28s}
-.detail.swap .grp li:nth-child(n+4){animation-delay:.36s}
+.pills.pst.vis li{animation:rise .3s var(--ease) backwards;animation-delay:calc(var(--n) * 15ms)}
+.detail.swap .grp li{animation:rise .3s var(--ease) backwards;animation-delay:.04s}
+.detail.swap .grp li:nth-child(2){animation-delay:.07s}
+.detail.swap .grp li:nth-child(3){animation-delay:.1s}
+.detail.swap .grp li:nth-child(n+4){animation-delay:.13s}
 
 /* ---------- sobre mí ---------- */
 .about{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(32px,5vw,96px);row-gap:clamp(18px,3vh,32px);align-items:center}
@@ -291,7 +291,7 @@ dd{margin:2px 0 0;font-weight:600;line-height:1.3}
 #experiencia .wrap{justify-content:flex-start}
 .xsh{align-items:center}
 .jobs{list-style:none;margin:0;padding:4px;display:flex;gap:4px;border-radius:18px;background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:var(--glass-shadow)}
-.job{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:12px;text-align:left;border:0;background:none;padding:8px 18px 8px 8px;border-radius:14px;cursor:pointer;transition:background .25s,color .25s}
+.job{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:12px;text-align:start;border:0;background:none;padding:8px 18px 8px 8px;border-radius:14px;cursor:pointer;transition:background .25s,color .25s}
 .job b{display:block;font-size:12.5px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
 .job strong{display:block;font-size:16px;font-weight:600;line-height:1.25;transition:color .2s}
 .job:hover strong{color:var(--accent)}
@@ -309,7 +309,7 @@ dd{margin:2px 0 0;font-weight:600;line-height:1.3}
 .grp{padding:clamp(14px,2.2vh,20px) clamp(16px,1.6vw,22px);border-radius:18px;background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:var(--glass-shadow)}
 .grp h4{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:15.5px;font-weight:600}
 .grp h4 .ui{width:30px;height:30px;padding:6px;border-radius:9px;background:var(--accent-soft);color:var(--accent)}
-.grp ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.5}
+.grp ul{margin:0;padding-inline-start:18px;font-size:14.5px;line-height:1.5}
 .grp li+li{margin-top:6px}
 .grp li::marker{color:var(--accent)}
 .detail.swap{animation:rise .5s var(--ease) both}
@@ -320,7 +320,7 @@ dd{margin:2px 0 0;font-weight:600;line-height:1.3}
 .sg header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .sg header .ui{width:30px;height:30px;padding:6px;border-radius:9px;background:var(--accent-soft);color:var(--accent)}
 .sg h3{font-size:16px;font-weight:600;line-height:1.2}
-.cnt{margin-left:auto;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cnt{margin-inline-start:auto;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .pills li{font-size:13.5px;font-weight:500;line-height:20px;padding:4px 10px;border-radius:999px;background:var(--accent-soft)}
 @media (hover:hover){
@@ -450,7 +450,7 @@ details.also{margin-top:clamp(10px,2vh,20px)}
 .skfoot details.also{margin:0}
 .hint-sk{color:var(--muted);display:block;margin-top:6px}
 .skinfo[hidden]{display:none}
-.skinfo{position:relative;padding-right:38px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;animation:rise .4s var(--ease) both}
+.skinfo{position:relative;padding-inline-end:38px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;animation:rise .4s var(--ease) both}
 .skinfo p{display:block;margin:0;font-size:14.5px;line-height:1.45;color:var(--muted);max-width:110ch}
 .skinfo p strong{display:flex;margin-bottom:2px}
 .skinfo p .desc{color:var(--ink)}
@@ -471,7 +471,7 @@ dl{gap:0;overflow:hidden}
 dl div{background:none;padding:clamp(12px,2vh,16px) 18px}
 /* tres datos en fila y los idiomas debajo, a todo el ancho */
 dl{grid-template-columns:repeat(3,minmax(0,1fr))}
-dl div:nth-child(2),dl div:nth-child(3){border-left:1px solid var(--line)}
+dl div:nth-child(2),dl div:nth-child(3){border-inline-start:1px solid var(--line)}
 dl .lg{grid-column:1 / -1;border-top:1px solid var(--line)}
 .langs{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 16px;font-weight:400}
 .langs li{display:grid;gap:5px;align-content:start}
@@ -493,16 +493,16 @@ dl .lg{grid-column:1 / -1;border-top:1px solid var(--line)}
 .detail .xh{padding:clamp(16px,2.6vh,24px) clamp(18px,2vw,28px);border-bottom:1px solid var(--line)}
 .groups{gap:0;margin-top:0}
 .grp{background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0;padding:clamp(14px,2.4vh,22px) clamp(18px,2vw,28px)}
-.grp:nth-child(even){border-left:1px solid var(--line)}
+.grp:nth-child(even){border-inline-start:1px solid var(--line)}
 .grp:nth-child(n+3){border-top:1px solid var(--line)}
 .groups[data-n="3"] .grp{border-top:0}
-.groups[data-n="3"] .grp:not(:first-child){border-left:1px solid var(--line)}
+.groups[data-n="3"] .grp:not(:first-child){border-inline-start:1px solid var(--line)}
 .grp h4 .ui,.sg header .ui{width:28px;height:28px;padding:5px;border-radius:8px}
 
 /* habilidades: una caja con seis celdas */
 .skg{gap:0;overflow:hidden}
 .sg{background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;border-radius:0;padding:clamp(14px,2.4vh,22px) clamp(16px,1.8vw,24px);transition:background .3s,opacity .3s}
-.sg:not(:nth-child(3n+1)){border-left:1px solid var(--line)}
+.sg:not(:nth-child(3n+1)){border-inline-start:1px solid var(--line)}
 .sg:nth-child(n+4){border-top:1px solid var(--line)}
 @media (hover:hover){
   .groups:hover .grp::before,.skg:hover .sg::before{opacity:1}
@@ -510,13 +510,13 @@ dl .lg{grid-column:1 / -1;border-top:1px solid var(--line)}
 
 /* habilidades: filtro «dónde lo he usado» */
 .flt{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.flt-l{font-size:13px;color:var(--muted);margin-right:6px}
+.flt-l{font-size:13px;color:var(--muted);margin-inline-end:6px}
 .fb{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);font:500 14px var(--font);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
 .fb:hover{color:var(--ink);border-color:var(--muted)}
 .fb[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 /* filtro: etiqueta y, a continuación, un selector con icono de filtro que despliega las opciones */
 .flt{flex-wrap:nowrap;gap:10px}
-.flt-l{margin-right:0;white-space:nowrap}
+.flt-l{margin-inline-end:0;white-space:nowrap}
 .fdd{position:relative}
 .fsel{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;border:0;border-radius:8px;background:none;color:var(--ink);font:500 14px var(--font);cursor:pointer}
 .fsel .ui{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--accent)}
@@ -524,7 +524,7 @@ dl .lg{grid-column:1 / -1;border-top:1px solid var(--line)}
 .fsel[aria-expanded=true] .chev{transform:rotate(180deg)}
 .fmenu{position:absolute;z-index:6;top:calc(100% + 6px);right:0;width:max-content;min-width:100%;display:grid;gap:2px;padding:6px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 18px 36px -14px rgba(10,8,30,.4);animation:rise .22s var(--ease) both}
 .fmenu[hidden]{display:none}
-.fmenu .fb{border:0;border-radius:10px;text-align:left;white-space:nowrap;padding:0 14px}
+.fmenu .fb{border:0;border-radius:10px;text-align:start;white-space:nowrap;padding:0 14px}
 .fmenu .fb:hover{background:var(--accent-soft);color:var(--ink)}
 .fmenu .fb[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .pills li{transition:opacity .25s,border-color .25s,background .25s,color .25s}
@@ -545,7 +545,7 @@ dl{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:
   border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 dl{grid-template-columns:auto minmax(0,1fr) auto}
 dl div{padding:clamp(12px,2vh,18px) 20px}
-dl div:first-child,dl .lg{padding-left:0}
+dl div:first-child,dl .lg{padding-inline-start:0}
 dl div:not(.lg) dd{margin-top:4px;text-wrap:balance;font-size:clamp(20px,min(1.7vw,3.2vh),26px);font-weight:600;font-stretch:80%;letter-spacing:-.02em;line-height:1.05}
 .detail{--gx:clamp(18px,2vw,28px)}
 .detail .xh{padding:0 0 clamp(16px,2.6vh,24px)}
@@ -568,7 +568,7 @@ dl div:not(.lg) dd{margin-top:4px;text-wrap:balance;font-size:clamp(20px,min(1.7
 #jobs li{display:grid}
 #jobs .tj{grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-content:start;align-items:center;height:100%;padding:8px 0 14px;border-bottom:2px solid var(--line);transition:border-color .3s var(--ease)}
 #jobs .tj > :not(.dot){grid-column:2}
-#jobs .tj{display:flex;align-items:center;gap:14px;text-align:left}
+#jobs .tj{display:flex;align-items:center;gap:14px;text-align:start}
 #jobs .tj{padding-inline:12px}
 #jobs .tj strong{margin-top:0;min-width:0;overflow-wrap:anywhere}
 #jobs .tj .dot,#jobs li:first-child .tj::after{display:none}
@@ -578,7 +578,7 @@ dl div:not(.lg) dd{margin-top:4px;text-wrap:balance;font-size:clamp(20px,min(1.7
 .xpl h2{font-size:clamp(38px,min(3.6vw,6.6vh),58px);margin-bottom:clamp(16px,3vh,32px)}
 .tl{list-style:none;margin:0;padding:0;position:relative}
 .tl::before{content:"";position:absolute;left:9px;top:14px;bottom:14px;width:2px;border-radius:2px;background:linear-gradient(var(--accent),color-mix(in srgb,var(--accent) 35%,var(--line)) 45%,var(--line))}
-.tj{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:18px;width:100%;padding:12px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.tj{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:18px;width:100%;padding:12px 0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
 .tj > :not(.dot){grid-column:2}
 .tj .dot{grid-row:1 / span 3;margin-top:2px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--muted);transition:background .3s,border-color .3s,box-shadow .3s}
 .tj b{font-size:12.5px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -604,7 +604,7 @@ dl div:not(.lg) dd{margin-top:4px;text-wrap:balance;font-size:clamp(20px,min(1.7
 #formacion .creds{grid-template-columns:minmax(0,1fr);row-gap:0}
 #formacion .creds::before{display:none}
 #formacion .creds .cl{margin-bottom:10px}
-#formacion .md{grid-row:auto;grid-template-columns:44px minmax(0,1fr);justify-items:start;align-items:center;column-gap:14px;row-gap:2px;text-align:left;padding:9px 0}
+#formacion .md{grid-row:auto;grid-template-columns:44px minmax(0,1fr);justify-items:start;align-items:center;column-gap:14px;row-gap:2px;text-align:start;padding:9px 0}
 #formacion .md .mc{grid-row:1 / span 2;width:44px;height:44px;padding:8px}
 #formacion .md strong,#formacion .md > span:last-child{grid-column:2;margin:0}
 #formacion .md strong{font-size:14.5px}
@@ -657,7 +657,7 @@ a.tj.ms:is(:hover,:focus-visible) .tt .ui{color:var(--accent);transform:translat
 #skills .sg::after{content:"";position:absolute;top:14px;width:calc(var(--g) + var(--hw) / 2);height:1px;background:var(--line);transition:background .3s}
 .skcol.l .sg::after{left:100%;background:linear-gradient(to right,var(--line),color-mix(in srgb,var(--accent) 45%,var(--line)))}
 .skcol.r .sg::after{right:100%;background:linear-gradient(to left,var(--line),color-mix(in srgb,var(--accent) 45%,var(--line)))}
-.skcol.l .sg header{justify-content:flex-end;text-align:right}
+.skcol.l .sg header{justify-content:flex-end;text-align:end}
 .skcol.l .sg .pills{justify-content:flex-end}
 .skcol.l .sg header .ui{order:2}
 #skills .sg:hover::after{background:var(--accent)}
@@ -721,7 +721,7 @@ a.tj.ms:is(:hover,:focus-visible) .tt .ui{color:var(--accent);transform:translat
 .rings text{opacity:0;transition:opacity .6s .5s}
 .langviz.vis .rings text{opacity:1}
 .langviz .lgd li{translate:16px 0;visibility:hidden;transition:opacity .3s,translate .5s var(--ease),visibility 0s .5s}
-.langviz.vis .lgd li{translate:none;visibility:visible;transition:opacity .3s,translate .6s var(--ease) calc(var(--n) * .18s + .1s),visibility 0s calc(var(--n) * .18s + .1s)}
+.langviz.vis .lgd li{translate:none;visibility:visible;transition:opacity .3s,translate .35s var(--ease) calc(var(--n) * .06s),visibility 0s calc(var(--n) * .06s)}
 .rings text{transform:rotate(90deg);transform-origin:120px 120px;text-anchor:middle;fill:var(--ink)}
 .rings .n{font:600 34px var(--font);font-stretch:80%}
 .rings .t{font:500 12px var(--font);fill:var(--muted)}
@@ -769,7 +769,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
 .shp{margin-top:6px;color:var(--muted)}
 .pjn{list-style:none;margin:clamp(16px,3vh,30px) 0 0;padding:0;border-top:1px solid var(--line)}
 .pjn li{border-bottom:1px solid var(--line)}
-.pn{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;width:100%;padding:clamp(10px,1.6vh,14px) 0;border:0;background:none;color:var(--muted);font:inherit;text-align:left;cursor:pointer;transition:color .25s}
+.pn{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;width:100%;padding:clamp(10px,1.6vh,14px) 0;border:0;background:none;color:var(--muted);font:inherit;text-align:start;cursor:pointer;transition:color .25s}
 .pn .ui{width:0;height:22px;align-self:center;color:var(--accent);transition:width .35s var(--ease)}
 .pn strong{font-size:clamp(26px,min(2.6vw,4.6vh),40px);font-weight:600;font-stretch:80%;letter-spacing:-.025em;line-height:1.05}
 .pn span{grid-column:2;font-size:13px;margin-top:2px}
@@ -793,7 +793,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
 .win:not(.front):hover{filter:none}
 .win .bar{display:flex;align-items:center;gap:5px;height:24px;padding:0 10px;background:var(--glass-hi);border-bottom:1px solid var(--glass-edge)}
 .win .bar i{width:7px;height:7px;border-radius:50%;background:light-dark(#C9CCD8,#3A3F57)}
-.win .bar span{margin-left:10px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win .bar span{margin-inline-start:10px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .win img,.win .ill{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center}
 
 /* cambio de idioma: se repinta sin transiciones para que no parpadee */
@@ -865,8 +865,8 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   .photo figcaption div span{display:none}
   .photo figcaption .at{display:none!important}
   .skg{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .sg:not(:nth-child(3n+1)),.sg:nth-child(n+4){border-left:0;border-top:0}
-  .sg:nth-child(even){border-left:1px solid var(--line)}
+  .sg:not(:nth-child(3n+1)),.sg:nth-child(n+4){border-inline-start:0;border-top:0}
+  .sg:nth-child(even){border-inline-start:1px solid var(--line)}
   .sg:nth-child(n+3){border-top:1px solid var(--line)}
 }
 
@@ -894,7 +894,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
     font-size:clamp(30px,9vw,40px);font-weight:600;font-stretch:80%;letter-spacing:-.025em;line-height:1.1}
   .sn .ui{width:0;height:26px;flex:none;color:var(--accent);transition:width .3s var(--ease),margin .3s var(--ease)}
   .sn[aria-current=true]{color:var(--accent)}
-  .sn[aria-current=true] .ui{width:26px;margin-right:12px}
+  .sn[aria-current=true] .ui{width:26px;margin-inline-end:12px}
   .sheet-f{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 
   /* ficha de una tecnología: flota sobre el contenido para que se vea al pulsar cualquier tecnología */
@@ -909,7 +909,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   .wrap{padding:24px 16px 32px;justify-content:flex-start}
   .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
   .hero h1{margin-top:16px}
-  .career{grid-template-columns:minmax(0,1fr);border-top:0;border-left:1px solid var(--line);margin-left:4px}
+  .career{grid-template-columns:minmax(0,1fr);border-top:0;border-inline-start:1px solid var(--line);margin-inline-start:4px}
   .step{padding:2px 0 16px 22px}
   .step::before{top:6px;left:-5px}
   .ct,.xp{grid-template-columns:minmax(0,1fr)}
@@ -917,7 +917,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   dl{grid-template-columns:repeat(3,minmax(0,1fr))}
   .langs{grid-template-columns:repeat(3,minmax(0,1fr))}
   .jobs{width:100%}
-  .job{flex:1 1 0;padding-right:10px}
+  .job{flex:1 1 0;padding-inline-end:10px}
   .detail .xh{grid-template-columns:minmax(0,1fr)}
   .detail .tags{justify-content:flex-start}
   .groups,.groups[data-n="3"],.skg{grid-template-columns:minmax(0,1fr)}
@@ -942,8 +942,8 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   #skills .hub{order:2;padding-block:clamp(32px,8.5vw,40px) 28px}
   #habilidades .flt{order:3;margin:6px 0 4px}
   /* selector segmentado dentro de los márgenes: pastilla que se desliza hasta la categoría elegida y bordes difuminados si queda más por ver */
-  #skills .skbar{order:4;display:block;min-width:0;margin:0 0 14px;padding:3px;border:1px solid var(--line);border-radius:14px}
-  .sktabs{--fl:0px;--fr:0px;position:relative;display:flex;gap:2px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:11px;
+  #skills .skbar{order:4;display:flex;align-items:stretch;min-width:0;margin:0 0 14px;padding:3px;border:1px solid var(--line);border-radius:14px}
+  .sktabs{--fl:0px;--fr:0px;flex:1;min-width:0;position:relative;display:flex;gap:2px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:11px;
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent)}
   .sktabs::-webkit-scrollbar{display:none}
   .sktabs.more-l{--fl:36px}
@@ -951,6 +951,13 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   .skind{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:11px;background:var(--accent);transition:transform .45s var(--ease),width .45s var(--ease)}
   .skt{position:relative;z-index:1;flex:1 0 auto;min-height:44px;padding:0 14px;border:0;border-radius:11px;background:none;color:var(--muted);font:600 14.5px var(--font);font-stretch:90%;white-space:nowrap;cursor:pointer;transition:color .3s}
   .skt[aria-pressed=true]{color:var(--on-accent)}
+  /* flecha fija a la derecha: avisa de que hay más categorías; al final apunta atrás y vuelve al principio */
+  .skmore{flex:none;display:grid;place-items:center;width:44px;margin-inline-start:3px;padding:0;border:0;border-inline-start:1px solid var(--line);background:none;color:var(--accent);cursor:pointer}
+  .skmore[hidden]{display:none}
+  .skmore .ui{width:20px;height:20px;rotate:-90deg}
+  .sktabs.ahead + .skmore .ui{animation:nudge 1.6s ease-in-out infinite}
+  .sktabs:not(.ahead) + .skmore .ui{rotate:90deg}
+  @keyframes nudge{0%,55%,100%{translate:0}70%{translate:5px}85%{translate:0}}
   #skills .skcol{display:contents}
   #skills .sg{display:none;order:5;padding:6px 0 0}
   #skills .sg.on{display:block;animation:rise .45s var(--ease) both}
@@ -961,15 +968,15 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   /* tecnologías: objetivos táctiles más altos en móvil */
   .pills{gap:8px}
   .pills .pb{min-height:36px;padding:6px 12px}
-  .skcol.l .sg header,.skcol.l .sg .pills{justify-content:flex-start;text-align:left}
+  .skcol.l .sg header,.skcol.l .sg .pills{justify-content:flex-start;text-align:start}
   .skcol.l .sg header .ui{order:0}
   #skills .sg+.sg{border-top:0}
-  .grp,.groups[data-n="3"] .grp,.sg,.sg:nth-child(even),.sg:not(:nth-child(3n+1)){border-left:0}
+  .grp,.groups[data-n="3"] .grp,.sg,.sg:nth-child(even),.sg:not(:nth-child(3n+1)){border-inline-start:0}
   .grp+.grp,.groups[data-n="3"] .grp+.grp,.sg+.sg{border-top:1px solid var(--line)}
   .groups,.skg{margin-inline:0}
   .grp,.sg{padding-inline:0}
   dl div{padding-inline:12px}
-  dl div:first-child,dl .lg{padding-left:0}
+  dl div:first-child,dl .lg{padding-inline-start:0}
   .ct h2{font-size:clamp(56px,18vw,96px)}
   .hint{display:none}
 }
@@ -979,8 +986,8 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
 }
 @media (max-width:380px){
   dl{grid-template-columns:minmax(0,1fr)}
-  dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:1px solid var(--line)}
-  dl div{padding-left:0}
+  dl div:nth-child(2),dl div:nth-child(3){border-inline-start:0;border-top:1px solid var(--line)}
+  dl div{padding-inline-start:0}
   .job .logo{display:none}
 }
 
@@ -1037,13 +1044,13 @@ html,body{height:auto;overflow:visible}
   #inicio .hero .btns .btn.main{order:2}
   /* sobre mí: los tres datos en una fila */
   .facts{grid-template-columns:repeat(3,auto);justify-content:start}
-  .facts div:nth-child(2),.facts div:nth-child(3){border-top:0;border-left:1px solid var(--line);padding-left:14px}
-  .facts div{padding-right:14px}
+  .facts div:nth-child(2),.facts div:nth-child(3){border-top:0;border-inline-start:1px solid var(--line);padding-inline-start:14px}
+  .facts div{padding-inline-end:14px}
   .facts div:not(.lg) dd{font-size:22px}
   /* credenciales: lista de filas (logo, título y entidad) en vez de medallones centrados */
   .creds{grid-template-columns:minmax(0,1fr);row-gap:0}
   .cl.c{margin-top:22px}
-  .md{grid-template-columns:44px minmax(0,1fr);justify-items:start;align-items:center;column-gap:14px;row-gap:2px;text-align:left;padding:10px 0;border-bottom:1px solid var(--line)}
+  .md{grid-template-columns:44px minmax(0,1fr);justify-items:start;align-items:center;column-gap:14px;row-gap:2px;text-align:start;padding:10px 0;border-bottom:1px solid var(--line)}
   .md .mc{grid-row:1 / span 2;width:44px;height:44px;padding:8px}
   .md strong,.md > span:last-child{grid-column:2;margin:0}
   .md strong{font-size:14.5px}
@@ -1087,11 +1094,43 @@ dl{border-top:0;border-bottom:0}
 .links a,.sn,.md,.pjn li,.lgd li:last-child{border-bottom:0}
 .win .bar{border-bottom:0}
 .lgd li{border-top:0}
-.facts div:nth-child(2),.facts div:nth-child(3){border-left:0;border-top:0}
+.facts div:nth-child(2),.facts div:nth-child(3){border-inline-start:0;border-top:0}
 .detail .xh,.xpw .detail .xh{border-bottom:0}
-dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
-.grp:nth-child(even),.groups[data-n="3"] .grp:not(:first-child),.sg:not(:nth-child(3n+1)),.sg:nth-child(even){border-left:0}
+dl div:nth-child(2),dl div:nth-child(3){border-inline-start:0;border-top:0}
+.grp:nth-child(even),.groups[data-n="3"] .grp:not(:first-child),.sg:not(:nth-child(3n+1)),.sg:nth-child(even){border-inline-start:0}
 .grp:nth-child(n+3),.sg:nth-child(n+4),.sg:nth-child(n+3),.grp+.grp,.groups[data-n="3"] .grp+.grp,.sg+.sg{border-top:0}
+
+/* ---------- árabe (de derecha a izquierda) ---------- */
+/* código, órbita, anillos y maquetas se leen siempre de izquierda a derecha */
+[dir=rtl] .api,[dir=rtl] .sys,[dir=rtl] .deck,[dir=rtl] .lcp,[dir=rtl] .rings{direction:ltr}
+[dir=rtl] .pills .pb,[dir=rtl] .tags span,[dir=rtl] .skinfo strong{direction:ltr}
+[dir=rtl] .api{text-align:left}
+[dir=rtl] .api .s{direction:rtl;unicode-bidi:isolate}
+/* la escritura árabe va ligada: sin espaciado entre letras y con más interlínea */
+[dir=rtl] *{letter-spacing:0!important}
+[dir=rtl] h2,[dir=rtl] h3{line-height:1.3}
+[dir=rtl] .lmenu,[dir=rtl] .fmenu{right:auto;left:0}
+[dir=rtl] .sheet-f .lmenu{left:auto;right:0}
+[dir=rtl] .tl::before{left:auto;right:9px}
+[dir=rtl] .tl li:first-child .tj[aria-pressed]::after{right:auto;left:0}
+[dir=rtl] .skinfo .x{right:auto;left:0}
+[dir=rtl] .skcol.l .sg::after{left:auto;right:100%;background:linear-gradient(to left,var(--line),color-mix(in srgb,var(--accent) 45%,var(--line)))}
+[dir=rtl] .skcol.r .sg::after{right:auto;left:100%;background:linear-gradient(to right,var(--line),color-mix(in srgb,var(--accent) 45%,var(--line)))}
+[dir=rtl] .dlg p{border-radius:20px 20px 6px 20px;transform-origin:right bottom}
+[dir=rtl] .langviz .lgd li{translate:-16px 0}
+[dir=rtl] .langviz.vis .lgd li{translate:none}
+[dir=rtl] svg:has(> use[href="#i-arrow"]){scale:-1 1}
+[dir=rtl] .links a:is(:hover,:focus-visible) .ci{transform:translateX(-8px)}
+[dir=rtl] .netbg{scale:-1 1}
+@media (max-width:820px){
+  [dir=rtl] .fmenu{left:auto;right:0}
+  [dir=rtl] .skinfo .x{right:auto;left:8px}
+  [dir=rtl] .top::after{left:auto;right:0}
+  [dir=rtl] .skmore .ui{rotate:90deg}
+  [dir=rtl] .sktabs:not(.ahead) + .skmore .ui{rotate:-90deg}
+  [dir=rtl] .sktabs.ahead + .skmore .ui{animation-name:nudge-rtl}
+  @keyframes nudge-rtl{0%,55%,100%{translate:0}70%{translate:-5px}85%{translate:0}}
+}
 </style>
 </head>
 <body>
@@ -1139,7 +1178,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
       <a class="tab" href="#contacto" data-k="t.ct">Contacto</a>
     </nav>
     <div class="actions">
-      <div class="lng" role="group" aria-label="Idioma" data-ka="lang"><button class="lsel" type="button" aria-label="Idioma" data-ka="lang" aria-haspopup="true" aria-expanded="false"><svg class="ui" aria-hidden="true"><use href="#i-globe"/></svg><span class="lv" aria-hidden="true">ES</span><svg class="ui chev" aria-hidden="true"><use href="#i-chev"/></svg></button><div class="lmenu" hidden><button type="button" data-l="es" lang="es" aria-pressed="true">Español</button><button type="button" data-l="ca" lang="ca" aria-pressed="false">Català</button><button type="button" data-l="en" lang="en" aria-pressed="false">English</button></div></div>
+      <div class="lng" role="group" aria-label="Idioma" data-ka="lang"><button class="lsel" type="button" aria-label="Idioma" data-ka="lang" aria-haspopup="true" aria-expanded="false"><svg class="ui" aria-hidden="true"><use href="#i-globe"/></svg><span class="lv" aria-hidden="true">ES</span><svg class="ui chev" aria-hidden="true"><use href="#i-chev"/></svg></button><div class="lmenu" hidden><button type="button" data-l="es" lang="es" aria-pressed="true">Español</button><button type="button" data-l="ca" lang="ca" aria-pressed="false">Català</button><button type="button" data-l="en" lang="en" aria-pressed="false">English</button><button type="button" data-l="fr" lang="fr" aria-pressed="false">Français</button><button type="button" data-l="ar" lang="ar" dir="rtl" aria-pressed="false">العربية</button></div></div>
       <button class="icon" id="theme" type="button" aria-label="Cambiar entre modo claro y oscuro" data-ka="theme">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>
       </button>
@@ -1161,7 +1200,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
       <a class="sn" href="#contacto"><svg class="ui" aria-hidden="true"><use href="#i-arrow"/></svg><span data-k="t.ct">Contacto</span></a>
     </nav>
     <div class="sheet-f">
-      <div class="lng" role="group" aria-label="Idioma" data-ka="lang"><button class="lsel" type="button" aria-label="Idioma" data-ka="lang" aria-haspopup="true" aria-expanded="false"><svg class="ui" aria-hidden="true"><use href="#i-globe"/></svg><span class="lv" aria-hidden="true">ES</span><svg class="ui chev" aria-hidden="true"><use href="#i-chev"/></svg></button><div class="lmenu" hidden><button type="button" data-l="es" lang="es" aria-pressed="true">Español</button><button type="button" data-l="ca" lang="ca" aria-pressed="false">Català</button><button type="button" data-l="en" lang="en" aria-pressed="false">English</button></div></div>
+      <div class="lng" role="group" aria-label="Idioma" data-ka="lang"><button class="lsel" type="button" aria-label="Idioma" data-ka="lang" aria-haspopup="true" aria-expanded="false"><svg class="ui" aria-hidden="true"><use href="#i-globe"/></svg><span class="lv" aria-hidden="true">ES</span><svg class="ui chev" aria-hidden="true"><use href="#i-chev"/></svg></button><div class="lmenu" hidden><button type="button" data-l="es" lang="es" aria-pressed="true">Español</button><button type="button" data-l="ca" lang="ca" aria-pressed="false">Català</button><button type="button" data-l="en" lang="en" aria-pressed="false">English</button><button type="button" data-l="fr" lang="fr" aria-pressed="false">Français</button><button type="button" data-l="ar" lang="ar" dir="rtl" aria-pressed="false">العربية</button></div></div>
       <button class="icon theme-t" type="button" aria-label="Cambiar entre modo claro y oscuro" data-ka="theme">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>
       </button>
@@ -1317,11 +1356,11 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
 <script>
 {
   /* =====================================================================
-     Idiomas: español (por defecto), catalán e inglés.
+     Idiomas: español (por defecto), catalán, inglés, francés y árabe (de derecha a izquierda).
      - Textos fijos del HTML: atributos data-k (texto), data-kh (HTML), data-ka (aria-label) y data-kalt (alt).
-     - Datos: cualquier texto puede ser una cadena (igual en los tres idiomas) o un objeto {es, ca, en}; tx() elige.
+     - Datos: cualquier texto puede ser una cadena (igual en los tres idiomas) o un objeto {es, ca, en}; tx() elige (francés y árabe salen del diccionario X, por el texto en inglés).
      ===================================================================== */
-  const LANGS = ['es', 'ca', 'en'];
+  const LANGS = ['es', 'ca', 'en', 'fr', 'ar'];
   const I = {
     es: {
       title: 'Mostafa Abdel-illah El Ansari · Backend Developer .NET', desc: 'Backend Developer .NET en Barcelona. APIs REST y microservicios con C#, ASP.NET Core y Microsoft Azure.',
@@ -1335,7 +1374,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
       p1: 'En Raona desarrollo funcionalidades de principio a fin: APIs y microservicios, procesos asíncronos con colas, almacenamiento en Azure y servicios de Windows para la transferencia de ficheros. También participo en el análisis y la estimación de tareas y en la resolución de incidencias en producción.',
       p2: 'Aplico SOLID, Clean Architecture y patrones de diseño, y uso herramientas de IA como Claude y OpenAI Codex para trabajar de forma más rápida y precisa.',
       'f.xp': 'Experiencia', 'f.xpv': '+3 años', 'f.sp': 'Especialidad', 'f.spv': 'Backend', 'f.loc': 'Ubicación',
-      cats: 'Categorías de habilidades', edcert: 'Formación y certificaciones', edu: 'Formación', certs: 'Certificaciones', cfgs: 'CFGS Desarrollo de Aplicaciones Web', 'cred.ms': 'Microsoft, ver credencial', 'cred.fcc': 'freeCodeCamp, ver credencial',
+      cats: 'Categorías de habilidades', moreCats: 'Ver más categorías', edcert: 'Formación y certificaciones', edu: 'Formación', certs: 'Certificaciones', cfgs: 'CFGS Desarrollo de Aplicaciones Web', 'cred.ms': 'Microsoft, ver credencial', 'cred.fcc': 'freeCodeCamp, ver credencial',
       langs: 'Idiomas', nlangs: 'idiomas',
       xpnav: 'Recorrido: elige un empleo', now: 'Ahora', present: 'Actualidad', today: 'Hoy', open: 'Abierto a oportunidades', nowRole: 'Backend .NET y Azure', logo: 'Logo de',
       where: 'Lo he usado en:', all: 'Todo', mine: 'Proyectos', core: 'Mi stack principal:', coreName: '.NET y Azure',
@@ -1361,7 +1400,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
       p1: "A Raona desenvolupo funcionalitats de principi a fi: APIs i microserveis, processos asíncrons amb cues, emmagatzematge a Azure i serveis de Windows per a la transferència de fitxers. També participo en l'anàlisi i l'estimació de tasques i en la resolució d'incidències en producció.",
       p2: "Aplico SOLID, Clean Architecture i patrons de disseny, i faig servir eines d'IA com Claude i OpenAI Codex per treballar de manera més ràpida i precisa.",
       'f.xp': 'Experiència', 'f.xpv': '+3 anys', 'f.sp': 'Especialitat', 'f.spv': 'Backend', 'f.loc': 'Ubicació',
-      cats: "Categories d'habilitats", edcert: 'Formació i certificacions', edu: 'Formació', certs: 'Certificacions', cfgs: "CFGS Desenvolupament d'Aplicacions Web", 'cred.ms': 'Microsoft, veure la credencial', 'cred.fcc': 'freeCodeCamp, veure la credencial',
+      cats: "Categories d'habilitats", moreCats: 'Veure més categories', edcert: 'Formació i certificacions', edu: 'Formació', certs: 'Certificacions', cfgs: "CFGS Desenvolupament d'Aplicacions Web", 'cred.ms': 'Microsoft, veure la credencial', 'cred.fcc': 'freeCodeCamp, veure la credencial',
       langs: 'Idiomes', nlangs: 'idiomes',
       xpnav: 'Recorregut: tria una feina', now: 'Ara', present: 'Actualitat', today: 'Avui', open: 'Obert a oportunitats', nowRole: 'Backend .NET i Azure', logo: 'Logotip de',
       where: "L'he fet servir a:", all: 'Tot', mine: 'Projectes', core: 'El meu stack principal:', coreName: '.NET i Azure',
@@ -1387,7 +1426,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
       p1: 'At Raona I build features end to end: APIs and microservices, asynchronous processing with queues, Azure storage and Windows services for file transfer. I also take part in task analysis and estimation and in resolving production incidents.',
       p2: 'I apply SOLID, Clean Architecture and design patterns, and use AI tools such as Claude and OpenAI Codex to work faster and more precisely.',
       'f.xp': 'Experience', 'f.xpv': '3+ years', 'f.sp': 'Focus', 'f.spv': 'Backend', 'f.loc': 'Location',
-      cats: 'Skill categories', edcert: 'Education and certifications', edu: 'Education', certs: 'Certifications', cfgs: 'Higher VET Diploma in Web Application Development', 'cred.ms': 'Microsoft, view credential', 'cred.fcc': 'freeCodeCamp, view credential',
+      cats: 'Skill categories', moreCats: 'See more categories', edcert: 'Education and certifications', edu: 'Education', certs: 'Certifications', cfgs: 'Higher VET Diploma in Web Application Development', 'cred.ms': 'Microsoft, view credential', 'cred.fcc': 'freeCodeCamp, view credential',
       langs: 'Languages', nlangs: 'languages',
       xpnav: 'Career path: choose a job', now: 'Now', present: 'Present', today: 'Today', open: 'Open to opportunities', nowRole: '.NET and Azure backend', logo: 'Logo of',
       where: "Used at:", all: 'All', mine: 'Projects', core: 'My core stack:', coreName: '.NET and Azure',
@@ -1400,11 +1439,129 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
       fused: (n, w) => `${n} technologies used at ${w}`, fall: 'All technologies', fmine: 'my projects',
       usedAt: w => `at ${w}`, inProj: a => (a.length > 1 ? 'in the projects ' : 'in the project ') + list(a), usedIt: s => `I have used it ${s}.`,
       noUse: "My CV doesn't link it to a specific job or project.", see: 'View'
+    },
+    fr: {
+      title: 'Mostafa Abdel-illah El Ansari · Développeur Backend .NET', desc: 'Développeur Backend .NET à Barcelone. API REST et microservices avec C#, ASP.NET Core et Microsoft Azure.',
+      lang: 'Langue', menu: 'Menu', brand: "Mostafa Abdel-illah, aller à l'accueil", nav: 'Sections', theme: 'Basculer entre le mode clair et sombre', contact: 'Me contacter',
+      't.inicio': 'Accueil', 't.sobre': 'À propos', 't.xp': 'Expérience', 't.sk': 'Compétences', 't.pj': 'Projets', 't.ct': 'Contact',
+      avail: 'Ouvert à de nouvelles opportunités', iam: 'Je suis', role: 'Développeur Backend .NET, C# et Azure',
+      lead1: 'Je développe des API REST et des microservices avec C# et ASP.NET Core sur Microsoft Azure.', lead2: 'Plus de 3 ans à construire, maintenir et assurer le support de systèmes en production.',
+      cv: 'Voir le CV', photo: 'Photo de Mostafa Abdel-illah El Ansari', 'cap.role': 'Backend Developer<span class="at"> chez Raona</span>', 'cap.since': 'Depuis décembre 2023', career: 'Parcours',
+      big1: "“Je suis développeur backend spécialisé dans l'écosystème .NET et Microsoft Azure.”",
+      big2: "“J'aime le code maintenable, bien testé et pensé pour évoluer.”",
+      p1: "Chez Raona, je développe des fonctionnalités de bout en bout : API et microservices, traitements asynchrones avec files d'attente, stockage Azure et services Windows pour le transfert de fichiers. Je participe aussi à l'analyse et à l'estimation des tâches ainsi qu'à la résolution des incidents en production.",
+      p2: "J'applique SOLID, la Clean Architecture et les design patterns, et j'utilise des outils d'IA comme Claude et OpenAI Codex pour travailler plus vite et avec plus de précision.",
+      'f.xp': 'Expérience', 'f.xpv': '+3 ans', 'f.sp': 'Spécialité', 'f.spv': 'Backend', 'f.loc': 'Localisation',
+      cats: 'Catégories de compétences', moreCats: 'Voir plus de catégories', edcert: 'Formation et certifications', edu: 'Formation', certs: 'Certifications', cfgs: "Diplôme technique supérieur en développement d'applications web", 'cred.ms': 'Microsoft, voir la certification', 'cred.fcc': 'freeCodeCamp, voir la certification',
+      langs: 'Langues', nlangs: 'langues',
+      xpnav: 'Parcours : choisissez un poste', now: 'Actuel', present: "Aujourd'hui", today: "Aujourd'hui", open: 'Ouvert aux opportunités', nowRole: 'Backend .NET et Azure', logo: 'Logo de',
+      where: 'Utilisé chez :', all: 'Tout', mine: 'Projets', core: 'Mon stack principal :', coreName: '.NET et Azure',
+      alsoT: "J'ai aussi travaillé avec :", alsoL: "React, Next.js, Node.js, Express, Laravel, Java, MongoDB, Firestore, Tailwind CSS, Linux et NGINX. <span class=\"hint-sk\">Touchez une technologie pour voir où je l'ai utilisée.</span>",
+      shp: 'Ce que je construis en dehors du travail.', pjnav: 'Choisissez un projet', preview: 'Aperçu de', visit: 'Visiter', code: 'Voir le code sur GitHub',
+      ct: 'On en parle ?', ctp: 'Écrivez-moi et je vous réponds au plus vite.',
+      cvrow: 'CV (en anglais)', cvsub: 'Ouvrir en PDF',
+      prev: 'Section précédente', next: 'Section suivante', hint: 'Naviguez avec <kbd>←</kbd> <kbd>→</kbd> ou la molette de la souris', of: 'sur', close: 'Fermer',
+      y: ['an', 'ans'], m: ['mois', 'mois'], and: 'et',
+      fused: (n, w) => `${n} technologies utilisées chez ${w}`, fall: 'Toutes les technologies', fmine: 'mes projets',
+      usedAt: w => `chez ${w}`, inProj: a => (a.length > 1 ? 'dans les projets ' : 'dans le projet ') + list(a), usedIt: s => `Je l'ai utilisée ${s}.`,
+      noUse: "Mon CV ne l'associe pas à un poste ni à un projet précis.", see: 'Voir'
+    },
+    ar: {
+      title: 'Mostafa Abdel-illah El Ansari · مطوّر Backend \u200E.NET', desc: 'مطوّر Backend \u200E.NET في برشلونة. واجهات REST وخدمات مصغّرة باستخدام C#\u200E وASP.NET Core وMicrosoft Azure.',
+      lang: 'اللغة', menu: 'القائمة', brand: 'Mostafa Abdel-illah، العودة إلى البداية', nav: 'الأقسام', theme: 'التبديل بين الوضع الفاتح والداكن', contact: 'تواصل معي',
+      't.inicio': 'الرئيسية', 't.sobre': 'نبذة عني', 't.xp': 'الخبرة', 't.sk': 'المهارات', 't.pj': 'المشاريع', 't.ct': 'التواصل',
+      avail: 'منفتح على فرص جديدة', iam: 'أنا', role: 'مطوّر Backend \u200E.NET وC#\u200E وAzure',
+      lead1: 'أطوّر واجهات REST وخدمات مصغّرة باستخدام C#\u200E وASP.NET Core على Microsoft Azure.', lead2: 'أكثر من 3 سنوات في بناء أنظمة تعمل في بيئة الإنتاج وصيانتها ودعمها.',
+      cv: 'عرض السيرة الذاتية', photo: 'صورة Mostafa Abdel-illah El Ansari', 'cap.role': 'Backend Developer<span class="at"> في Raona</span>', 'cap.since': 'منذ ديسمبر 2023', career: 'المسار المهني',
+      big1: '“أنا مطوّر Backend متخصّص في منظومة \u200E.NET وMicrosoft Azure.”',
+      big2: '“أحبّ الشيفرة سهلة الصيانة، المختبرة جيدًا والمصمَّمة للتوسّع.”',
+      p1: 'في Raona أطوّر الميزات من البداية إلى النهاية: واجهات API وخدمات مصغّرة، ومعالجة غير متزامنة بالطوابير، وتخزين على Azure، وخدمات Windows لنقل الملفات. كما أشارك في تحليل المهام وتقديرها وفي حلّ أعطال بيئة الإنتاج.',
+      p2: 'أطبّق مبادئ SOLID وClean Architecture وأنماط التصميم، وأستخدم أدوات الذكاء الاصطناعي مثل Claude وOpenAI Codex للعمل بسرعة ودقة أكبر.',
+      'f.xp': 'الخبرة', 'f.xpv': '+3 سنوات', 'f.sp': 'التخصّص', 'f.spv': 'Backend', 'f.loc': 'الموقع',
+      cats: 'فئات المهارات', moreCats: 'عرض المزيد من الفئات', edcert: 'التكوين والشهادات', edu: 'التكوين', certs: 'الشهادات', cfgs: 'دبلوم تقني عالٍ في تطوير تطبيقات الويب', 'cred.ms': 'Microsoft، عرض الشهادة', 'cred.fcc': 'freeCodeCamp، عرض الشهادة',
+      langs: 'اللغات', nlangs: 'لغات',
+      xpnav: 'المسار المهني: اختر وظيفة', now: 'الآن', present: 'الآن', today: 'اليوم', open: 'منفتح على الفرص', nowRole: 'Backend \u200E.NET وAzure', logo: 'شعار',
+      where: 'استخدمتها في:', all: 'الكل', mine: 'المشاريع', core: 'تقنياتي الأساسية:', coreName: '\u200E.NET وAzure',
+      alsoT: 'عملت أيضًا مع:', alsoL: 'React, Next.js, Node.js, Express, Laravel, Java, MongoDB, Firestore, Tailwind CSS, Linux, NGINX. <span class="hint-sk">اضغط على أي تقنية لترى أين استخدمتها.</span>',
+      shp: 'ما أبنيه خارج العمل.', pjnav: 'اختر مشروعًا', preview: 'معاينة', visit: 'زيارة', code: 'عرض الشيفرة على GitHub',
+      ct: 'لنتحدّث', ctp: 'راسلني وسأردّ عليك في أقرب وقت ممكن.',
+      cvrow: 'السيرة الذاتية (بالإنجليزية)', cvsub: 'فتح بصيغة PDF',
+      prev: 'القسم السابق', next: 'القسم التالي', hint: 'تنقّل بالمفتاحين <kbd>←</kbd> <kbd>→</kbd> أو بعجلة الفأرة', of: 'من', close: 'إغلاق',
+      y: ['سنة', 'سنوات'], m: ['شهر', 'أشهر'], and: 'و',
+      fused: (n, w) => `التقنيات المستخدمة في ${w}: ${n}`, fall: 'كل التقنيات', fmine: 'مشاريعي',
+      usedAt: w => `في ${w}`, inProj: a => (a.length > 1 ? 'في المشاريع ' : 'في مشروع ') + list(a), usedIt: s => `استخدمتها ${s}.`,
+      noUse: 'لا تربطها السيرة الذاتية بوظيفة أو مشروع محدّد.', see: 'عرض'
     }
   };
   let lang = 'es';
   const L = () => I[lang];
-  const tx = v => v && typeof v === 'object' && !Array.isArray(v) ? (v[lang] ?? v.es) : v;
+  // francés y árabe de los datos, indexados por el texto en inglés (sin traducción se ve en inglés)
+  const X = {
+    'Higher VET Diploma in Web Application Development':["Diplôme technique supérieur en développement d'applications web", 'دبلوم تقني عالٍ في تطوير تطبيقات الويب'],
+    'Raona, Microsoft Partner technology consultancy':['Raona, société de conseil technologique Microsoft Partner', 'Raona، شركة استشارات تقنية شريكة لـ Microsoft'],
+    'APIs and services':['API et services', 'الواجهات والخدمات'], 'Azure and data':['Azure et données', 'Azure والبيانات'],
+    'Production and team':['Production et équipe', 'الإنتاج والفريق'], 'Quality and security':['Qualité et sécurité', 'الجودة والأمان'],
+    'Environments and team':['Environnements et équipe', 'البيئات والفريق'],
+    'End-to-end feature development in REST APIs and microservices with C#, ASP.NET Core and Entity Framework Core on Microsoft Azure.':[
+      'Développement de fonctionnalités de bout en bout dans des API REST et des microservices avec C#, ASP.NET Core et Entity Framework Core sur Microsoft Azure.',
+      'تطوير الميزات من البداية إلى النهاية في واجهات REST وخدمات مصغّرة باستخدام C#\u200E وASP.NET Core وEntity Framework Core على Microsoft Azure.'],
+    'Development and maintenance of .NET Windows services deployed on a remote server for automated file transfer.':[
+      'Développement et maintenance de services Windows en .NET déployés sur un serveur distant pour le transfert automatisé de fichiers.',
+      'تطوير وصيانة خدمات Windows بتقنية \u200E.NET منشورة على خادم بعيد لنقل الملفات آليًا.'],
+    'Processing, serialisation and transformation of JSON and XML data, with XSL/XSLT transformations.':[
+      'Traitement, sérialisation et transformation de données JSON et XML, avec des transformations XSL/XSLT.',
+      'معالجة بيانات JSON وXML وتسلسلها وتحويلها، مع تحويلات XSL/XSLT.'],
+    'SQL queries on SQL Server and data access with Entity Framework Core over SQL Server and Azure Cosmos DB, optimising performance.':[
+      'Requêtes SQL sur SQL Server et accès aux données avec Entity Framework Core sur SQL Server et Azure Cosmos DB, en optimisant les performances.',
+      'استعلامات SQL على SQL Server والوصول إلى البيانات عبر Entity Framework Core مع SQL Server وAzure Cosmos DB، مع تحسين الأداء.'],
+    'Asynchronous processing based on message queues with Azure Functions and Azure Storage Queues.':[
+      'Traitement asynchrone basé sur des files de messages avec Azure Functions et Azure Storage Queues.',
+      'معالجة غير متزامنة تعتمد على طوابير الرسائل باستخدام Azure Functions وAzure Storage Queues.'],
+    'File and data storage in Azure Blob Storage (containers) and Azure Table Storage.':[
+      'Stockage de fichiers et de données dans Azure Blob Storage (containers) et Azure Table Storage.',
+      'تخزين الملفات والبيانات في Azure Blob Storage (containers) وAzure Table Storage.'],
+    'Production incident resolution: diagnosis with Application Insights and the Windows Event Viewer, fixes and deployment through Azure DevOps pipelines.':[
+      "Résolution d'incidents en production : diagnostic avec Application Insights et l'Observateur d'événements Windows, correction et déploiement via les pipelines Azure DevOps.",
+      'حلّ أعطال الإنتاج: التشخيص عبر Application Insights وعارض أحداث Windows، ثم الإصلاح والنشر عبر خطوط Azure DevOps.'],
+    'Technical analysis and estimation of tasks and features with the team, as the basis for Scrum sprint planning.':[
+      "Analyse technique et estimation des tâches et des fonctionnalités avec l'équipe, comme base de la planification des sprints Scrum.",
+      'التحليل التقني وتقدير المهام والميزات مع الفريق، أساسًا لتخطيط دورات Scrum.'],
+    'API security with JWT authentication, following OWASP recommendations.':[
+      'Sécurisation des API avec authentification JWT, selon les recommandations OWASP.',
+      'تأمين الواجهات بالمصادقة عبر JWT وفق توصيات OWASP.'],
+    'Unit testing with xUnit and Moq to ensure code quality.':[
+      'Tests unitaires avec xUnit et Moq pour garantir la qualité du code.', 'اختبارات الوحدة باستخدام xUnit وMoq لضمان جودة الشيفرة.'],
+    'Development of REST APIs and web applications with PHP 8, Symfony 6 and MySQL, with JWT authentication.':[
+      "Développement d'API REST et d'applications web avec PHP 8, Symfony 6 et MySQL, avec authentification JWT.",
+      'تطوير واجهات REST وتطبيقات ويب باستخدام PHP 8 وSymfony 6 وMySQL مع المصادقة عبر JWT.'],
+    'Integration with third-party APIs and services.':['Intégration avec des API et des services tiers.', 'التكامل مع واجهات وخدمات خارجية.'],
+    'Ongoing maintenance and bug fixing of existing web applications.':[
+      "Maintenance évolutive et correction de bogues d'applications web existantes.", 'صيانة تطويرية وإصلاح أخطاء تطبيقات ويب قائمة.'],
+    'Responsive interface development with JavaScript, jQuery, Bootstrap, HTML and CSS.':[
+      "Développement d'interfaces responsive avec JavaScript, jQuery, Bootstrap, HTML et CSS.",
+      'تطوير واجهات متجاوبة باستخدام JavaScript وjQuery وBootstrap وHTML وCSS.'],
+    'Containerised applications with Docker and Docker Compose for development environments.':[
+      'Applications conteneurisées avec Docker et Docker Compose pour les environnements de développement.',
+      'تطبيقات معبّأة في حاويات Docker وDocker Compose لبيئات التطوير.'],
+    'Teamwork using Agile/Scrum.':["Travail d'équipe selon la méthode Agile/Scrum.", 'العمل ضمن فريق بمنهجية Agile/Scrum.'],
+    'Cloud and DevOps':['Cloud et DevOps', 'السحابة وDevOps'], 'Databases':['Bases de données', 'قواعد البيانات'],
+    'Architecture and quality':['Architecture et qualité', 'البنية والجودة'], 'AI and tools':['IA et outils', 'الذكاء الاصطناعي والأدوات'],
+    'Mobile app':['Application mobile', 'تطبيق جوال'], 'In development':['En développement', 'قيد التطوير'],
+    'Mobile app to log gym routines and workouts and track progress. Behind it, an ASP.NET Core 8 API with PostgreSQL, running in Docker containers deployed with Dokploy.':[
+      'Application mobile pour enregistrer ses programmes et séances de musculation et suivre ses progrès. Derrière, une API ASP.NET Core 8 avec PostgreSQL, dans des conteneurs Docker déployés avec Dokploy.',
+      'تطبيق جوال لتسجيل برامج وتمارين النادي الرياضي ومتابعة التقدّم. خلفه واجهة ASP.NET Core 8 مع PostgreSQL تعمل في حاويات Docker منشورة عبر Dokploy.'],
+    'Website for Acció Jove per la Inclusió, a youth organisation in Ciutat Vella (Barcelona) that runs sports and culture activities. In Catalan, Spanish, English and Arabic.':[
+      "Site d'Acció Jove per la Inclusió, une association de jeunesse de Ciutat Vella (Barcelone) qui organise des activités sportives et culturelles. En catalan, espagnol, anglais et arabe.",
+      'موقع Acció Jove per la Inclusió، وهي جمعية شبابية في حي Ciutat Vella ببرشلونة تنظّم أنشطة رياضية وثقافية. بالكتالانية والإسبانية والإنجليزية والعربية.'],
+    'Course platform with a Laravel REST API, a Next.js SSR frontend, JWT and Stripe payments, running in production with NGINX and SSL.':[
+      'Plateforme de cours avec une API REST en Laravel, un frontend Next.js en SSR, JWT et des paiements Stripe, en production avec NGINX et SSL.',
+      'منصّة دورات بواجهة REST على Laravel وواجهة أمامية Next.js مع SSR، وJWT، ومدفوعات Stripe، تعمل في الإنتاج مع NGINX وSSL.'],
+    'Browser':['Navigateur', 'المتصفّح'], 'Payments':['Paiements', 'المدفوعات'],
+    'Spanish':['Espagnol', 'الإسبانية'], 'Catalan':['Catalan', 'الكتالانية'], 'Arabic':['Arabe', 'العربية'], 'English':['Anglais', 'الإنجليزية'], 'French':['Français', 'الفرنسية'],
+    'Native':['Langue maternelle', 'اللغة الأم'], 'Basic':['Notions', 'أساسي']
+  };
+  const XI = {fr:0, ar:1};
+  const tx = v => v && typeof v === 'object' && !Array.isArray(v) ? (v[lang] ?? (lang in XI ? X[v.en]?.[XI[lang]] ?? v.en : v.es)) : v;
 
   /* ---- datos (mismo contenido que el CV) ---- */
   const career = [
@@ -1480,7 +1637,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
     {name:{es:'IA y herramientas', ca:'IA i eines', en:'AI and tools'}, icon:'spark', items:['Claude','OpenAI Codex','Agentes de IA','Agent Skills','AGENTS.md','Prompt engineering','Git','GitFlow','Jira','Scrum']}
   ];
   // nombres de tecnología que cambian con el idioma (el resto es igual en los tres)
-  const TN = {'APIs REST':{en:'REST APIs'}, 'Microservicios':{ca:'Microserveis', en:'Microservices'}, 'Patrones de diseño':{ca:'Patrons de disseny', en:'Design patterns'}, 'Agentes de IA':{ca:"Agents d'IA", en:'AI agents'}};
+  const TN = {'APIs REST':{en:'REST APIs', fr:'API REST', ar:'واجهات REST'}, 'Microservicios':{ca:'Microserveis', en:'Microservices', fr:'Microservices', ar:'الخدمات المصغّرة'}, 'Patrones de diseño':{ca:'Patrons de disseny', en:'Design patterns', fr:'Design patterns', ar:'أنماط التصميم'}, 'Agentes de IA':{ca:"Agents d'IA", en:'AI agents', fr:'Agents IA', ar:'وكلاء الذكاء الاصطناعي'}};
   const tn = t => TN[t]?.[lang] ?? t;
   const projects = [
     {name:'Mostrain', kind:{es:'App móvil', ca:'App mòbil', en:'Mobile app'}, status:{es:'En desarrollo', ca:'En desenvolupament', en:'In development'}, url:'https://mostrain.com', shot:'img/mostrain.png',
@@ -1552,9 +1709,11 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
     const now = new Date(), end = m(b) ?? now.getFullYear() * 12 + now.getMonth(), n = end - m(a);
     const y = Math.floor(n / 12), mo = n % 12;
     const part = (v, [one, many]) => v ? `${v} ${v === 1 ? one : many}` : '';
+    const arabic = (v, one, two, few) => !v ? '' : v === 1 ? one : v === 2 ? two : `${v} ${v <= 10 ? few : one}`;
+    if (lang === 'ar') return [arabic(y, 'سنة', 'سنتان', 'سنوات'), arabic(mo, 'شهر', 'شهران', 'أشهر')].filter(Boolean).join(' و');
     return [part(y, L().y), part(mo, L().m)].filter(Boolean).join(` ${L().and} `);
   };
-  const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ` ${L().and} ` + a[a.length - 1];
+  const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(lang === 'ar' ? '، ' : ', ') + (lang === 'ar' ? ' و' : ` ${L().and} `) + a[a.length - 1];
   const tags = t => `<div class="tags">${t.map(x => `<span>${ic(x)}${esc(tn(x))}</span>`).join('')}</div>`;
   const host = u => u.replace(/^https?:\/\//, '');
 
@@ -1574,6 +1733,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
   function applyStatic() {
     const d = L();
     document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.title = d.title;
     document.querySelector('meta[name=description]').content = d.desc;
     document.querySelectorAll('[data-k]').forEach(e => { e.textContent = d[e.dataset.k]; });
@@ -1582,8 +1742,8 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
     document.querySelectorAll('[data-kalt]').forEach(e => { e.alt = d[e.dataset.kalt]; });
     document.querySelectorAll('.lng [data-l]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === lang)));
     document.querySelectorAll('.lng .lv').forEach(v => { v.textContent = lang.toUpperCase(); });
-    // el CV se abre en el idioma de la web: inglés en EN; español en ES y CA
-    document.querySelectorAll('[data-cv]').forEach(c => { c.href = lang === 'en' ? 'Mostafa-Abdel-EN.pdf' : 'Mostafa-Abdel-ES.pdf'; });
+    // CV en español para ES y CA; en inglés para EN, FR y AR
+    document.querySelectorAll('[data-cv]').forEach(c => { c.href = lang === 'es' || lang === 'ca' ? 'Mostafa-Abdel-ES.pdf' : 'Mostafa-Abdel-EN.pdf'; });
     splitWords();
   }
 
@@ -1616,7 +1776,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
     const group = (s, k) => `<section class="sg${k === skTab ? ' on' : ''}" data-g="${k}"><header>${ui(s.icon)}<h3>${esc(tx(s.name))}</h3></header>
       <ul class="pills">${s.items.map((i, n) => `<li style="--n:${n}" data-u="${where(i)}"><button class="pb" type="button" aria-pressed="false" data-t="${esc(i)}">${ic(i)}${esc(tn(i))}</button></li>`).join('')}</ul></section>`;
     $('skills').innerHTML = `<div class="skcol l">${[0, 2, 3].map(k => group(skills[k], k)).join('')}</div>
-      <div class="skbar"><div class="sktabs" role="group" aria-label="${esc(L().cats)}">${[0, 2, 3, 1, 4, 5].map(k => [skills[k], k]).map(([g, k]) => `<button class="skt" type="button" data-g="${k}" aria-pressed="${k === skTab}">${esc(tx(g.name))}</button>`).join('')}<i class="skind" aria-hidden="true"></i></div></div>
+      <div class="skbar"><div class="sktabs" role="group" aria-label="${esc(L().cats)}">${[0, 2, 3, 1, 4, 5].map(k => [skills[k], k]).map(([g, k]) => `<button class="skt" type="button" data-g="${k}" aria-pressed="${k === skTab}">${esc(tx(g.name))}</button>`).join('')}<i class="skind" aria-hidden="true"></i></div><button class="skmore" type="button" aria-label="${esc(L().moreCats)}">${ui('chev')}</button></div>
       <div class="hub"><span class="k">${esc(L().core)}</span><div class="sys"><div class="orbit" aria-hidden="true"><i class="beam"></i></div><div class="orb"><strong><span class="sr">${esc(L().coreName)}</span><span class="lk1" aria-hidden="true">.NET</span><i aria-hidden="true"></i><span class="lk2" aria-hidden="true">Azure</span></strong></div>
         <ul class="core">${core.map((i, k) => `<li style="--a:${k * 360 / core.length - 90}deg"><button class="pb" type="button" aria-pressed="false" data-t="${esc(i)}" title="${esc(i)}" aria-label="${esc(i)}">${ic(i)}</button></li>`).join('')}</ul></div></div>
       <div class="skcol r">${[1, 4, 5].map(k => group(skills[k], k)).join('')}</div>`;
@@ -1633,8 +1793,12 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
     edgeTabs(bar);
   }
   function edgeTabs(bar) {
-    bar.classList.toggle('more-l', bar.scrollLeft > 4);
-    bar.classList.toggle('more-r', bar.scrollLeft < bar.scrollWidth - bar.clientWidth - 4);
+    // en árabe scrollLeft va de 0 a negativo: se mide la distancia al principio
+    const x = Math.abs(bar.scrollLeft), back = x > 4, ahead = x < bar.scrollWidth - bar.clientWidth - 4, rtl = lang === 'ar';
+    bar.classList.toggle('more-l', rtl ? ahead : back);
+    bar.classList.toggle('more-r', rtl ? back : ahead);
+    bar.classList.toggle('ahead', ahead);
+    bar.nextElementSibling.hidden = bar.scrollWidth <= bar.clientWidth + 4;
   }
   function watchTabs() {
     const bar = $('skills').querySelector('.sktabs');
@@ -1644,6 +1808,12 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
     bar.addEventListener('scroll', () => edgeTabs(bar), {passive: true});
   }
   $('skills').addEventListener('click', e => {
+    if (e.target.closest('.skmore')) {
+      const bar = $('skills').querySelector('.sktabs');
+      if (bar.classList.contains('ahead')) bar.scrollBy({left: bar.clientWidth * (lang === 'ar' ? -.7 : .7), behavior: 'smooth'});
+      else bar.scrollTo({left: 0, behavior: 'smooth'});
+      return;
+    }
     const t = e.target.closest('.skt'); if (!t) return;
     skTab = +t.dataset.g;
     $('skills').querySelectorAll('.skt').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.g === skTab)));
@@ -1803,6 +1973,58 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
     "Jira":["Gestión de tareas y sprints de Atlassian.", "Gestió de tasques i sprints d'Atlassian.", "Atlassian task and sprint management."],
     "Scrum":["Metodología ágil de trabajo en sprints.", "Metodologia àgil de treball en sprints.", "Agile way of working in sprints."]
   };
+  // las mismas frases en francés y árabe
+  const DESC_X = {
+    "C#":["Langage de programmation de Microsoft, typé et orienté objet.","لغة برمجة من Microsoft، ذات أنواع صارمة وكائنية التوجّه."],
+    ".NET":["Plateforme de Microsoft pour créer et exécuter des applications.","منصّة Microsoft لبناء التطبيقات وتشغيلها."],
+    "ASP.NET Core":["Framework .NET pour créer des API et des applications web.","إطار \u200E.NET لبناء الواجهات وتطبيقات الويب."],
+    "Entity Framework Core":["ORM .NET pour manipuler des bases de données depuis C#.","أداة ORM في \u200E.NET للتعامل مع قواعد البيانات من C#\u200E."],
+    "LINQ":["Requêtes intégrées à C# sur des collections et des données.","استعلامات مدمجة في C#\u200E على المجموعات والبيانات."],
+    "Windows Services":["Processus Windows qui s'exécutent en arrière-plan.","عمليات Windows تعمل في الخلفية."],
+    "PHP":["Langage serveur très utilisé en développement web.","لغة خادم واسعة الاستخدام في تطوير الويب."],
+    "Symfony":["Framework PHP pour des applications web et des API.","إطار PHP لتطبيقات الويب والواجهات."],
+    "Azure":["Le cloud de Microsoft : des services pour déployer et monter en charge.","سحابة Microsoft: خدمات للنشر والتوسّع."],
+    "Azure Functions":["Fonctions serverless d'Azure déclenchées par des événements.","دوال Azure بلا خوادم تعمل عند وقوع الأحداث."],
+    "Storage Queues":["Files de messages Azure pour les traitements asynchrones.","طوابير رسائل في Azure للمعالجة غير المتزامنة."],
+    "Blob Storage":["Stockage de fichiers dans Azure.","تخزين الملفات في Azure."],
+    "Table Storage":["Magasin NoSQL clé-valeur d'Azure.","مخزن NoSQL من Azure بصيغة مفتاح وقيمة."],
+    "Application Insights":["Supervision d'applications Azure : logs, erreurs et métriques.","مراقبة تطبيقات Azure: السجلّات والأخطاء والمقاييس."],
+    "Azure DevOps":["Dépôts, pipelines et tableaux Microsoft pour le cycle de développement.","مستودعات وخطوط نشر ولوحات من Microsoft لدورة التطوير."],
+    "CI/CD":["Intégration et déploiement continus automatisés.","التكامل والنشر المستمرّان بشكل آلي."],
+    "Docker":["Conteneurs pour empaqueter et exécuter des applications.","حاويات لتغليف التطبيقات وتشغيلها."],
+    "SQL Server":["Base de données relationnelle de Microsoft.","قاعدة البيانات العلائقية من Microsoft."],
+    "Azure Cosmos DB":["Base de données NoSQL distribuée d'Azure.","قاعدة بيانات NoSQL موزّعة من Azure."],
+    "MySQL":["Base de données relationnelle open source.","قاعدة بيانات علائقية مفتوحة المصدر."],
+    "JSON":["Format texte pour échanger des données.","صيغة نصية لتبادل البيانات."],
+    "XML":["Format de balisage pour des données structurées.","صيغة ترميز للبيانات المنظَّمة."],
+    "XSL/XSLT":["Langage de transformation de documents XML.","لغة لتحويل مستندات XML."],
+    "APIs REST":["Services web fondés sur HTTP et des ressources.","خدمات ويب تعتمد على HTTP والموارد."],
+    "Microservicios":["Architecture de petits services indépendants.","بنية من خدمات صغيرة ومستقلّة."],
+    "Clean Architecture":["Organiser le code en couches, avec le domaine au centre.","تنظيم الشيفرة في طبقات يكون المجال في مركزها."],
+    "SOLID":["Cinq principes de conception orientée objet.","خمسة مبادئ للتصميم الكائني."],
+    "Patrones de diseño":["Solutions éprouvées à des problèmes de conception courants.","حلول مجرَّبة لمشكلات التصميم الشائعة."],
+    "JWT":["Jetons signés pour authentifier les requêtes vers une API.","رموز موقَّعة لمصادقة الطلبات إلى الواجهة."],
+    "OWASP":["Référentiels pour la sécurité des applications web.","أدلّة مرجعية لأمان تطبيقات الويب."],
+    "xUnit":["Framework de tests unitaires pour .NET.","إطار لاختبارات الوحدة في \u200E.NET."],
+    "Moq":["Bibliothèque .NET pour simuler les dépendances dans les tests.","مكتبة \u200E.NET لمحاكاة التبعيات في الاختبارات."],
+    "Angular":["Framework de Google pour des applications web en TypeScript.","إطار من Google لتطبيقات الويب بلغة TypeScript."],
+    "TypeScript":["JavaScript avec des types.","JavaScript مع الأنواع."],
+    "JavaScript":["Le langage du web.","لغة الويب."],
+    "React Native":["Framework d'applications mobiles natives avec React.","إطار لتطبيقات الجوال الأصلية باستخدام React."],
+    "HTML5":["Langage de balisage des pages web.","لغة ترميز صفحات الويب."],
+    "CSS3 / SCSS":["Les styles du web ; SCSS ajoute variables et imbrication.","تنسيق صفحات الويب؛ يضيف SCSS المتغيّرات والتداخل."],
+    "Bootstrap":["Framework CSS avec composants et grille responsive.","إطار CSS بمكوّنات جاهزة وشبكة متجاوبة."],
+    "Claude":["Assistant IA d'Anthropic pour programmer et raisonner.","مساعد ذكاء اصطناعي من Anthropic للبرمجة والتفكير."],
+    "OpenAI Codex":["Agent IA d'OpenAI pour écrire et relire du code.","وكيل ذكاء اصطناعي من OpenAI لكتابة الشيفرة ومراجعتها."],
+    "Agentes de IA":["IA qui exécute des tâches en plusieurs étapes avec des outils.","ذكاء اصطناعي ينفّذ مهامّ متعدّدة الخطوات باستخدام أدوات."],
+    "Agent Skills":["Instructions et ressources réutilisables pour des agents IA.","تعليمات وموارد قابلة لإعادة الاستخدام لوكلاء الذكاء الاصطناعي."],
+    "AGENTS.md":["Fichier qui explique un dépôt aux agents IA.","ملف يشرح المستودع لوكلاء الذكاء الاصطناعي."],
+    "Prompt engineering":["Rédiger des instructions pour obtenir de meilleures réponses de l'IA.","صياغة التعليمات للحصول على إجابات أفضل من الذكاء الاصطناعي."],
+    "Git":["Gestion de versions distribuée.","نظام موزّع لإدارة الإصدارات."],
+    "GitFlow":["Modèle de branches Git pour les fonctionnalités et les versions.","نموذج لفروع Git خاص بالميزات والإصدارات."],
+    "Jira":["Gestion des tâches et des sprints d'Atlassian.","إدارة المهام ودورات العمل من Atlassian."],
+    "Scrum":["Méthode agile de travail en sprints.","منهجية رشيقة للعمل على دورات قصيرة."]
+  };
   function showSkill(t, toggle = true) {
     const info = $('skinfo'), also = document.querySelector('.also'), d = L();
     skSel = toggle && t === skSel ? null : t;
@@ -1815,7 +2037,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
     if (ps.length) { parts.push(d.inProj(ps.map(([p]) => p.name)));
       ps.forEach(([p, k]) => acts.push(btn(`data-go="proyectos" data-proj="${k}"`, p.name))); }
     const txt = parts.length ? d.usedIt(list(parts)) : d.noUse;
-    const desc = DESC[t] ? DESC[t][LANGS.indexOf(lang)] : '';
+    const desc = (lang in XI ? DESC_X[t]?.[XI[lang]] : DESC[t]?.[LANGS.indexOf(lang)]) ?? '';
     info.innerHTML = `<p><strong>${ic(t)}${esc(tn(t))}</strong>${desc ? `<span class="desc">${esc(desc)}</span>` : ''}<span class="use">${esc(txt)}</span></p><div class="acts">${acts.join('')}<button class="x" type="button" aria-label="${esc(d.close)}"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`;
     info.hidden = false; also.hidden = true;
   }
@@ -1913,7 +2135,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
     job = k;
     const j = jobs[k], d = $('detail');
     $('jobs').querySelectorAll('.tj:not(.ms)').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.job === k)));
-    d.innerHTML = `<div class="xh"><div class="who"><div><div class="ttl"><h3>${esc(j.role)}</h3><span class="dur">${dur(j.when)}</span></div><p class="co">${esc(tx(j.co))}, ${esc(fmtWhen(j.when).toLowerCase())}</p></div></div>${tags(j.tags)}</div>
+    d.innerHTML = `<div class="xh"><div class="who"><div><div class="ttl"><h3>${esc(j.role)}</h3><span class="dur">${dur(j.when)}</span></div><p class="co">${esc(tx(j.co))}${lang === 'ar' ? '،' : ','} ${esc(fmtWhen(j.when).toLowerCase())}</p></div></div>${tags(j.tags)}</div>
       ${jobGroups(j)}`;
     if (!quiet) { d.classList.remove('swap'); void d.offsetWidth; d.classList.add('swap'); }
   }
@@ -2263,7 +2485,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
       const order = new Map();
       document.querySelectorAll('.slide:not(#inicio) h2, .about .photo, .facts > div, #jobs > li, #detail, #edu > li, #habilidades .flt, #skills .hub, .skbar, .skfoot, #pjs > li, #deck, #pdetail, .links > li').forEach(el => {
         const n = order.get(el.parentElement) || 0; order.set(el.parentElement, n + 1);
-        el.style.setProperty('--rd', Math.min(n * 90, 450) + 'ms');
+        el.style.setProperty('--rd', Math.min(n * 40, 200) + 'ms');
         el.classList.add('rv');
         // al terminar se quitan las clases para no pisar hovers ni atenuados
         el.addEventListener('animationend', function done(ev) { if (ev.target !== el) return; el.classList.remove('rv', 'vis'); el.removeEventListener('animationend', done); });
