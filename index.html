@@ -650,7 +650,10 @@ a.tj.ms:is(:hover,:focus-visible) .tt .ui{color:var(--accent);transform:translat
 .hub{position:relative;z-index:1;display:grid;justify-items:center;align-content:center;padding-block:20px 0}
 /* orbe: una esfera violeta con brillo en el centro; alrededor, la órbita (una pista fina con una estela que gira)
    y las seis tecnologías base sobre ella */
-.sys{position:relative;width:var(--hw);aspect-ratio:1;display:grid;place-items:center;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent;user-select:none}
+.sys{position:relative;width:var(--hw);aspect-ratio:1;display:grid;place-items:center;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* el texto del orbe y de las tecnologías no se selecciona (tampoco al arrastrar para girar) */
+.sys,.sys *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.sys ::selection{background:transparent}
 .sys.dragging{cursor:grabbing}
 .orbit{position:absolute;inset:0;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--accent) 38%,transparent)}
 /* estela: un arco que se ilumina hasta la cabeza del haz */
