@@ -12,6 +12,8 @@
 <link rel="alternate" hreflang="es" href="https://mabdelansari.github.io/?lang=es">
 <link rel="alternate" hreflang="ca" href="https://mabdelansari.github.io/?lang=ca">
 <link rel="alternate" hreflang="en" href="https://mabdelansari.github.io/?lang=en">
+<link rel="alternate" hreflang="fr" href="https://mabdelansari.github.io/?lang=fr">
+<link rel="alternate" hreflang="ar" href="https://mabdelansari.github.io/?lang=ar">
 <link rel="alternate" hreflang="x-default" href="https://mabdelansari.github.io/">
 <!-- vista previa al compartir (LinkedIn, WhatsApp, X…) -->
 <meta property="og:type" content="profile">
@@ -19,19 +21,21 @@
 <meta property="og:title" content="Mostafa Abdel-illah El Ansari · Backend Developer .NET">
 <meta property="og:description" content="Backend Developer .NET en Barcelona. APIs REST y microservicios con C#, ASP.NET Core y Microsoft Azure.">
 <meta property="og:url" content="https://mabdelansari.github.io/">
-<meta property="og:image" content="https://mabdelansari.github.io/og.jpg">
+<meta property="og:image" content="https://mabdelansari.github.io/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mostafa Abdel-illah El Ansari, Backend Developer .NET, C# y Azure">
 <meta property="og:locale" content="es_ES">
 <meta property="og:locale:alternate" content="ca_ES">
 <meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="ar_AR">
 <meta property="profile:first_name" content="Mostafa">
 <meta property="profile:last_name" content="Abdel-illah El Ansari">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mostafa Abdel-illah El Ansari · Backend Developer .NET">
 <meta name="twitter:description" content="APIs REST y microservicios con C#, ASP.NET Core y Microsoft Azure.">
-<meta name="twitter:image" content="https://mabdelansari.github.io/og.jpg">
+<meta name="twitter:image" content="https://mabdelansari.github.io/og.jpg?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Mostafa Abdel-illah El Ansari","jobTitle":"Backend Developer .NET",
  "url":"https://mabdelansari.github.io/","image":"https://mabdelansari.github.io/profile.jpg",
@@ -2406,7 +2410,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-inline-start:0;border-top:0}
   }
   let start = new URLSearchParams(location.search).get('lang');
   if (!LANGS.includes(start)) { try { start = localStorage.getItem('lang'); } catch {} }
-  if (!LANGS.includes(start)) { const nav = (navigator.language || 'es').slice(0, 2).toLowerCase(); start = LANGS.includes(nav) ? nav : 'es'; }
+  if (!LANGS.includes(start)) start = (navigator.languages?.length ? navigator.languages : [navigator.language || 'es']).map(l => l.slice(0, 2).toLowerCase()).find(l => LANGS.includes(l)) || 'es';
   setLang(start, false);
   // desplegable de idioma: se cierra al elegir, al pulsar fuera o con Escape
   document.querySelectorAll('.lng').forEach(w => {
@@ -2481,13 +2485,15 @@ dl div:nth-child(2),dl div:nth-child(3){border-inline-start:0;border-top:0}
   const sys = matchMedia('(prefers-color-scheme: dark)');
   const effective = () => root.dataset.theme || (sys.matches ? 'dark' : 'light');
   const paint = () => { meta.content = effective() === 'dark' ? '#0B0F18' : '#EDF1F5'; };
-  try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') root.dataset.theme = t; } catch {}
+  try { const t = localStorage.getItem('theme'); if ((t === 'light' || t === 'dark') && t !== effective()) root.dataset.theme = t; else localStorage.removeItem('theme'); } catch {}
   paint();
   sys.addEventListener('change', paint);
   document.querySelectorAll('#theme, .theme-t').forEach(b => b.addEventListener('click', () => {
     const t = effective() === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = t; paint();
-    try { localStorage.setItem('theme', t); } catch {}
+    const own = t !== (sys.matches ? 'dark' : 'light');
+    if (own) root.dataset.theme = t; else delete root.dataset.theme;
+    paint();
+    try { own ? localStorage.setItem('theme', t) : localStorage.removeItem('theme'); } catch {}
   }));
 }
 </script>
