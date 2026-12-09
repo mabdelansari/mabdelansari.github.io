@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mostafa Abdel-illah El Ansari · Backend Developer .NET</title>
 <meta name="description" content="Backend Developer .NET en Barcelona. APIs REST y microservicios con C#, ASP.NET Core y Microsoft Azure.">
-<meta name="theme-color" content="#F5F6F8">
+<meta name="theme-color" content="#EDF1F5">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://mabdelansari.github.io/">
@@ -50,21 +50,21 @@
 @font-face{font-family:"Russo One";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/russo-one-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* IDEA    una sola página con scroll vertical: cabecera fija con pestañas y siete secciones apiladas.
            Cada sección ocupa al menos la pantalla; dentro, lo que se toca cambia el contenido (empleos, habilidades, proyectos).
-   COLOR   gris frío #F5F6F8, tinta #0F1222, violeta .NET #512BD4 como único acento. Oscuro: #0C0E14 con violeta #A08BFF.
+   COLOR   paleta del logo: tinta #0B0F18, gris azulado #DEE5ED, pizarra #475569 y rojo #FC263A como único acento (en claro #D61F31 para el texto). Oscuro: fondo #0B0F18.
    TYPE    una sola familia, Instrument Sans. Titulares estrechos (eje wdth) y apretados; texto a ancho normal.
    MOTION  una única entrada al cargar en Inicio; después, solo responde a la persona. */
 :root{color-scheme:light dark;
-  --bg:light-dark(#F5F6F8,#0C0E14);--surface:light-dark(#FFFFFF,#141722);--ink:light-dark(#0F1222,#ECEEF4);
-  --muted:light-dark(#5A6074,#9CA1B4);--line:light-dark(#E2E5EB,#232736);
-  --accent:light-dark(#512BD4,#A08BFF);--accent-soft:light-dark(rgba(81,43,212,.08),rgba(160,139,255,.13));
-  --on-accent:light-dark(#FFFFFF,#0C0E14);--ok:light-dark(#15803D,#4ADE80);
+  --bg:light-dark(#EDF1F5,#0B0F18);--surface:light-dark(#FFFFFF,#131925);--ink:light-dark(#0B0F18,#DEE5ED);
+  --muted:light-dark(#475569,#9AA6B6);--line:light-dark(#D8E0E8,#1E2531);
+  --accent:light-dark(#D61F31,#FC263A);--accent-soft:light-dark(rgba(214,31,49,.08),rgba(252,38,58,.14));
+  --on-accent:light-dark(#FFFFFF,#0B0F18);--ok:light-dark(#15803D,#4ADE80);
   --font:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--ease:cubic-bezier(.65,0,.25,1);
   --gut:clamp(20px,4vw,64px);
   /* cristal: superficie translúcida + desenfoque + filo de luz arriba */
   --glass:light-dark(rgba(255,255,255,.55),rgba(24,27,40,.5));--glass-hi:light-dark(rgba(255,255,255,.75),rgba(34,38,56,.66));
   --glass-line:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.09));--glass-edge:light-dark(rgba(15,18,34,.08),rgba(255,255,255,.06));
   --blur:blur(18px) saturate(160%);
-  --glass-shadow:0 1px 0 var(--glass-line) inset,0 0 0 1px var(--glass-edge),0 10px 30px -12px light-dark(rgba(30,20,90,.18),rgba(0,0,0,.6))}
+  --glass-shadow:0 1px 0 var(--glass-line) inset,0 0 0 1px var(--glass-edge),0 10px 30px -12px light-dark(rgba(11,15,24,.18),rgba(0,0,0,.6))}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -85,14 +85,15 @@ h1,h2{font-weight:600;font-stretch:80%;letter-spacing:-.03em;line-height:.98}
 /* luz de fondo que el cristal refracta: tres manchas suaves que se desplazan con la sección activa */
 .app::before{content:"";position:absolute;inset:-20%;z-index:-1;pointer-events:none;
   background:
-    radial-gradient(38% 42% at 18% 22%,light-dark(rgba(81,43,212,.20),rgba(124,98,255,.26)),transparent 70%),
+    radial-gradient(38% 42% at 18% 22%,light-dark(rgba(214,31,49,.13),rgba(252,38,58,.17)),transparent 70%),
     radial-gradient(34% 40% at 82% 30%,light-dark(rgba(56,132,255,.16),rgba(56,132,255,.16)),transparent 70%),
     radial-gradient(40% 44% at 60% 88%,light-dark(rgba(196,92,255,.14),rgba(196,92,255,.14)),transparent 70%);
   filter:blur(20px);transform:translateX(calc(var(--cur,0) * -3%));transition:transform 1.2s var(--ease)}
 .top{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:14px var(--gut);
   background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border-bottom:1px solid var(--glass-edge);box-shadow:0 1px 0 var(--glass-line) inset}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;justify-self:start;border-radius:10px}
-.brand .mk{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--ink);color:var(--bg);font-weight:700;font-stretch:85%;font-size:15px;letter-spacing:-.02em}
+.brand .mk{display:grid;place-items:center;width:44px;height:44px;color:var(--ink)}
+.brand .mk svg{width:100%;height:100%;display:block}
 .brand strong{display:block;font-weight:600;font-size:15px;line-height:1.2}
 .brand small{display:block;color:var(--muted);font-size:13px;line-height:1.2}
 .tabs{position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:var(--glass-shadow)}
@@ -161,13 +162,13 @@ h1,h2{font-weight:600;font-stretch:80%;letter-spacing:-.03em;line-height:.98}
   .hero h1 .nm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .hero h1 .nm .nmsvg{display:block;height:.78em;width:auto;margin-bottom:-.04em;overflow:visible}
   .nmsvg .g1{stop-color:var(--ink)}
-  .nmsvg .g2{stop-color:light-dark(#3B2A9E,#C9BBFF)}
+  .nmsvg .g2{stop-color:light-dark(#B8162A,#FF7A86)}
   .nmsvg path{stroke-linejoin:miter}
   .nmsvg .f{fill:url(#nmg);stroke:none}
   /* al terminar el haz la última letra, todo el nombre se ilumina un instante (copia violeta que aparece y se apaga) */
-  .nmsvg .f2{fill:light-dark(#4A22D0,#B9A8FF);stroke:none;opacity:0;animation:nmflash 9s linear 1.2s infinite}
-  @keyframes nmflash{0%,77%{opacity:0;filter:none}83%,88%{opacity:1;filter:drop-shadow(0 0 3px light-dark(#512BD4,#8F6BFF)) drop-shadow(0 0 10px #7C62FF)}97%,100%{opacity:0;filter:none}}
-  .nmsvg .l{fill:none;stroke:light-dark(#7C62FF,#A48BFF);stroke-width:34;filter:drop-shadow(0 0 3px light-dark(#512BD4,#8F6BFF)) drop-shadow(0 0 9px light-dark(#512BD4,#7C62FF));stroke-dasharray:.2 2;stroke-dashoffset:.2;animation:nmtrace 9s linear infinite;animation-delay:calc(1.2s + var(--i)*.9s)}
+  .nmsvg .f2{fill:light-dark(#D61F31,#FF6A76);stroke:none;opacity:0;animation:nmflash 9s linear 1.2s infinite}
+  @keyframes nmflash{0%,77%{opacity:0;filter:none}83%,88%{opacity:1;filter:drop-shadow(0 0 3px light-dark(#D61F31,#FC263A)) drop-shadow(0 0 10px #FC263A)}97%,100%{opacity:0;filter:none}}
+  .nmsvg .l{fill:none;stroke:light-dark(#FC263A,#FF6A76);stroke-width:34;filter:drop-shadow(0 0 3px light-dark(#D61F31,#FC263A)) drop-shadow(0 0 9px light-dark(#D61F31,#FC263A));stroke-dasharray:.2 2;stroke-dashoffset:.2;animation:nmtrace 9s linear infinite;animation-delay:calc(1.2s + var(--i)*.9s)}
   @keyframes nmtrace{0%{stroke-dashoffset:.2}19%,100%{stroke-dashoffset:-1}}
   @media (prefers-reduced-motion:reduce){.nmsvg .l,.nmsvg .f2{display:none}}
   .hero h1 .ap{font-size:.4em;letter-spacing:.02em;word-spacing:.06em;margin-top:.2em;-webkit-text-fill-color:var(--accent)}
@@ -679,7 +680,7 @@ a.tj.ms:is(:hover,:focus-visible) .tt .ui{color:var(--accent);transform:translat
 .core{position:absolute;inset:0;list-style:none;margin:0;padding:0;transform:rotate(var(--rot,0deg))}
 .core li{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--a)) translateX(calc(var(--hw) / 2)) rotate(calc(var(--a) * -1))}
 .core .pb{all:unset;position:absolute;left:-20px;top:-20px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:light-dark(#fff,#1A1E2C);cursor:pointer;
-  box-shadow:0 0 0 1px var(--glass-edge),0 6px 16px -8px light-dark(rgba(30,20,90,.35),rgba(0,0,0,.8));transform:rotate(calc(var(--rot,0deg) * -1));transition:box-shadow .25s}
+  box-shadow:0 0 0 1px var(--glass-edge),0 6px 16px -8px light-dark(rgba(11,15,24,.35),rgba(0,0,0,.8));transform:rotate(calc(var(--rot,0deg) * -1));transition:box-shadow .25s}
 .core .pb:hover{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 50%,transparent),0 6px 16px -6px var(--accent)}
 /* el nodo se enciende cuando el haz pasa por él y se apaga poco a poco */
 .core .pb{transition:box-shadow 1s ease-out}
@@ -719,7 +720,7 @@ a.tj.ms:is(:hover,:focus-visible) .tt .ui{color:var(--accent);transform:translat
 .cl.c{grid-column:1 / -1}
 .md{grid-row:2;position:relative;display:grid;justify-items:center;align-content:start;gap:6px;text-align:center;color:inherit;text-decoration:none;border-radius:12px}
 .mc{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;padding:11px;background:#fff;overflow:hidden;
-  box-shadow:0 0 0 1px var(--glass-edge),0 0 0 5px var(--bg),0 10px 24px -12px light-dark(rgba(30,20,90,.35),rgba(0,0,0,.8));transition:transform .3s var(--ease),box-shadow .3s}
+  box-shadow:0 0 0 1px var(--glass-edge),0 0 0 5px var(--bg),0 10px 24px -12px light-dark(rgba(11,15,24,.35),rgba(0,0,0,.8));transition:transform .3s var(--ease),box-shadow .3s}
 .mc img,.mc svg,.mc .bm{width:100%;height:100%;object-fit:contain}
 .md.fill .mc{padding:0}
 .md.fill .mc img{object-fit:cover}
@@ -763,7 +764,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
 .deck{isolation:isolate}
 .deck::before{content:"";position:absolute;inset:8% 4% -6% 8%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 22%,transparent),transparent);filter:blur(30px);z-index:-1}
 .win{--r:0;position:absolute;left:0;bottom:0;width:80%;margin:0;border-radius:14px;overflow:hidden;background:light-dark(#E9EBF1,#0F1220);
-  box-shadow:0 0 0 1px var(--glass-edge),0 30px 60px -26px light-dark(rgba(30,20,90,.45),rgba(0,0,0,.85));
+  box-shadow:0 0 0 1px var(--glass-edge),0 30px 60px -26px light-dark(rgba(11,15,24,.45),rgba(0,0,0,.85));
   transform-origin:100% 0;transform:translate(calc(var(--r) * 12%),calc(var(--r) * -9%)) scale(calc(1 - var(--r) * .08));z-index:calc(5 - var(--r));
   filter:saturate(calc(1 - var(--r) * .35)) brightness(calc(1 - var(--r) * .06));transition:transform .7s var(--ease),filter .7s;cursor:pointer}
 .win.front{cursor:default}
@@ -1033,10 +1034,10 @@ html,body{height:auto;overflow:visible}
 #inicio{position:relative;isolation:isolate}
 #inicio::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);
   background:
-    radial-gradient(46% 55% at 82% 18%,light-dark(rgba(81,43,212,.17),rgba(124,98,255,.22)),transparent 72%),
+    radial-gradient(46% 55% at 82% 18%,light-dark(rgba(214,31,49,.11),rgba(252,38,58,.15)),transparent 72%),
     radial-gradient(40% 50% at 8% 88%,light-dark(rgba(56,132,255,.14),rgba(56,132,255,.15)),transparent 72%)}
 /* red neuronal (IA) en 3D: capas de nodos conectadas que giran en perspectiva (canvas, ver script); línea fina y plana, se desvanece hacia el texto */
-.netbg{position:absolute;inset:0;z-index:-1;pointer-events:none;color:light-dark(#512BD4,#A08BFF);
+.netbg{position:absolute;inset:0;z-index:-1;pointer-events:none;color:light-dark(#D61F31,#FC263A);
   -webkit-mask-image:linear-gradient(100deg,transparent 40%,#000 62%),linear-gradient(to bottom,#000 50%,transparent 82%);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(100deg,transparent 40%,#000 62%),linear-gradient(to bottom,#000 50%,transparent 82%);mask-composite:intersect}
 .netbg canvas{display:block;width:100%;height:100%}
@@ -1089,12 +1090,13 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
   <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-logo" viewBox="236 154 552 552"><polygon fill="#FC263A" points="269,280 301,280 363,391 301,503 269,503 331,391"/><polygon fill="currentColor" points="272,554 395,554 395,280 426,280 509,432 592,280 624,280 509,490 426,338 426,582 272,582"/><path fill="#FC263A" d="M622,330 L753,583 L718,583 L686,520 L558,520 L526,583 L492,583 L622,330 Z M622,395 L573,492 L671,492 L622,395 Z"/></symbol>
 </svg>
 <div class="app">
 
   <header class="top">
     <a class="brand" href="#inicio" aria-label="Mostafa Abdel-illah, ir al inicio" data-ka="brand">
-      <span class="mk" aria-hidden="true">MA</span>
+      <span class="mk" aria-hidden="true"><svg focusable="false"><use href="#i-logo" width="100%" height="100%"/></svg></span>
       <span><strong>Mostafa Abdel-illah</strong><small>Backend Developer .NET</small></span>
     </a>
     <p class="now-s" aria-hidden="true" id="nowS">Inicio</p>
@@ -1969,7 +1971,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
         const a = i / n * Math.PI * 2 + l * 1.1, r = n === 2 ? .55 : 1.05;
         return {x: (l - 2) * 1.05, y: n === 1 ? 0 : (i / (n - 1) - .5) * (n === 2 ? 1.6 : 2.6), z: Math.sin(a) * r, on: act[l].includes(i), l};
       }));
-      let W = 0, H = 0, dpr = 1, col = '81,43,212', bg = '245,246,248', last = 0, raf = 0, vis = true, t0 = performance.now();
+      let W = 0, H = 0, dpr = 1, col = '214,31,49', bg = '237,241,245', last = 0, raf = 0, vis = true, t0 = performance.now();
       const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
       const rgb = c => (c.match(/d+(.d+)?/g) || []).slice(0, 3).join(',');
       const colors = () => { col = rgb(getComputedStyle(cv.parentNode).color) || col; bg = rgb(getComputedStyle(document.body).backgroundColor) || bg; };
@@ -2170,7 +2172,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-left:0;border-top:0}
   const root = document.documentElement, meta = document.querySelector('meta[name=theme-color]');
   const sys = matchMedia('(prefers-color-scheme: dark)');
   const effective = () => root.dataset.theme || (sys.matches ? 'dark' : 'light');
-  const paint = () => { meta.content = effective() === 'dark' ? '#0C0E14' : '#F5F6F8'; };
+  const paint = () => { meta.content = effective() === 'dark' ? '#0B0F18' : '#EDF1F5'; };
   try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') root.dataset.theme = t; } catch {}
   paint();
   sys.addEventListener('change', paint);

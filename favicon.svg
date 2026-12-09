@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="236 154 552 552">
   <style>
-    rect{fill:#0F1222}
-    text{fill:#F5F6F8;font:700 27px "Instrument Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.5px}
-    @media (prefers-color-scheme:dark){rect{fill:#ECEEF4}text{fill:#0C0E14}}
+    .m{fill:#0B0F18}
+    @media (prefers-color-scheme:dark){.m{fill:#DEE5ED}}
   </style>
-  <rect width="64" height="64" rx="16"/>
-  <text x="32" y="42" text-anchor="middle">MA</text>
+  <polygon fill="#FC263A" points="269,280 301,280 363,391 301,503 269,503 331,391"/>
+  <polygon class="m" points="272,554 395,554 395,280 426,280 509,432 592,280 624,280 509,490 426,338 426,582 272,582"/>
+  <path fill="#FC263A" d="M622,330 L753,583 L718,583 L686,520 L558,520 L526,583 L492,583 L622,330 Z M622,395 L573,492 L671,492 L622,395 Z"/>
 </svg>
