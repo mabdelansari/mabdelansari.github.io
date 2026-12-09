@@ -41,10 +41,11 @@
  "knowsAbout":["C#",".NET","ASP.NET Core","Microsoft Azure","SQL Server","REST APIs","Microservices"],
  "knowsLanguage":["es","ca","en","ar","fr"]}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Instrument Sans (SIL OFL), variable en peso y ancho; alojada en el sitio, sin peticiones a Google */
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 700;font-stretch:75% 100%;font-display:swap;src:url(fonts/instrument-sans-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 700;font-stretch:75% 100%;font-display:swap;src:url(fonts/instrument-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* IDEA    una sola página con scroll vertical: cabecera fija con pestañas y siete secciones apiladas.
            Cada sección ocupa al menos la pantalla; dentro, lo que se toca cambia el contenido (empleos, habilidades, proyectos).
    COLOR   gris frío #F5F6F8, tinta #0F1222, violeta .NET #512BD4 como único acento. Oscuro: #0C0E14 con violeta #A08BFF.
@@ -130,10 +131,14 @@ h1,h2{font-weight:600;font-stretch:80%;letter-spacing:-.03em;line-height:.98}
 .intro{align-self:center}
 .avail{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 12px;border-radius:999px;background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:var(--glass-shadow);font-size:14px;font-weight:500}
 .avail i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent)}
-.hero h1{font-size:clamp(40px,min(5.8vw,9.2vh),108px);margin-top:clamp(16px,3vh,28px);max-width:17ch}
+.hero h1{font-size:clamp(52px,min(10.5vw,17vh),168px);line-height:.98;letter-spacing:-.035em;margin-top:clamp(16px,3vh,28px)}
+.hero h1 span{display:block}
+/* fila inferior: rol y descripción a la izquierda, botones a la derecha, bajo un filete fino */
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:clamp(20px,4vw,64px);margin-top:clamp(24px,5vh,52px);padding-top:clamp(18px,3.2vh,30px);border-top:1px solid var(--line)}
+.hrow .role{margin-top:0}
 .role{font-size:clamp(19px,min(1.7vw,3vh),24px);font-weight:600;color:var(--accent);margin-top:clamp(14px,2.4vh,22px)}
 .lead{font-size:clamp(16px,min(1.25vw,2.2vh),18.5px);color:var(--muted);max-width:54ch;margin-top:10px}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(20px,3.6vh,34px)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
 .photo{position:relative;margin:0;align-self:center;width:clamp(220px,min(25vw,46vh),380px);aspect-ratio:1;border-radius:24px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--glass-edge),0 30px 60px -24px light-dark(rgba(60,30,160,.35),rgba(0,0,0,.7))}
 .photo img{width:100%;height:100%;object-fit:cover}
 .photo figcaption{position:absolute;left:12px;right:12px;bottom:12px;padding:12px 14px;border-radius:14px;
@@ -833,11 +838,11 @@ html,body{height:auto;overflow:visible}
 /* inicio en móvil */
 @media (max-width:820px){
   .hero{grid-template-columns:minmax(0,1fr);row-gap:0;align-items:center}
-  .intro{display:contents}
+  .hrow{display:block;margin-top:0;padding-top:0;border-top:0}
   .avail{grid-column:1;margin:0;font-size:14px;line-height:1.35;align-items:flex-start}
   .avail i{margin-top:5px;flex:none}
-  .hero h1,.hero .role,.hero .lead,.hero .btns,.hero .career,.hero .sr{grid-column:1 / -1}
-  .hero h1{margin-top:22px;font-size:clamp(38px,11vw,52px)}
+  .hero h1{margin-top:22px;font-size:clamp(38px,11.5vw,52px)}
+  .hero .role{margin-top:18px}
   .hero .btns{display:grid;grid-template-columns:1fr 1fr;gap:18px 10px;margin-top:24px}
   .hero .btns .btn{justify-content:center;padding-inline:12px}
   .hero .btns .btn.main{grid-column:1 / -1}
@@ -949,13 +954,17 @@ html,body{height:auto;overflow:visible}
       <section class="slide" id="inicio" aria-label="Inicio" data-ka="t.inicio"><div class="wrap hero">
         <div class="intro">
           <p class="avail in" style="--d:.05s"><i aria-hidden="true"></i><span data-k="avail">Abierto a nuevas oportunidades</span></p>
-          <h1 class="in" style="--d:.15s">Mostafa Abdel&#8209;illah El Ansari</h1>
-          <p class="role in" style="--d:.3s" data-k="role">Backend Developer .NET, C# y Azure</p>
-          <p class="lead in" style="--d:.38s" data-k="lead">Desarrollo APIs REST y microservicios con C# y ASP.NET Core sobre Microsoft Azure. Más de 3 años construyendo, manteniendo y dando soporte a sistemas en producción.</p>
-          <div class="btns in" style="--d:.46s">
-            <a class="btn main" href="#contacto"><svg class="ui" aria-hidden="true"><use href="#i-mail"/></svg><span data-k="contact">Contactar</span></a>
-            <a class="btn" href="Mostafa-Abdel-ES.pdf" data-cv target="_blank" rel="noopener"><svg class="ui" aria-hidden="true"><use href="#i-doc"/></svg><span data-k="cv">Ver CV</span></a>
-            <a class="btn" href="https://github.com/mabdelansari" target="_blank" rel="noopener"><i class="bm" style="--m:url(https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg)" aria-hidden="true"></i>GitHub</a>
+          <h1 class="in" style="--d:.15s"><span>Mostafa Abdel&#8209;illah</span> <span>El Ansari</span></h1>
+          <div class="hrow">
+            <div class="hl">
+              <p class="role in" style="--d:.3s" data-k="role">Backend Developer .NET, C# y Azure</p>
+              <p class="lead in" style="--d:.38s" data-k="lead">Desarrollo APIs REST y microservicios con C# y ASP.NET Core sobre Microsoft Azure. Más de 3 años construyendo, manteniendo y dando soporte a sistemas en producción.</p>
+            </div>
+            <div class="btns in" style="--d:.46s">
+              <a class="btn main" href="#contacto"><svg class="ui" aria-hidden="true"><use href="#i-mail"/></svg><span data-k="contact">Contactar</span></a>
+              <a class="btn" href="Mostafa-Abdel-ES.pdf" data-cv target="_blank" rel="noopener"><svg class="ui" aria-hidden="true"><use href="#i-doc"/></svg><span data-k="cv">Ver CV</span></a>
+              <a class="btn" href="https://github.com/mabdelansari" target="_blank" rel="noopener"><i class="bm" style="--m:url(icons/d-github.svg)" aria-hidden="true"></i>GitHub</a>
+            </div>
           </div>
         </div>
       </div></section>
@@ -1035,8 +1044,8 @@ html,body{height:auto;overflow:visible}
           </div>
           <ul class="links">
             <li><a href="mailto:m.abdelansari@gmail.com"><span class="ci" aria-hidden="true"><svg class="ui" aria-hidden="true"><use href="#i-mail"/></svg></span><strong>Email</strong><small>m.abdelansari@gmail.com</small><span class="go" aria-hidden="true"><svg class="ui" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-            <li><a href="https://www.linkedin.com/in/mabdelansari" target="_blank" rel="noopener"><span class="ci" aria-hidden="true"><i class="bm" style="--m:url(https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linkedin/linkedin-plain.svg)" aria-hidden="true"></i></span><strong>LinkedIn</strong><small>linkedin.com/in/mabdelansari</small><span class="go" aria-hidden="true"><svg class="ui" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-            <li><a href="https://github.com/mabdelansari" target="_blank" rel="noopener"><span class="ci" aria-hidden="true"><i class="bm" style="--m:url(https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg)" aria-hidden="true"></i></span><strong>GitHub</strong><small>github.com/mabdelansari</small><span class="go" aria-hidden="true"><svg class="ui" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+            <li><a href="https://www.linkedin.com/in/mabdelansari" target="_blank" rel="noopener"><span class="ci" aria-hidden="true"><i class="bm" style="--m:url(icons/d-linkedin.svg)" aria-hidden="true"></i></span><strong>LinkedIn</strong><small>linkedin.com/in/mabdelansari</small><span class="go" aria-hidden="true"><svg class="ui" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+            <li><a href="https://github.com/mabdelansari" target="_blank" rel="noopener"><span class="ci" aria-hidden="true"><i class="bm" style="--m:url(icons/d-github.svg)" aria-hidden="true"></i></span><strong>GitHub</strong><small>github.com/mabdelansari</small><span class="go" aria-hidden="true"><svg class="ui" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
             <li><a href="Mostafa-Abdel-ES.pdf" data-cv target="_blank" rel="noopener"><span class="ci" aria-hidden="true"><svg class="ui" aria-hidden="true"><use href="#i-doc"/></svg></span><strong data-k="cvrow">Currículum</strong><small data-k="cvsub">Abrir en PDF</small><span class="go" aria-hidden="true"><svg class="ui" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
           </ul>
         </div>
@@ -1263,7 +1272,7 @@ html,body{height:auto;overflow:visible}
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   /* iconos de tecnologías: Devicon a color (d) o Simple Icons como máscara monocroma (s). mono: logo negro que se invierte en oscuro */
-  const DV = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/', SI = 'https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/';
+  // iconos de tecnologías: Devicon (icons/d-*.svg, a color) y Simple Icons (icons/si-*.svg, monocromos), alojados en el sitio
   const tech = {
     'C#':{d:'csharp'}, '.NET':{d:'dot-net'}, 'ASP.NET Core':{d:'dotnetcore'}, 'Entity Framework Core':{d:'dotnetcore'}, 'LINQ':{d:'csharp'},
     'Windows Services':{d:'windows11'}, 'PHP':{d:'php'}, 'PHP 8':{d:'php'}, 'Symfony':{d:'symfony',mono:1}, 'Symfony 6':{d:'symfony',mono:1},
@@ -1279,8 +1288,8 @@ html,body{height:auto;overflow:visible}
   };
   const ic = name => {
     const t = tech[name]; if (!t) return '';
-    if (t.d) return `<img class="ti${t.mono ? ' mono' : ''}" src="${DV}${t.d}/${t.d}-original.svg" alt="" width="16" height="16" loading="lazy">`;
-    return `<i class="ti si" style="--m:url(${SI}${t.s}.svg)${t.c ? ';color:' + t.c : ''}" aria-hidden="true"></i>`;
+    if (t.d) return `<img class="ti${t.mono ? ' mono' : ''}" src="icons/d-${t.d}.svg" alt="" width="16" height="16" loading="lazy">`;
+    return `<i class="ti si" style="--m:url(icons/si-${t.s}.svg)${t.c ? ';color:' + t.c : ''}" aria-hidden="true"></i>`;
   };
   const ui = id => `<svg class="ui" aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const logo = (j, cls = '') => j.logo
@@ -1325,7 +1334,7 @@ html,body{height:auto;overflow:visible}
     ;
     // una sola línea temporal: estudios y certificaciones, de lo más reciente a lo más antiguo
     const msLogo = '<svg viewBox="0 0 23 23"><path fill="#F25022" d="M1 1h10v10H1z"/><path fill="#7FBA00" d="M12 1h10v10H12z"/><path fill="#00A4EF" d="M1 12h10v10H1z"/><path fill="#FFB900" d="M12 12h10v10H12z"/></svg>';
-    const fccLogo = '<i class="bm" style="--m:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/freecodecamp.svg);color:#0A0A23"></i>';
+    const fccLogo = '<i class="bm" style="--m:url(icons/si-freecodecamp.svg);color:#0A0A23"></i>';
     const img = (src, alt) => `<img src="${src}" alt="${esc(alt)}" width="24" height="24">`;
     const learn = [
       {when:'06/2026', what:'Cambridge First Certificate (B2)', where:'Cambridge English', logo:img('img/cambridge.png', `${L().logo} Cambridge English`)},
