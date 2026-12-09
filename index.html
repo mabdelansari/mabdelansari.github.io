@@ -991,9 +991,9 @@ html,body{height:auto;overflow:visible}
   .hero .btns{display:grid;grid-template-columns:1fr 1fr;gap:18px 10px;margin-top:24px}
   .hero .btns .btn{justify-content:center;padding-inline:12px}
   .hero .career{margin-top:32px}
-  /* al soltar el dedo cerca del inicio de una sección, la página se asienta en él (Inicio no deja ver el título de la siguiente) */
+  /* al soltar el dedo cerca de lo alto, la página se asienta en Inicio (no deja ver el título de la siguiente). Solo Inicio: en el resto de secciones el imán devolvía el scroll hacia arriba */
   html{scroll-snap-type:y proximity}
-  .slide{scroll-snap-align:start}
+  #inicio{scroll-snap-align:start}
   /* inicio repartido por toda la pantalla: etiqueta arriba, título y petición en el centro, botones abajo */
   #inicio .wrap{padding-block:20px calc(28px + env(safe-area-inset-bottom))}
   #inicio .hero{flex:1;grid-template-rows:minmax(0,1fr)}
