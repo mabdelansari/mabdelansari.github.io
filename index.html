@@ -268,7 +268,6 @@ dd{margin:2px 0 0;font-weight:600;line-height:1.3}
 /* ---------- pie: progreso ---------- */
 .bot{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:10px var(--gut);background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border-top:1px solid var(--glass-edge);box-shadow:0 1px 0 var(--glass-line) inset}
 .now-s,.menu-b{display:none}
-.swipe-hint{display:none}
 .where{font-size:14px;color:var(--muted)}
 .where strong{color:var(--ink);font-weight:600;margin-right:8px;white-space:nowrap}
 .pager{display:flex;align-items:center;gap:12px}
@@ -487,26 +486,15 @@ dl div:not(.lg) dd{margin-top:4px;text-wrap:balance;font-size:clamp(20px,min(1.7
 .beam::after{content:"";position:absolute;right:-4px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#fff;
   box-shadow:0 0 6px 2px color-mix(in srgb,var(--accent) 80%,#fff),0 0 16px 5px color-mix(in srgb,var(--accent) 45%,transparent)}
 @media (prefers-reduced-motion:reduce){.orbit::before,.beam{display:none}}
-/* el centro es un orbe de energía: esfera violeta con remolinos de luz que giran dentro, un núcleo que late y un halo suave */
-.orb{position:relative;isolation:isolate;width:60%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;color:#fff;
-  transform:perspective(700px) rotateX(var(--ty,0deg)) rotateY(var(--tx,0deg));transition:transform .5s var(--ease);
-  background:radial-gradient(circle at var(--hx,40%) var(--hy,34%),color-mix(in srgb,var(--accent) 38%,#fff) 0,var(--accent) 52%,color-mix(in srgb,var(--accent) 68%,#1B0F45) 100%);
-  box-shadow:inset 0 0 16px 1px color-mix(in srgb,var(--accent) 40%,#fff),inset -10px -12px 24px rgba(15,10,40,.28),0 0 26px 2px color-mix(in srgb,var(--accent) 28%,transparent)}
-.orb::before{content:"";position:absolute;inset:-22%;z-index:-1;border-radius:50%;pointer-events:none;
-  background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 30%,transparent),transparent);animation:energy 4.5s ease-in-out infinite}
-@keyframes energy{0%,100%{opacity:.45;transform:scale(.94)}50%{opacity:.8;transform:scale(1.02)}}
-/* energía: dos remolinos de luz suave que giran dentro del orbe y un núcleo que late */
-.flux,.flux::before,.flux::after{position:absolute;inset:0;border-radius:50%;pointer-events:none}
-.flux{overflow:hidden}
-.flux::before{content:"";inset:-10%;mix-blend-mode:screen;filter:blur(10px);opacity:.55;
-  background:conic-gradient(from 0deg,transparent 0 12%,rgba(255,255,255,.55) 22%,transparent 36% 58%,color-mix(in srgb,var(--accent) 30%,#fff) 70%,transparent 84%);
-  animation:swirl 9s linear infinite}
-.flux::after{content:"";inset:18%;mix-blend-mode:screen;filter:blur(8px);
-  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.75) 0,color-mix(in srgb,var(--accent) 40%,#fff) 30%,transparent 65%);
-  animation:core 3.2s ease-in-out infinite}
-@keyframes swirl{to{transform:rotate(1turn)}}
-@keyframes core{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:.7;transform:scale(1.05)}}
-.orb strong{position:relative;font-size:calc(var(--hw) * .088);font-weight:600;font-stretch:80%;letter-spacing:-.02em;line-height:1;color:#fff;text-shadow:0 1px 8px rgba(15,10,40,.4)}
+/* el centro es un círculo plano en el color de acento: sin degradados, brillos, sombras ni inclinación */
+.orb{position:relative;width:56%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--on-accent);background:var(--accent)}
+/* un único detalle: un anillo interior de 1px, para que el círculo no sea una mancha plana */
+.orb::before{content:"";position:absolute;inset:7%;border-radius:50%;border:1px solid color-mix(in srgb,var(--on-accent) 28%,transparent);pointer-events:none}
+/* texto compuesto: «.NET» grande y estrecho, un filete corto y «Azure» más pequeño y espaciado */
+.orb strong{position:relative;display:grid;justify-items:center;gap:calc(var(--hw) * .022);color:var(--on-accent);font-weight:600;line-height:1}
+.orb .lk1{font-size:calc(var(--hw) * .13);font-stretch:78%;letter-spacing:-.03em}
+.orb strong i{display:block;width:calc(var(--hw) * .11);height:1px;background:color-mix(in srgb,var(--on-accent) 55%,transparent)}
+.orb .lk2{font-size:calc(var(--hw) * .062);font-weight:400;letter-spacing:.01em;opacity:.88}
 /* «Stack principal» debajo del sistema, en pequeño */
 .hub .k{display:block;margin-top:30px;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.01em}
 .orb::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;opacity:0}
@@ -549,11 +537,11 @@ dl div:not(.lg) dd{margin-top:4px;text-wrap:balance;font-size:clamp(20px,min(1.7
 .lgd li span{font-size:13px;color:var(--muted);font-weight:500}
 .ring.dim,.lgd li.dim{opacity:.18}
 /* credenciales: cinco medallones unidos por un trazo, de la formación a las certificaciones */
-.creds{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:12px;row-gap:10px}
+.creds{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px;row-gap:10px}
 .creds::before{content:"";position:absolute;left:10%;right:10%;top:calc(28px + 30px);height:1px;background:linear-gradient(to right,var(--line),color-mix(in srgb,var(--accent) 40%,var(--line)),var(--line))}
 .cl{grid-row:1;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
 .cl.f{grid-column:1 / 3}
-.cl.c{grid-column:3 / 6}
+.cl.c{grid-column:1 / -1}
 .md{grid-row:2;position:relative;display:grid;justify-items:center;align-content:start;gap:6px;text-align:center;color:inherit;text-decoration:none;border-radius:12px}
 .mc{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;padding:11px;background:#fff;overflow:hidden;
   box-shadow:0 0 0 1px var(--glass-edge),0 0 0 5px var(--bg),0 10px 24px -12px light-dark(rgba(30,20,90,.35),rgba(0,0,0,.8));transition:transform .3s var(--ease),box-shadow .3s}
@@ -756,6 +744,20 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   .where span{display:none}
 }
 
+/* móvil: la web es una sola página con scroll vertical; el menú y la cabecera llevan a cada sección */
+@media (max-width:820px){
+  html,body{height:auto;overflow:visible}
+  .app{display:block;height:auto;overflow:clip}
+  .app::before{position:fixed}
+  .top{position:sticky;top:0;z-index:3}
+  .stage{overflow:visible}
+  .track{display:block;height:auto;transform:none;transition:none}
+  .slide{height:auto;overflow:visible;scroll-margin-top:64px}
+  .slide + .slide{border-top:1px solid var(--line)}
+  .wrap{min-height:0}
+  .sheet:not([hidden]){position:fixed}
+}
+
 /* inicio en móvil */
 @media (max-width:820px){
   .hero{grid-template-columns:auto minmax(0,1fr);column-gap:16px;row-gap:0;align-items:center}
@@ -766,15 +768,6 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   .hero h1,.hero .role,.hero .lead,.hero .btns,.hero .career,.hero .sr{grid-column:1 / -1}
   .hero h1{margin-top:22px;font-size:clamp(38px,11vw,52px)}
   .hero .btns{display:grid;grid-template-columns:1fr 1fr;gap:18px 10px;margin-top:24px}
-  /* aviso de deslizar: píldora flotante abajo con una flecha que empuja hacia la derecha */
-  .swipe-hint:not([hidden]){position:fixed;left:50%;bottom:max(18px,calc(env(safe-area-inset-bottom) + 8px));z-index:5;display:inline-flex;align-items:center;gap:8px;
-    padding:10px 14px 10px 18px;border-radius:999px;border:1px solid var(--glass-edge);background:var(--glass-hi);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-    box-shadow:var(--glass-shadow);color:var(--ink);font:600 13.5px var(--font);white-space:nowrap;cursor:pointer;transform:translateX(-50%);animation:hint-in .5s var(--ease) both}
-  .swipe-hint .ui{width:18px;height:18px;color:var(--accent);animation:nudge 1.2s ease-in-out infinite}
-  .swipe-hint.out{animation:hint-out .3s var(--ease) both}
-  @keyframes hint-in{from{opacity:0;transform:translate(-50%,10px)}}
-  @keyframes hint-out{to{opacity:0;transform:translate(-50%,10px)}}
-  @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
   .hero .btns .btn{justify-content:center;padding-inline:12px}
   .hero .btns .btn.main{grid-column:1 / -1}
   .hero .career{margin-top:32px}
@@ -888,7 +881,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
           <p class="lead in" style="--d:.38s" data-k="lead">Desarrollo APIs REST y microservicios con C# y ASP.NET Core sobre Microsoft Azure. Más de 3 años construyendo, manteniendo y dando soporte a sistemas en producción.</p>
           <div class="btns in" style="--d:.46s">
             <a class="btn main" href="#contacto"><svg class="ui" aria-hidden="true"><use href="#i-mail"/></svg><span data-k="contact">Contactar</span></a>
-            <a class="btn" href="cv.pdf" target="_blank" rel="noopener"><svg class="ui" aria-hidden="true"><use href="#i-doc"/></svg><span data-k="cv">Ver CV</span></a>
+            <a class="btn" href="Mostafa-Abdel-ES.pdf" data-cv target="_blank" rel="noopener"><svg class="ui" aria-hidden="true"><use href="#i-doc"/></svg><span data-k="cv">Ver CV</span></a>
             <a class="btn" href="https://github.com/mabdelansari" target="_blank" rel="noopener"><i class="bm" style="--m:url(https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg)" aria-hidden="true"></i>GitHub</a>
           </div>
         </div>
@@ -896,8 +889,6 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
           <img src="profile.jpg" alt="Foto de Mostafa Abdel-illah El Ansari" data-kalt="photo" width="800" height="800">
           <figcaption><span class="logo sm"><img src="img/raona.png" alt="Logo de Raona" width="300" height="300"></span><div><strong data-k="cap.role">Backend Developer en Raona</strong><span data-k="cap.since">Desde diciembre de 2023</span></div></figcaption>
         </figure>
-        <h2 class="sr" data-k="career">Trayectoria</h2>
-        <ol class="career in" id="career" style="--d:.6s"></ol>
       </div></section>
 
       <!-- Sobre mí -->
@@ -917,10 +908,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
           <div class="me">
             <div class="langviz" id="langviz"></div>
             <div class="creds">
-              <h3 class="cl f"><svg class="ui" aria-hidden="true"><use href="#i-cap"/></svg><span data-k="edu">Formación</span></h3>
               <h3 class="cl c"><svg class="ui" aria-hidden="true"><use href="#i-award"/></svg><span data-k="certs">Certificaciones</span></h3>
-              <div class="md ed"><span class="mc" aria-hidden="true"><img src="img/provencana.jpg" alt="" width="56" height="56" loading="lazy"></span><strong data-k="cfgs">CFGS Desarrollo de Aplicaciones Web</strong><span>Ins Provençana, 2021 – 2023</span></div>
-              <div class="md ed"><span class="mc" aria-hidden="true"><img src="img/esplai.png" alt="" width="56" height="56" loading="lazy"></span><strong>Bootcamp Java &amp; SQL</strong><span>Fundación Esplai, 2019</span></div>
               <a class="md" href="https://learn.microsoft.com/en-us/users/mostafaabdelillahelansari-7255/credentials/d594234a6d2d6ef9" target="_blank" rel="noopener"><span class="mc" aria-hidden="true"><svg viewBox="0 0 23 23"><path fill="#F25022" d="M1 1h10v10H1z"/><path fill="#7FBA00" d="M12 1h10v10H12z"/><path fill="#00A4EF" d="M1 12h10v10H1z"/><path fill="#FFB900" d="M12 12h10v10H12z"/></svg></span><strong>Azure Fundamentals (AZ-900)</strong><span><span data-k="cred.ms">Microsoft, ver credencial</span><svg class="ui go" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
               <a class="md" href="https://www.freecodecamp.org/certification/mostabdel07/foundational-c-sharp-with-microsoft" target="_blank" rel="noopener"><span class="mc" aria-hidden="true"><i class="bm" style="--m:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/freecodecamp.svg);color:#0A0A23"></i></span><strong>Foundational C# with Microsoft</strong><span><span data-k="cred.fcc">freeCodeCamp, ver credencial</span><svg class="ui go" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
               <div class="md"><span class="mc" aria-hidden="true"><img src="img/cambridge.png" alt="" width="56" height="56" loading="lazy"></span><strong>Cambridge First Certificate (B2)</strong><span>Cambridge English</span></div>
@@ -974,7 +962,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
             <li><a href="mailto:m.abdelansari@gmail.com"><span class="ci" aria-hidden="true"><svg class="ui" aria-hidden="true"><use href="#i-mail"/></svg></span><strong>Email</strong><small>m.abdelansari@gmail.com</small><span class="go" aria-hidden="true"><svg class="ui" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
             <li><a href="https://www.linkedin.com/in/mabdelansari" target="_blank" rel="noopener"><span class="ci" aria-hidden="true"><i class="bm" style="--m:url(https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linkedin/linkedin-plain.svg)" aria-hidden="true"></i></span><strong>LinkedIn</strong><small>linkedin.com/in/mabdelansari</small><span class="go" aria-hidden="true"><svg class="ui" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
             <li><a href="https://github.com/mabdelansari" target="_blank" rel="noopener"><span class="ci" aria-hidden="true"><i class="bm" style="--m:url(https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg)" aria-hidden="true"></i></span><strong>GitHub</strong><small>github.com/mabdelansari</small><span class="go" aria-hidden="true"><svg class="ui" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-            <li><a href="cv.pdf" target="_blank" rel="noopener"><span class="ci" aria-hidden="true"><svg class="ui" aria-hidden="true"><use href="#i-doc"/></svg></span><strong data-k="cvrow">Currículum</strong><small data-k="cvsub">Abrir en PDF</small><span class="go" aria-hidden="true"><svg class="ui" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+            <li><a href="Mostafa-Abdel-ES.pdf" data-cv target="_blank" rel="noopener"><span class="ci" aria-hidden="true"><svg class="ui" aria-hidden="true"><use href="#i-doc"/></svg></span><strong data-k="cvrow">Currículum</strong><small data-k="cvsub">Abrir en PDF</small><span class="go" aria-hidden="true"><svg class="ui" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
           </ul>
         </div>
         <p class="foot">© <span id="year">2026</span> Mostafa Abdel-illah El Ansari.</p>
@@ -993,8 +981,6 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
     <p class="hint" data-kh="hint">Muévete con <kbd>←</kbd> <kbd>→</kbd> o la rueda del ratón</p>
   </footer>
 
-  <!-- móvil: aviso de que se puede deslizar entre secciones; desaparece al navegar -->
-  <button class="swipe-hint" id="swipeHint" type="button" hidden><span data-k="swipe">Desliza para navegar</span><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
 
 </div>
 
@@ -1026,7 +1012,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
       shp: 'Lo que construyo fuera del trabajo.', pjnav: 'Elige un proyecto', preview: 'Vista previa de', visit: 'Visitar', code: 'Ver el código en GitHub',
       ct: '¿Hablamos?', ctp: 'Estoy abierto a ofertas de Backend Developer .NET en Barcelona o en remoto. Escríbeme y te respondo lo antes posible.',
       cvrow: 'Currículum', cvsub: 'Abrir en PDF',
-      prev: 'Sección anterior', next: 'Sección siguiente', swipe: 'Desliza para navegar', hint: 'Muévete con <kbd>←</kbd> <kbd>→</kbd> o la rueda del ratón', of: 'de', close: 'Cerrar',
+      prev: 'Sección anterior', next: 'Sección siguiente', hint: 'Muévete con <kbd>←</kbd> <kbd>→</kbd> o la rueda del ratón', of: 'de', close: 'Cerrar',
       y: ['año', 'años'], m: ['mes', 'meses'], and: 'y',
       fused: (n, w) => `${n} tecnologías usadas en ${w}`, fall: 'Todas las tecnologías', fmine: 'mis proyectos',
       usedAt: w => `en ${w}`, inProj: a => (a.length > 1 ? 'en los proyectos ' : 'en el proyecto ') + list(a), usedIt: s => `La he usado ${s}.`,
@@ -1051,7 +1037,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
       shp: 'El que construeixo fora de la feina.', pjnav: 'Tria un projecte', preview: 'Previsualització de', visit: 'Visitar', code: 'Veure el codi a GitHub',
       ct: 'En parlem?', ctp: "Estic obert a ofertes de Backend Developer .NET a Barcelona o en remot. Escriu-me i et respondré tan aviat com pugui.",
       cvrow: 'Currículum', cvsub: 'Obrir en PDF',
-      prev: 'Secció anterior', next: 'Secció següent', swipe: 'Llisca per navegar', hint: 'Mou-te amb <kbd>←</kbd> <kbd>→</kbd> o la roda del ratolí', of: 'de', close: 'Tancar',
+      prev: 'Secció anterior', next: 'Secció següent', hint: 'Mou-te amb <kbd>←</kbd> <kbd>→</kbd> o la roda del ratolí', of: 'de', close: 'Tancar',
       y: ['any', 'anys'], m: ['mes', 'mesos'], and: 'i',
       fused: (n, w) => `${n} tecnologies fetes servir a ${w}`, fall: 'Totes les tecnologies', fmine: 'els meus projectes',
       usedAt: w => `a ${w}`, inProj: a => (a.length > 1 ? 'als projectes ' : 'al projecte ') + list(a), usedIt: s => `L'he fet servir ${s}.`,
@@ -1076,7 +1062,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
       shp: 'What I build outside work.', pjnav: 'Choose a project', preview: 'Preview of', visit: 'Visit', code: 'View the code on GitHub',
       ct: "Let's talk", ctp: "I'm open to .NET Backend Developer roles in Barcelona or remote. Write to me and I'll get back to you as soon as I can.",
       cvrow: 'Résumé', cvsub: 'Open as PDF',
-      prev: 'Previous section', next: 'Next section', swipe: 'Swipe to navigate', hint: 'Move with <kbd>←</kbd> <kbd>→</kbd> or the mouse wheel', of: 'of', close: 'Close',
+      prev: 'Previous section', next: 'Next section', hint: 'Move with <kbd>←</kbd> <kbd>→</kbd> or the mouse wheel', of: 'of', close: 'Close',
       y: ['year', 'years'], m: ['month', 'months'], and: 'and',
       fused: (n, w) => `${n} technologies used at ${w}`, fall: 'All technologies', fmine: 'my projects',
       usedAt: w => `at ${w}`, inProj: a => (a.length > 1 ? 'in the projects ' : 'in the project ') + list(a), usedIt: s => `I have used it ${s}.`,
@@ -1251,13 +1237,12 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
     document.querySelectorAll('[data-ka]').forEach(e => { e.setAttribute('aria-label', d[e.dataset.ka]); });
     document.querySelectorAll('[data-kalt]').forEach(e => { e.alt = d[e.dataset.kalt]; });
     document.querySelectorAll('.lng button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === lang)));
+    // el CV se abre en el idioma de la web: inglés en EN; español en ES y CA
+    document.querySelectorAll('[data-cv]').forEach(c => { c.href = lang === 'en' ? 'Mostafa-Abdel-EN.pdf' : 'Mostafa-Abdel-ES.pdf'; });
   }
 
   /* ---- render de los datos ---- */
   function renderCareer() {
-    $('career').innerHTML = career.map(s =>
-      `<li${s.now ? ' class="now"' : ''}><button class="step" type="button" data-go="${s.go}"${s.job != null ? ` data-job="${s.job}"` : ''}>
-        <b>${esc(s.now ? L()[s.when] : s.when)}</b><strong>${esc(s.now ? L()[s.what] : tx(s.what))}</strong><span>${esc(s.now ? L()[s.where] : s.where)}</span></button></li>`).join('');
     // recorrido: empleos (se eligen) y, debajo, la formación como hitos anteriores
     $('jobs').innerHTML = jobs.map((j, k) =>
       `<li><button class="tj" type="button" data-job="${k}" data-now="${esc(L().now)}" aria-pressed="false" aria-controls="detail">
@@ -1273,7 +1258,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
     const group = s => `<section class="sg"><header>${ui(s.icon)}<h3>${esc(tx(s.name))}</h3></header>
       <ul class="pills">${s.items.map(i => `<li data-u="${where(i)}"><button class="pb" type="button" aria-pressed="false" data-t="${esc(i)}">${ic(i)}${esc(tn(i))}</button></li>`).join('')}</ul></section>`;
     $('skills').innerHTML = `<div class="skcol l">${[0, 2, 3].map(k => group(skills[k])).join('')}</div>
-      <div class="hub"><div class="sys"><div class="orbit" aria-hidden="true"><i class="beam"></i></div><div class="orb"><span class="flux" aria-hidden="true"></span><strong>${esc(L().coreName)}</strong></div>
+      <div class="hub"><div class="sys"><div class="orbit" aria-hidden="true"><i class="beam"></i></div><div class="orb"><strong><span class="sr">${esc(L().coreName)}</span><span class="lk1" aria-hidden="true">.NET</span><i aria-hidden="true"></i><span class="lk2" aria-hidden="true">Azure</span></strong></div>
         <ul class="core">${core.map((i, k) => `<li style="--a:${k * 360 / core.length - 90}deg"><button class="pb" type="button" aria-pressed="false" data-t="${esc(i)}" title="${esc(i)}" aria-label="${esc(i)}">${ic(i)}</button></li>`).join('')}</ul></div><span class="k">${esc(L().core)}</span></div>
       <div class="skcol r">${[1, 4, 5].map(k => group(skills[k])).join('')}</div>`;
   }
@@ -1537,21 +1522,23 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
     segs.forEach((b, k) => b.setAttribute('aria-label', n[k]));
     if (cur >= 0) { $('where').textContent = n[cur]; $('nowS').textContent = n[cur]; $('count').textContent = `${cur + 1} ${L().of} ${slides.length}`; }
   }
+  const flowMQ = matchMedia('(max-width:820px)'), flow = () => flowMQ.matches;
   function go(i, opts = {}) {
     i = Math.max(0, Math.min(slides.length - 1, i));
     if (i === cur && !opts.force) return;
     cur = i;
-    if (!opts.force) hideHint();
     $('track').style.setProperty('--cur', i);
     document.querySelector('.app').style.setProperty('--cur', i);
-    slides.forEach((s, k) => { s.inert = k !== i; s.classList.toggle('on', k === i); });
+    // en móvil todas las secciones están en la página: ninguna queda inerte
+    slides.forEach((s, k) => { s.inert = !flow() && k !== i; s.classList.toggle('on', flow() || k === i); });
     tabs.forEach((t, k) => t.setAttribute('aria-current', String(k === i)));
     document.querySelectorAll('.sn').forEach((t, k) => t.setAttribute('aria-current', String(k === i)));
     segs.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
     labels();
     $('prev').disabled = i === 0;
     $('next').disabled = i === slides.length - 1;
-    slides[i].scrollTop = 0;
+    if (flow()) { if (!opts.silent && (i || !opts.force)) slides[i].scrollIntoView({behavior: opts.force ? 'auto' : 'smooth', block: 'start'}); }
+    else slides[i].scrollTop = 0;
     placeInd();
     history.replaceState(null, '', i ? '#' + ids[i] : location.pathname + location.search);
   }
@@ -1578,6 +1565,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   let lock = 0;
   const step = dir => { const now = Date.now(); if (now < lock) return; lock = now + 900; go(cur + dir); };
   $('stage').addEventListener('wheel', e => {
+    if (flow()) return;
     const dx = e.deltaX, dy = e.deltaY;
     if (Math.abs(dx) > Math.abs(dy)) { if (Math.abs(dx) > 25) { e.preventDefault(); step(dx > 0 ? 1 : -1); } return; }
     const s = slides[cur];
@@ -1590,7 +1578,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   let tx0 = null, ty0 = null;
   $('stage').addEventListener('touchstart', e => { tx0 = e.touches[0].clientX; ty0 = e.touches[0].clientY; }, {passive: true});
   $('stage').addEventListener('touchend', e => {
-    if (tx0 == null) return;
+    if (tx0 == null || flow()) return;
     const dx = e.changedTouches[0].clientX - tx0, dy = e.changedTouches[0].clientY - ty0;
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
     tx0 = ty0 = null;
@@ -1637,19 +1625,17 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && mb.getAttribute('aria-expanded') === 'true') { menu(false); mb.focus(); } });
   matchMedia('(min-width:821px)').addEventListener('change', e => { if (e.matches) menu(false); });
 
+  // móvil: la sección actual es la que ocupa el centro de la pantalla al hacer scroll
+  const seen = new IntersectionObserver(es => { if (!flow()) return; for (const e of es) if (e.isIntersecting) go(slides.indexOf(e.target), {silent: true}); },
+    {rootMargin: '-45% 0px -50% 0px'});
+  slides.forEach(s => seen.observe(s));
+  flowMQ.addEventListener('change', () => go(cur, {force: true, silent: true}));
+
   window.addEventListener('hashchange', () => { const k = ids.indexOf(location.hash.slice(1)); if (k >= 0) go(k); });
   window.addEventListener('resize', placeInd);
   document.fonts?.ready.then(placeInd);
   go(Math.max(0, ids.indexOf(location.hash.slice(1))), {force: true});
 
-  /* ---- aviso de deslizar (móvil): aparece al cargar, se va al cambiar de sección; pulsarlo lleva a la siguiente ---- */
-  function hideHint() {
-    const h = $('swipeHint'); if (!h || h.hidden || h.classList.contains('out')) return;
-    h.classList.add('out'); setTimeout(() => { h.hidden = true; }, 300);
-  }
-  if (matchMedia('(max-width:820px)').matches && cur < slides.length - 1)
-    setTimeout(() => { if (cur < slides.length - 1) $('swipeHint').hidden = false; }, 1400);
-  $('swipeHint').addEventListener('click', () => go(cur + 1));
 
   /* ---- tema: sigue al sistema; el botón lo fija ---- */
   const root = document.documentElement, meta = document.querySelector('meta[name=theme-color]');
