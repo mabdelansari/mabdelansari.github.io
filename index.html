@@ -327,6 +327,8 @@ dd{margin:2px 0 0;font-weight:600;line-height:1.3}
 .pills li:has(.pb:hover){border-color:var(--accent)}
 .pills li.sel,.skg[data-f] .pills li.sel{opacity:1;background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 /* pie de Habilidades: «también he trabajado con» o la ficha de la tecnología elegida */
+/* barra de categorías: solo en móvil */
+.sktabs{display:none}
 .skfoot{margin-top:clamp(14px,2.6vh,28px);min-height:44px;display:grid;align-items:center}
 .skfoot .also{margin:0}
 .hint-sk{color:var(--muted);margin-left:6px}
@@ -780,7 +782,21 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   .deck{justify-self:stretch;max-width:none;margin-bottom:8px}
   #skills{grid-template-columns:minmax(0,1fr);gap:22px}
   #skills::before,#skills .sg::after{display:none}
-  .hub{order:-1;padding-block:30px 10px}
+  /* móvil: título, orbe, filtro y categorías, en ese orden */
+  #habilidades .xsh,#skills{display:contents}
+  #habilidades .xsh h2{order:1;margin-bottom:0}
+  #skills .hub{order:2;padding-block:22px 6px}
+  #habilidades .flt{order:3;margin:6px 0 22px}
+  #skills .sktabs{order:4;display:flex;gap:18px;overflow-x:auto;margin:0 calc(var(--gut) * -1) 14px;padding:0 var(--gut);scrollbar-width:none;border-bottom:1px solid var(--line)}
+  .sktabs::-webkit-scrollbar{display:none}
+  .skt{flex:none;min-height:44px;padding:0 2px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--muted);font:600 15px var(--font);font-stretch:90%;white-space:nowrap;cursor:pointer;transition:color .25s,border-color .25s var(--ease)}
+  .skt[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--accent)}
+  #skills .skcol{display:contents}
+  #skills .sg{display:none;order:5;padding:6px 0 0}
+  #skills .sg.on{display:block;animation:rise .45s var(--ease) both}
+  #skills .sg > header{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #habilidades .sr{order:6}
+  #habilidades .skfoot{order:7}
   .lgd li{min-height:44px}
   /* tecnologías: objetivos táctiles más altos en móvil */
   .pills{gap:8px}
@@ -1087,7 +1103,7 @@ html,body{height:auto;overflow:visible}
       p1: 'En Raona desarrollo funcionalidades de principio a fin: APIs y microservicios, procesos asíncronos con colas, almacenamiento en Azure y servicios de Windows para la transferencia de ficheros. También participo en el análisis y la estimación de tareas y en la resolución de incidencias en producción.',
       p2: 'Aplico SOLID, Clean Architecture y patrones de diseño, y uso herramientas de IA como Claude y OpenAI Codex para trabajar de forma más rápida y precisa.',
       'f.xp': 'Experiencia', 'f.xpv': '+3 años', 'f.sp': 'Especialidad', 'f.spv': 'Backend', 'f.loc': 'Ubicación',
-      edcert: 'Formación y certificaciones', edu: 'Formación', certs: 'Certificaciones', cfgs: 'CFGS Desarrollo de Aplicaciones Web', 'cred.ms': 'Microsoft, ver credencial', 'cred.fcc': 'freeCodeCamp, ver credencial',
+      cats: 'Categorías de habilidades', edcert: 'Formación y certificaciones', edu: 'Formación', certs: 'Certificaciones', cfgs: 'CFGS Desarrollo de Aplicaciones Web', 'cred.ms': 'Microsoft, ver credencial', 'cred.fcc': 'freeCodeCamp, ver credencial',
       langs: 'Idiomas', nlangs: 'idiomas',
       xpnav: 'Recorrido: elige un empleo', now: 'Ahora', present: 'Actualidad', today: 'Hoy', open: 'Abierto a oportunidades', nowRole: 'Backend .NET y Azure', logo: 'Logo de',
       where: 'Dónde lo he usado', all: 'Todo', mine: 'Proyectos', core: 'Stack principal', coreName: '.NET y Azure',
@@ -1112,7 +1128,7 @@ html,body{height:auto;overflow:visible}
       p1: "A Raona desenvolupo funcionalitats de principi a fi: APIs i microserveis, processos asíncrons amb cues, emmagatzematge a Azure i serveis de Windows per a la transferència de fitxers. També participo en l'anàlisi i l'estimació de tasques i en la resolució d'incidències en producció.",
       p2: "Aplico SOLID, Clean Architecture i patrons de disseny, i faig servir eines d'IA com Claude i OpenAI Codex per treballar de manera més ràpida i precisa.",
       'f.xp': 'Experiència', 'f.xpv': '+3 anys', 'f.sp': 'Especialitat', 'f.spv': 'Backend', 'f.loc': 'Ubicació',
-      edcert: 'Formació i certificacions', edu: 'Formació', certs: 'Certificacions', cfgs: "CFGS Desenvolupament d'Aplicacions Web", 'cred.ms': 'Microsoft, veure la credencial', 'cred.fcc': 'freeCodeCamp, veure la credencial',
+      cats: "Categories d'habilitats", edcert: 'Formació i certificacions', edu: 'Formació', certs: 'Certificacions', cfgs: "CFGS Desenvolupament d'Aplicacions Web", 'cred.ms': 'Microsoft, veure la credencial', 'cred.fcc': 'freeCodeCamp, veure la credencial',
       langs: 'Idiomes', nlangs: 'idiomes',
       xpnav: 'Recorregut: tria una feina', now: 'Ara', present: 'Actualitat', today: 'Avui', open: 'Obert a oportunitats', nowRole: 'Backend .NET i Azure', logo: 'Logotip de',
       where: "On l'he fet servir", all: 'Tot', mine: 'Projectes', core: 'Stack principal', coreName: '.NET i Azure',
@@ -1137,7 +1153,7 @@ html,body{height:auto;overflow:visible}
       p1: 'At Raona I build features end to end: APIs and microservices, asynchronous processing with queues, Azure storage and Windows services for file transfer. I also take part in task analysis and estimation and in resolving production incidents.',
       p2: 'I apply SOLID, Clean Architecture and design patterns, and use AI tools such as Claude and OpenAI Codex to work faster and more precisely.',
       'f.xp': 'Experience', 'f.xpv': '3+ years', 'f.sp': 'Focus', 'f.spv': 'Backend', 'f.loc': 'Location',
-      edcert: 'Education and certifications', edu: 'Education', certs: 'Certifications', cfgs: 'Higher VET Diploma in Web Application Development', 'cred.ms': 'Microsoft, view credential', 'cred.fcc': 'freeCodeCamp, view credential',
+      cats: 'Skill categories', edcert: 'Education and certifications', edu: 'Education', certs: 'Certifications', cfgs: 'Higher VET Diploma in Web Application Development', 'cred.ms': 'Microsoft, view credential', 'cred.fcc': 'freeCodeCamp, view credential',
       langs: 'Languages', nlangs: 'languages',
       xpnav: 'Career path: choose a job', now: 'Now', present: 'Present', today: 'Today', open: 'Open to opportunities', nowRole: '.NET and Azure backend', logo: 'Logo of',
       where: "Where I've used it", all: 'All', mine: 'Projects', core: 'Core stack', coreName: '.NET and Azure',
@@ -1351,13 +1367,23 @@ html,body{height:auto;overflow:visible}
   // mapa: el stack principal en el centro y los seis grupos a los lados, unidos a él
   const core = ['C#', '.NET', 'ASP.NET Core', 'Azure', 'SQL Server', 'Git'];
   function renderSkills() {
-    const group = s => `<section class="sg"><header>${ui(s.icon)}<h3>${esc(tx(s.name))}</h3></header>
+    const group = (s, k) => `<section class="sg${k === skTab ? ' on' : ''}" data-g="${k}"><header>${ui(s.icon)}<h3>${esc(tx(s.name))}</h3></header>
       <ul class="pills">${s.items.map(i => `<li data-u="${where(i)}"><button class="pb" type="button" aria-pressed="false" data-t="${esc(i)}">${ic(i)}${esc(tn(i))}</button></li>`).join('')}</ul></section>`;
-    $('skills').innerHTML = `<div class="skcol l">${[0, 2, 3].map(k => group(skills[k])).join('')}</div>
+    $('skills').innerHTML = `<div class="skcol l">${[0, 2, 3].map(k => group(skills[k], k)).join('')}</div>
+      <div class="sktabs" role="group" aria-label="${esc(L().cats)}">${[0, 2, 3, 1, 4, 5].map(k => [skills[k], k]).map(([g, k]) => `<button class="skt" type="button" data-g="${k}" aria-pressed="${k === skTab}">${esc(tx(g.name))}</button>`).join('')}</div>
       <div class="hub"><div class="sys"><div class="orbit" aria-hidden="true"><i class="beam"></i></div><div class="orb"><strong><span class="sr">${esc(L().coreName)}</span><span class="lk1" aria-hidden="true">.NET</span><i aria-hidden="true"></i><span class="lk2" aria-hidden="true">Azure</span></strong></div>
         <ul class="core">${core.map((i, k) => `<li style="--a:${k * 360 / core.length - 90}deg"><button class="pb" type="button" aria-pressed="false" data-t="${esc(i)}" title="${esc(i)}" aria-label="${esc(i)}">${ic(i)}</button></li>`).join('')}</ul></div><span class="k">${esc(L().core)}</span></div>
-      <div class="skcol r">${[1, 4, 5].map(k => group(skills[k])).join('')}</div>`;
+      <div class="skcol r">${[1, 4, 5].map(k => group(skills[k], k)).join('')}</div>`;
   }
+  // móvil: solo se ve la categoría elegida; las demás se eligen con las pestañas
+  let skTab = 0;
+  $('skills').addEventListener('click', e => {
+    const t = e.target.closest('.skt'); if (!t) return;
+    skTab = +t.dataset.g;
+    $('skills').querySelectorAll('.skt').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.g === skTab)));
+    $('skills').querySelectorAll('.sg').forEach(g => g.classList.toggle('on', +g.dataset.g === skTab));
+    t.scrollIntoView({inline: 'center', block: 'nearest', behavior: 'smooth'});
+  });
 
   // índice: los nombres en grande son el selector; a la derecha, las ventanas de los tres proyectos apiladas
   function renderProjects() {
