@@ -1003,6 +1003,8 @@ html,body{height:auto;overflow:visible}
   #inicio .hrow{display:contents}
   #inicio .hero .btns{margin-top:auto;padding-top:24px;grid-template-columns:1fr;gap:12px}
   #inicio .hero .hl{margin-top:clamp(32px,5svh,52px)}
+  /* «Ver CV» arriba y «Contactar» abajo (su sombra inferior no pisa a la otra) */
+  #inicio .hero .btns .btn.main{order:2}
   /* sobre mí: los tres datos en una fila */
   .facts{grid-template-columns:repeat(3,auto);justify-content:start}
   .facts div:nth-child(2),.facts div:nth-child(3){border-top:0;border-left:1px solid var(--line);padding-left:14px}
