@@ -691,7 +691,7 @@ a.tj.ms:is(:hover,:focus-visible) .tt .ui{color:var(--accent);transform:translat
 .orb strong i{display:block;width:calc(var(--hw) * .11);height:1px;background:color-mix(in srgb,var(--on-accent) 55%,transparent)}
 .orb .lk2{font-size:calc(var(--hw) * .062);font-weight:400;letter-spacing:.01em;opacity:.88}
 /* «Stack principal» debajo del sistema, en pequeño */
-.hub .k{display:block;justify-self:start;margin-bottom:22px;font-size:14px;font-weight:500;color:var(--muted)}
+.hub .k{display:block;justify-self:center;margin-top:30px;padding:3px 10px;border-radius:999px;background:var(--bg);text-align:center;font-size:14px;font-weight:500;color:var(--muted)}
 .orb::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;opacity:0}
 .orb.pulse::after{animation:pulse .8s var(--ease)}
 @keyframes pulse{from{opacity:1;box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}to{opacity:0;box-shadow:0 0 0 40px color-mix(in srgb,var(--accent) 0%,transparent)}}
@@ -1128,6 +1128,25 @@ dl div:nth-child(2),dl div:nth-child(3){border-inline-start:0;border-top:0}
   [dir=rtl] .sktabs.ahead + .skmore .ui{animation-name:nudge-rtl}
   @keyframes nudge-rtl{0%,55%,100%{translate:0}70%{translate:-5px}85%{translate:0}}
 }
+/* escritorio: más aire entre el título de cada sección y su contenido */
+@media (min-width:821px){
+  .sh,.xpl h2{margin-bottom:clamp(44px,8vh,88px)}
+  .pjl{margin-bottom:clamp(26px,4.6vh,52px)}
+  /* el filtro de Habilidades va debajo del título, no a su altura */
+  .sh.xsh{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:clamp(8px,1.6vh,18px)}
+  .xsh .fmenu{right:auto;left:0}
+  [dir=rtl] .xsh .fmenu{left:auto;right:0}
+}
+/* más aire entre las pestañas de empleo y de proyectos y lo que cambian debajo */
+#jobs.tl{margin-bottom:clamp(12px,2.4vh,26px)}
+.pjx ol.pjn{margin-bottom:clamp(12px,2.4vh,26px)}
+/* marca al pie de la página y del menú móvil */
+.foot-mk,.sheet-mk{display:block;flex:none;color:var(--ink)}
+.sheet-mk{width:136px;height:48px}
+.foot{display:flex;justify-content:center;align-items:center;gap:10px}
+.foot-mk svg,.sheet-mk svg{display:block;width:100%;height:100%}
+.foot .foot-mk{display:block;width:28px;height:28px}
+.sheet-mk{margin-inline-start:auto}
 </style>
 </head>
 <body>
@@ -1154,7 +1173,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-inline-start:0;border-top:0}
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
   <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-  <symbol id="i-logo" viewBox="236 154 552 552"><polygon fill="#FC263A" points="269,280 301,280 363,391 301,503 269,503 331,391"/><polygon fill="currentColor" points="272,554 395,554 395,280 426,280 509,432 592,280 624,280 509,490 426,338 426,582 272,582"/><path fill="#FC263A" d="M622,330 L753,583 L718,583 L686,520 L558,520 L526,583 L492,583 L622,330 Z M622,395 L573,492 L671,492 L622,395 Z"/></symbol>
+  <symbol id="i-word" viewBox="300 678 424 150"><g font-family="Instrument Sans, sans-serif" text-anchor="middle" direction="ltr"><text x="468" y="772" fill="currentColor" font-size="112" font-weight="700" textLength="176" lengthAdjust="spacingAndGlyphs">MA</text><rect x="562" y="758" width="54" height="14" style="fill:var(--accent)"/><text x="512" y="818" fill="currentColor" font-size="27" font-weight="500" textLength="404" lengthAdjust="spacing">SOFTWARE ENGINEER</text></g></symbol><symbol id="i-logo" viewBox="236 154 552 552"><polygon fill="#FC263A" points="269,280 301,280 363,391 301,503 269,503 331,391"/><polygon fill="currentColor" points="272,554 395,554 395,280 426,280 509,432 592,280 624,280 509,490 426,338 426,582 272,582"/><path fill="#FC263A" d="M622,330 L753,583 L718,583 L686,520 L558,520 L526,583 L492,583 L622,330 Z M622,395 L573,492 L671,492 L622,395 Z"/></symbol>
 </svg>
 <div class="app">
 
@@ -1201,6 +1220,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-inline-start:0;border-top:0}
       <button class="icon theme-t" type="button" aria-label="Cambiar entre modo claro y oscuro" data-ka="theme">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>
       </button>
+      <span class="sheet-mk" aria-hidden="true"><svg focusable="false"><use href="#i-word" width="100%" height="100%"/></svg></span>
     </div>
   </div>
 
@@ -1332,7 +1352,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-inline-start:0;border-top:0}
             <li><a href="Mostafa-Abdel-ES.pdf" data-cv target="_blank" rel="noopener"><span class="ci" aria-hidden="true"><svg class="ui" aria-hidden="true"><use href="#i-doc"/></svg></span><strong data-k="cvrow">Currículum</strong><small data-k="cvsub">Abrir en PDF</small><span class="go" aria-hidden="true"><svg class="ui" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
           </ul>
         </div>
-        <p class="foot"><span><span>©</span><span id="year">2026</span><span>mabdelansari</span></span></p>
+        <p class="foot"><span class="foot-mk" aria-hidden="true"><svg focusable="false"><use href="#i-logo" width="100%" height="100%"/></svg></span><span><span>©</span><span id="year">2026</span><span>mabdelansari</span></span></p>
       </div></section>
 
     </div>
@@ -1374,7 +1394,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-inline-start:0;border-top:0}
       cats: 'Categorías de habilidades', moreCats: 'Ver más categorías', edcert: 'Formación y certificaciones', edu: 'Formación', certs: 'Certificaciones', cfgs: 'CFGS Desarrollo de Aplicaciones Web', 'cred.ms': 'Microsoft, ver credencial', 'cred.fcc': 'freeCodeCamp, ver credencial',
       langs: 'Idiomas', nlangs: 'idiomas',
       xpnav: 'Recorrido: elige un empleo', now: 'Ahora', present: 'Actualidad', today: 'Hoy', open: 'Abierto a oportunidades', nowRole: 'Backend .NET y Azure', logo: 'Logo de',
-      where: 'Lo he usado en:', all: 'Todo', mine: 'Proyectos', core: 'Mi stack principal:', coreName: '.NET y Azure',
+      where: 'Lo he usado en:', all: 'Todo', mine: 'Proyectos', core: 'Mi stack principal', coreName: '.NET y Azure',
       alsoT: 'También he trabajado con:', alsoL: 'React, Next.js, Node.js, Express, Laravel, Java, MongoDB, Firestore, Tailwind CSS, Linux y NGINX. <span class="hint-sk">Pulsa una tecnología para ver dónde la he usado.</span>',
       shp: 'Lo que construyo fuera del trabajo.', pjnav: 'Elige un proyecto', preview: 'Vista previa de', visit: 'Visitar', code: 'Ver el código en GitHub',
       ct: '¿Hablamos?', ctp: 'Escríbeme y te respondo lo antes posible.',
@@ -1400,7 +1420,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-inline-start:0;border-top:0}
       cats: "Categories d'habilitats", moreCats: 'Veure més categories', edcert: 'Formació i certificacions', edu: 'Formació', certs: 'Certificacions', cfgs: "CFGS Desenvolupament d'Aplicacions Web", 'cred.ms': 'Microsoft, veure la credencial', 'cred.fcc': 'freeCodeCamp, veure la credencial',
       langs: 'Idiomes', nlangs: 'idiomes',
       xpnav: 'Recorregut: tria una feina', now: 'Ara', present: 'Actualitat', today: 'Avui', open: 'Obert a oportunitats', nowRole: 'Backend .NET i Azure', logo: 'Logotip de',
-      where: "L'he fet servir a:", all: 'Tot', mine: 'Projectes', core: 'El meu stack principal:', coreName: '.NET i Azure',
+      where: "L'he fet servir a:", all: 'Tot', mine: 'Projectes', core: 'El meu stack principal', coreName: '.NET i Azure',
       alsoT: "També he treballat amb:", alsoL: "React, Next.js, Node.js, Express, Laravel, Java, MongoDB, Firestore, Tailwind CSS, Linux i NGINX. <span class=\"hint-sk\">Prem una tecnologia per veure on l'he fet servir.</span>",
       shp: 'El que construeixo fora de la feina.', pjnav: 'Tria un projecte', preview: 'Previsualització de', visit: 'Visitar', code: 'Veure el codi a GitHub',
       ct: 'En parlem?', ctp: "Escriu-me i et respondré tan aviat com pugui.",
@@ -1426,7 +1446,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-inline-start:0;border-top:0}
       cats: 'Skill categories', moreCats: 'See more categories', edcert: 'Education and certifications', edu: 'Education', certs: 'Certifications', cfgs: 'Higher VET Diploma in Web Application Development', 'cred.ms': 'Microsoft, view credential', 'cred.fcc': 'freeCodeCamp, view credential',
       langs: 'Languages', nlangs: 'languages',
       xpnav: 'Career path: choose a job', now: 'Now', present: 'Present', today: 'Today', open: 'Open to opportunities', nowRole: '.NET and Azure backend', logo: 'Logo of',
-      where: "Used at:", all: 'All', mine: 'Projects', core: 'My core stack:', coreName: '.NET and Azure',
+      where: "Used at:", all: 'All', mine: 'Projects', core: 'My core stack', coreName: '.NET and Azure',
       alsoT: 'I have also worked with:', alsoL: 'React, Next.js, Node.js, Express, Laravel, Java, MongoDB, Firestore, Tailwind CSS, Linux and NGINX. <span class="hint-sk">Tap a technology to see where I have used it.</span>',
       shp: 'What I build outside work.', pjnav: 'Choose a project', preview: 'Preview of', visit: 'Visit', code: 'View the code on GitHub',
       ct: "Let's talk", ctp: "Write to me and I'll get back to you as soon as I can.",
@@ -1452,7 +1472,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-inline-start:0;border-top:0}
       cats: 'Catégories de compétences', moreCats: 'Voir plus de catégories', edcert: 'Formation et certifications', edu: 'Formation', certs: 'Certifications', cfgs: "Diplôme technique supérieur en développement d'applications web", 'cred.ms': 'Microsoft, voir la certification', 'cred.fcc': 'freeCodeCamp, voir la certification',
       langs: 'Langues', nlangs: 'langues',
       xpnav: 'Parcours : choisissez un poste', now: 'Actuel', present: "Aujourd'hui", today: "Aujourd'hui", open: 'Ouvert aux opportunités', nowRole: 'Backend .NET et Azure', logo: 'Logo de',
-      where: 'Utilisé chez :', all: 'Tout', mine: 'Projets', core: 'Mon stack principal :', coreName: '.NET et Azure',
+      where: 'Utilisé chez :', all: 'Tout', mine: 'Projets', core: 'Mon stack principal', coreName: '.NET et Azure',
       alsoT: "J'ai aussi travaillé avec :", alsoL: "React, Next.js, Node.js, Express, Laravel, Java, MongoDB, Firestore, Tailwind CSS, Linux et NGINX. <span class=\"hint-sk\">Touchez une technologie pour voir où je l'ai utilisée.</span>",
       shp: 'Ce que je construis en dehors du travail.', pjnav: 'Choisissez un projet', preview: 'Aperçu de', visit: 'Visiter', code: 'Voir le code sur GitHub',
       ct: 'On en parle ?', ctp: 'Écrivez-moi et je vous réponds au plus vite.',
@@ -1478,7 +1498,7 @@ dl div:nth-child(2),dl div:nth-child(3){border-inline-start:0;border-top:0}
       cats: 'فئات المهارات', moreCats: 'عرض المزيد من الفئات', edcert: 'التكوين والشهادات', edu: 'التكوين', certs: 'الشهادات', cfgs: 'دبلوم تقني عالٍ في تطوير تطبيقات الويب', 'cred.ms': 'Microsoft، عرض الشهادة', 'cred.fcc': 'freeCodeCamp، عرض الشهادة',
       langs: 'اللغات', nlangs: 'لغات',
       xpnav: 'المسار المهني: اختر وظيفة', now: 'الآن', present: 'الآن', today: 'اليوم', open: 'منفتح على الفرص', nowRole: 'Backend \u200E.NET وAzure', logo: 'شعار',
-      where: 'استخدمتها في:', all: 'الكل', mine: 'المشاريع', core: 'تقنياتي الأساسية:', coreName: '\u200E.NET وAzure',
+      where: 'استخدمتها في:', all: 'الكل', mine: 'المشاريع', core: 'تقنياتي الأساسية', coreName: '\u200E.NET وAzure',
       alsoT: 'عملت أيضًا مع:', alsoL: 'React, Next.js, Node.js, Express, Laravel, Java, MongoDB, Firestore, Tailwind CSS, Linux, NGINX. <span class="hint-sk">اضغط على أي تقنية لترى أين استخدمتها.</span>',
       shp: 'ما أبنيه خارج العمل.', pjnav: 'اختر مشروعًا', preview: 'معاينة', visit: 'زيارة', code: 'عرض الشيفرة على GitHub',
       ct: 'لنتحدّث', ctp: 'راسلني وسأردّ عليك في أقرب وقت ممكن.',
@@ -1761,8 +1781,8 @@ dl div:nth-child(2),dl div:nth-child(3){border-inline-start:0;border-top:0}
       <ul class="pills">${s.items.map((i, n) => `<li style="--n:${n}" data-u="${where(i)}"><button class="pb" type="button" aria-pressed="false" data-t="${esc(i)}">${ic(i)}${esc(tn(i))}</button></li>`).join('')}</ul></section>`;
     $('skills').innerHTML = `<div class="skcol l">${[0, 2, 3].map(k => group(skills[k], k)).join('')}</div>
       <div class="skbar"><div class="sktabs" role="group" aria-label="${esc(L().cats)}">${[0, 2, 3, 1, 4, 5].map(k => [skills[k], k]).map(([g, k]) => `<button class="skt" type="button" data-g="${k}" aria-pressed="${k === skTab}">${esc(tx(g.name))}</button>`).join('')}<i class="skind" aria-hidden="true"></i></div><button class="skmore" type="button" aria-label="${esc(L().moreCats)}">${ui('chev')}</button></div>
-      <div class="hub"><span class="k">${esc(L().core)}</span><div class="sys"><div class="orbit" aria-hidden="true"><i class="beam"></i></div><div class="orb"><strong><span class="sr">${esc(L().coreName)}</span><span class="lk1" aria-hidden="true">.NET</span><i aria-hidden="true"></i><span class="lk2" aria-hidden="true">Azure</span></strong></div>
-        <ul class="core">${core.map((i, k) => `<li style="--a:${k * 360 / core.length - 90}deg"><button class="pb" type="button" aria-pressed="false" data-t="${esc(i)}" title="${esc(i)}" aria-label="${esc(i)}">${ic(i)}</button></li>`).join('')}</ul></div></div>
+      <div class="hub"><div class="sys"><div class="orbit" aria-hidden="true"><i class="beam"></i></div><div class="orb"><strong><span class="sr">${esc(L().coreName)}</span><span class="lk1" aria-hidden="true">.NET</span><i aria-hidden="true"></i><span class="lk2" aria-hidden="true">Azure</span></strong></div>
+        <ul class="core">${core.map((i, k) => `<li style="--a:${k * 360 / core.length - 90}deg"><button class="pb" type="button" aria-pressed="false" data-t="${esc(i)}" title="${esc(i)}" aria-label="${esc(i)}">${ic(i)}</button></li>`).join('')}</ul></div><span class="k">${esc(L().core)}</span></div>
       <div class="skcol r">${[1, 4, 5].map(k => group(skills[k], k)).join('')}</div>`;
     watchTabs();
   }
