@@ -242,16 +242,6 @@ h1,h2{font-weight:600;font-stretch:80%;letter-spacing:-.03em;line-height:.98}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 @keyframes unveil{from{clip-path:inset(100% 0 0 0 round 24px)}to{clip-path:inset(0 0 0 0 round 24px)}}
 
-/* entradas ligadas al scroll (animation-timeline): avanzan con el dedo, sin esperas ni contenido oculto.
-   Donde el navegador no las admite, o con movimiento reducido, todo se ve quieto. */
-@supports (animation-timeline:view()){
-  @media (prefers-reduced-motion:no-preference){
-    .slide:not(#inicio) h2{animation:title linear both;animation-timeline:view();animation-range:entry 10% cover 24%}
-    :where(.about .photo,.about .dlg,.facts,#detail,#edu > li,#skills .hub,#pjs,#deck,#pdetail,.links > li){animation:grow linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
-  }
-}
-@keyframes title{from{clip-path:inset(0 0 100% 0);translate:0 .55em}to{clip-path:inset(-20% -10% -20% -10%);translate:0 0}}
-@keyframes grow{from{scale:.94;translate:0 28px}to{scale:1;translate:0 0}}
 .detail.swap .grp li{animation:rise .3s var(--ease) backwards;animation-delay:.04s}
 .detail.swap .grp li:nth-child(2){animation-delay:.07s}
 .detail.swap .grp li:nth-child(3){animation-delay:.1s}
@@ -2489,6 +2479,41 @@ html.lock{overflow:hidden}
     // los anillos se dibujan cada vez que vuelven a la pantalla
     if (calm) lv.classList.add('vis');
     else new IntersectionObserver(es => lv.classList.toggle('vis', es[0].isIntersecting), {threshold: .25}).observe(lv);
+
+    // entradas ligadas al scroll, calculadas aquí para que se vean igual en todos los navegadores:
+    // avanzan con el dedo, sin esperas ni contenido oculto
+    if (!calm) {
+      const clamp = v => Math.max(0, Math.min(1, v));
+      const BLOCKS = '.about .photo, .about .dlg, .facts, #detail, #edu > li, #skills .hub, #pjs, #deck, #pdetail, .links > li';
+      const shift = new WeakMap();   // desplazamiento aplicado, para medir la posición sin él
+      let queued = false;
+      const paint = () => {
+        queued = false;
+        const vh = innerHeight;
+        const measure = (sel, fn) => document.querySelectorAll(sel).forEach(el => {
+          const r = el.getBoundingClientRect();
+          if (r.height) fn(el, r.top - (shift.get(el) || 0), r.height);
+        });
+        measure('.slide:not(#inicio) h2', (el, top, h) => {
+          const p = clamp((vh - top - h * .1) / (vh * .22)), y = (1 - p) * h * .55;
+          shift.set(el, y);
+          el.style.translate = p < 1 ? `0 ${y}px` : '';
+          el.style.clipPath = p < 1 ? `inset(-20% -10% ${100 - p * 120}% -10%)` : '';
+        });
+        measure(BLOCKS, (el, top, h) => {
+          const p = clamp((vh - top) / Math.min(h, vh * .6)), y = (1 - p) * 28;
+          shift.set(el, y);
+          el.style.translate = p < 1 ? `0 ${y}px` : '';
+          el.style.scale = p < 1 ? String(.94 + .06 * p) : '';
+        });
+      };
+      const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+      addEventListener('scroll', ask, {passive: true});
+      addEventListener('resize', ask);
+      document.addEventListener('click', () => setTimeout(ask, 60));   // pestañas e idioma redibujan contenido
+      document.fonts?.ready.then(ask);
+      ask();
+    }
   }
 
 
