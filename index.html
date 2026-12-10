@@ -2471,7 +2471,19 @@ html.lock{overflow:hidden}
   window.addEventListener('hashchange', () => { const k = ids.indexOf(location.hash.slice(1)); if (k >= 0) go(k); });
   window.addEventListener('resize', placeInd);
   document.fonts?.ready.then(placeInd);
-  go(Math.max(0, ids.indexOf(location.hash.slice(1))), {force: true});
+  // al refrescar se vuelve al punto exacto en el que se estaba; el #sección de la URL solo manda al llegar desde un enlace
+  history.scrollRestoration = 'manual';
+  addEventListener('pagehide', () => { try { sessionStorage.setItem('y', scrollY); } catch {} });
+  let savedY = null;
+  try { if (performance.getEntriesByType('navigation')[0]?.type !== 'navigate') savedY = sessionStorage.getItem('y'); } catch {}
+  const first = Math.max(0, ids.indexOf(location.hash.slice(1)));
+  if (savedY === null) go(first, {force: true});
+  else {
+    go(first, {force: true, silent: true});
+    const back = () => { scrollTo({top: +savedY, behavior: 'instant'}); syncCur(); };
+    back();
+    addEventListener('load', back, {once: true});   // las imágenes pueden cambiar el alto
+  }
 
   /* ---- entradas al desplazar ---- */
   {
