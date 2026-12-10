@@ -1147,6 +1147,9 @@ dl div:nth-child(2),dl div:nth-child(3){border-inline-start:0;border-top:0}
 .foot-mk svg,.sheet-mk svg{display:block;width:100%;height:100%}
 .foot .foot-mk{display:block;width:28px;height:28px}
 .sheet-mk{margin-inline-start:auto}
+/* menú móvil abierto: sin scroll detrás ni arrastre desde el propio menú */
+html.lock{overflow:hidden}
+.sheet{overscroll-behavior:contain}
 </style>
 </head>
 <body>
@@ -2448,6 +2451,8 @@ dl div:nth-child(2),dl div:nth-child(3){border-inline-start:0;border-top:0}
   let closing = 0;
   function menu(open) {
     mb.setAttribute('aria-expanded', String(open));
+    // con el menú abierto la página de detrás no se desplaza
+    document.documentElement.classList.toggle('lock', open);
     $('stage').inert = open;
     clearTimeout(closing);
     if (open) {
