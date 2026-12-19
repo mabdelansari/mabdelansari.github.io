@@ -484,7 +484,6 @@ dl .lg{grid-column:1 / -1;border-top:1px solid var(--line)}
 .job[aria-pressed=true]{background:none;box-shadow:inset 0 -2px 0 var(--accent)}
 .job:not([aria-pressed=true]) .logo{opacity:.6;filter:grayscale(1);transition:opacity .25s,filter .25s}
 .job:hover .logo{opacity:1;filter:none}
-.detail{overflow:hidden}
 .detail .xh{padding:clamp(16px,2.6vh,24px) clamp(18px,2vw,28px);border-bottom:1px solid var(--line)}
 .groups{gap:0;margin-top:0}
 .grp{background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0;padding:clamp(14px,2.4vh,22px) clamp(18px,2vw,28px)}
@@ -551,7 +550,7 @@ dl div:not(.lg) dd{margin-top:4px;text-wrap:balance;font-size:clamp(20px,min(1.7
 .sg h3{font-size:clamp(17px,1.45vw,20px);font-stretch:85%;letter-spacing:-.01em}
 .grp,.sg{position:relative;isolation:isolate}
 .grp::before,.sg::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s;
-  background:radial-gradient(280px circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--accent) 13%,transparent),transparent 72%)}
+  background:radial-gradient(280px circle at calc(var(--x,50%) + var(--ox,0px)) calc(var(--y,50%) + var(--oy,0px)),color-mix(in srgb,var(--accent) 13%,transparent),transparent 72%)}
 
 /* ---------- experiencia: línea de tiempo ----------
    A la izquierda, el recorrido de arriba (hoy) abajo (2019): los empleos se eligen y la formación cierra el camino.
@@ -638,9 +637,14 @@ a.tj.ms:is(:hover,:focus-visible) .tt .ui{color:var(--accent);transform:translat
 .xpw .grp ul{font-size:14px;line-height:1.45}
 .xpw .grp li+li{margin-top:4px}
 .xpw .detail .xh{border-bottom:0}
+/* huecos iguales en filas y columnas, con sitio para la luz (sobresale 10 px en vertical y 14 en horizontal) */
 .xpw .groups{gap:clamp(16px,2.6vh,26px) clamp(24px,3vw,48px);margin:clamp(6px,1.4vh,14px) 0 0}
+@media (min-width:821px){
+  .xpw .groups{gap:clamp(36px,4.6vh,44px) clamp(44px,3.4vw,56px);margin-top:clamp(16px,2.4vh,24px)}
+}
 .xpw .grp,.xpw .grp+.grp,.xpw .groups[data-n="3"] .grp{border:0;padding:0}
-.xpw .grp::before{inset:-10px -14px;border-radius:14px}
+/* la luz sobresale 14/10 px de la celda: --ox/--oy compensan ese margen para que el foco quede bajo el cursor */
+.xpw .grp::before{inset:-10px -14px;border-radius:14px;--ox:14px;--oy:10px}
 
 /* ---------- habilidades: mapa alrededor del stack principal ----------
    Una columna vertebral violeta en el centro con el stack principal en un orbe; cada grupo se une a ella con un trazo. */
