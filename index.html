@@ -622,7 +622,8 @@ dl div:not(.lg) dd{margin-top:4px;text-wrap:balance;font-size:clamp(20px,min(1.7
 .tj.ms:hover strong{color:var(--ink)}
 a.tj.ms{text-decoration:none;cursor:pointer}
 a.tj.ms:is(:hover,:focus-visible) strong,a.tj.ms:is(:hover,:focus-visible) .co{color:var(--accent)}
-a.tj.ms:is(:hover,:focus-visible) .dot{border-color:var(--accent)}
+/* bolita: reacciona en todos los hitos (con o sin enlace); .tj.ms .dot pisaba a .tj:hover .dot */
+.tl.learn .tj.ms:is(:hover,:focus-visible) .dot{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
 .tl.learn .tt{display:flex;align-items:center;gap:6px;min-width:0}
 .tl.learn .tt strong{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tl.learn .tt .ui{flex:none;width:12px;height:12px;color:var(--muted);transition:color .2s,transform .2s var(--ease)}
@@ -641,6 +642,10 @@ a.tj.ms:is(:hover,:focus-visible) .tt .ui{color:var(--accent);transform:translat
 .xpw .groups{gap:clamp(16px,2.6vh,26px) clamp(24px,3vw,48px);margin:clamp(6px,1.4vh,14px) 0 0}
 @media (min-width:821px){
   .xpw .groups{gap:clamp(36px,4.6vh,44px) clamp(44px,3.4vw,56px);margin-top:clamp(16px,2.4vh,24px)}
+}
+/* móvil: una columna; hueco fijo (no depende del alto de la ventana) para que cada bloque se lea aparte */
+@media (max-width:820px){
+  .xpw .groups{row-gap:32px;margin-top:20px}
 }
 .xpw .grp,.xpw .grp+.grp,.xpw .groups[data-n="3"] .grp{border:0;padding:0}
 /* la luz sobresale 14/10 px de la celda: --ox/--oy compensan ese margen para que el foco quede bajo el cursor */
@@ -868,7 +873,9 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
 }
 
 /* ---------- móvil ---------- */
-@media (max-width:820px){
+/* cabecera compacta hasta 1000 px: por encima de 820 el contenido ya es de escritorio, pero las siete pestañas
+   no caben junto al monograma y las acciones (un móvil en horizontal o una tableta estrecha) */
+@media (max-width:1000px){
   /* navegación móvil: cabecera de una fila (monograma, sección actual y menú) con una línea de progreso;
      el menú abre a pantalla completa con las secciones en grande, el idioma, el tema y Contactar */
   .top{grid-template-columns:auto minmax(0,1fr) auto;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top))}
@@ -893,6 +900,17 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   .sn[aria-current=true]{color:var(--accent)}
   .sn[aria-current=true] .ui{width:26px;margin-inline-end:12px}
   .sheet-f{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  [dir=rtl] .top::after{left:auto;right:0}
+}
+/* pestañas más juntas mientras caben en una fila (1001–1180 px) */
+@media (min-width:1001px) and (max-width:1180px){
+  .tab{padding:0 12px;font-size:14px}
+}
+/* hasta 1279 px el nombre y el cargo no caben junto a las pestañas y se partían en dos líneas: solo el monograma */
+@media (max-width:1279px){
+  .brand > span:last-child{display:none}
+}
+@media (max-width:820px){
 
   /* ficha de una tecnología: flota sobre el contenido para que se vea al pulsar cualquier tecnología */
   .skfoot:has(.skinfo:not([hidden])){position:sticky;bottom:10px;z-index:3}
@@ -1001,8 +1019,11 @@ html,body{height:auto;overflow:visible}
   .slide{display:flex;flex-direction:column;min-height:calc(100vh - var(--hh));min-height:calc(100svh - var(--hh))}
   .wrap{flex:1;width:100%}
 }
-@media (max-width:820px){
+@media (max-width:1000px){
   .app{--hh:64px}
+  .sheet:not([hidden]){position:fixed;z-index:4}
+}
+@media (max-width:820px){
   .wrap{min-height:0;padding-block:44px 52px}
   #inicio{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);display:flex;flex-direction:column}
   #inicio .wrap{flex:1;align-content:center}
@@ -1012,7 +1033,6 @@ html,body{height:auto;overflow:visible}
   #jobs .tj > .logo{width:40px;height:40px;border-radius:10px}
   #jobs .tj{column-gap:10px;padding-inline:10px}
   #detail{margin-top:2px}
-  .sheet:not([hidden]){position:fixed;z-index:4}
 }
 
 /* inicio en móvil */
@@ -1120,7 +1140,6 @@ dl div:nth-child(2),dl div:nth-child(3){border-inline-start:0;border-top:0}
 @media (max-width:820px){
   [dir=rtl] .fmenu{left:auto;right:0}
   [dir=rtl] .skinfo .x{right:auto;left:8px}
-  [dir=rtl] .top::after{left:auto;right:0}
   [dir=rtl] .skmore .ui{rotate:90deg}
   [dir=rtl] .sktabs:not(.ahead) + .skmore .ui{rotate:-90deg}
   [dir=rtl] .sktabs.ahead + .skmore .ui{animation-name:nudge-rtl}
@@ -2464,7 +2483,7 @@ html.lock{overflow:hidden}
   mb.addEventListener('click', () => menu(mb.getAttribute('aria-expanded') !== 'true'));
   sheet.addEventListener('click', e => { if (e.target.closest('.sn, .btn')) menu(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && mb.getAttribute('aria-expanded') === 'true') { menu(false); mb.focus(); } });
-  matchMedia('(min-width:821px)').addEventListener('change', e => { if (e.matches) menu(false); });
+  matchMedia('(min-width:1001px)').addEventListener('change', e => { if (e.matches) menu(false); });
 
   // móvil: la sección actual es la que ocupa el centro de la pantalla al hacer scroll
   const seen = new IntersectionObserver(() => { if (!navTo) syncCur(); },
