@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mostafa Abdel-illah El Ansari · Backend Developer .NET</title>
 <meta name="description" content="Backend Developer .NET en Barcelona. APIs REST y microservicios con C#, ASP.NET Core y Microsoft Azure.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Mostafa Abdel-illah El Ansari">
 <meta name="theme-color" content="#EDF1F5">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -103,8 +105,9 @@ h1,h2{font-weight:600;font-stretch:80%;letter-spacing:-.03em;line-height:.98}
 .tabs{position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:var(--glass-shadow)}
 .tab{position:relative;z-index:1;flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:999px;text-decoration:none;font-size:14.5px;font-weight:500;color:var(--muted);white-space:nowrap;transition:color .25s}
 .tab:hover{color:var(--ink)}
-.tab[aria-current=true]{color:var(--on-accent)}
-.ind{position:absolute;z-index:0;top:4px;left:0;height:36px;border-radius:999px;background:var(--accent);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 6px 18px -6px var(--accent);transition:transform .5s var(--ease),width .5s var(--ease)}
+.tab[aria-current=true]{color:var(--ink)}
+.ind{position:absolute;z-index:0;top:4px;left:0;height:36px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 13%,transparent);transition:transform .5s var(--ease),width .5s var(--ease)}
+.ind::after{content:"";position:absolute;left:50%;bottom:4px;width:14px;height:2px;margin-left:-7px;border-radius:2px;background:var(--accent)}
 .actions{display:flex;align-items:center;gap:10px;justify-self:end}
 /* selector de idioma: tres botones en una píldora de filete; el activo, en tinta */
 /* selector de idioma: desplegable con icono de mundo, el idioma actual y una flecha */
@@ -125,11 +128,12 @@ h1,h2{font-weight:600;font-stretch:80%;letter-spacing:-.03em;line-height:.98}
 .icon:hover{border-color:var(--muted);background:var(--glass-hi)}
 .icon svg{width:18px;height:18px}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;
   border:1px solid transparent;background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:var(--glass-shadow);transition:border-color .2s,background .2s,transform .2s}
 .btn:hover{border-color:var(--muted);background:var(--glass-hi)}
-.btn.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 24px -10px var(--accent)}
-.btn.main:hover{background:color-mix(in srgb,var(--accent) 86%,var(--ink))}
+.btn.main{background:var(--ink);border-color:var(--ink);color:var(--bg);box-shadow:0 1px 2px rgba(0,0,0,.18),0 10px 24px -14px rgba(0,0,0,.55)}
+.btn.main:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent);transform:translateY(-1px)}
+.btn.main:active{transform:none}
 .btn.sm{min-height:44px;padding:0 18px;font-size:14.5px}
 
 /* ---------- escenario ---------- */
@@ -437,11 +441,11 @@ details.also{margin-top:clamp(10px,2vh,20px)}
 .pills .pb{all:unset;display:inline-flex;align-items:center;gap:7px;padding:3px 10px;border-radius:999px;cursor:pointer}
 .pills .pb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .pills li:has(.pb:hover){border-color:var(--accent)}
-.pills li.sel,.skg[data-f] .pills li.sel{opacity:1;background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pills li.sel,.skg[data-f] .pills li.sel{opacity:1;background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
 /* pie de Habilidades: «también he trabajado con» o la ficha de la tecnología elegida */
 /* barra de categorías: solo en móvil */
 .skbar{display:none}
-.skfoot{margin-top:clamp(14px,2.6vh,28px);min-height:44px;display:grid;align-items:center}
+.skfoot{margin-top:clamp(14px,2.6vh,28px);min-height:44px;display:grid;align-items:center;scroll-margin:calc(var(--hh,72px) + 12px) 0 16px}
 .skfoot details.also{margin:0}
 .hint-sk{color:var(--muted);display:block;margin-top:6px}
 .skinfo[hidden]{display:none}
@@ -507,7 +511,7 @@ dl .lg{grid-column:1 / -1;border-top:1px solid var(--line)}
 .flt-l{font-size:13px;color:var(--muted);margin-inline-end:6px}
 .fb{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);font:500 14px var(--font);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
 .fb:hover{color:var(--ink);border-color:var(--muted)}
-.fb[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.fb[aria-pressed=true]{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 55%,transparent);color:var(--ink)}
 /* filtro: etiqueta y, a continuación, un selector con icono de filtro que despliega las opciones */
 .flt{flex-wrap:nowrap;gap:10px}
 .flt-l{margin-inline-end:0;white-space:nowrap}
@@ -655,7 +659,18 @@ a.tj.ms:is(:hover,:focus-visible) .tt .ui{color:var(--accent);transform:translat
    Una columna vertebral violeta en el centro con el stack principal en un orbe; cada grupo se une a ella con un trazo. */
 #skills{overflow:visible;--hw:clamp(230px,18vw,256px);--g:clamp(28px,3.4vw,56px);position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--hw) minmax(0,1fr);gap:0 var(--g);align-items:center;margin-inline:0}
 #skills::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(transparent,var(--accent) 22% 78%,transparent);opacity:.45}
-.skcol{display:grid;gap:clamp(14px,2.6vh,26px)}
+/* más aire entre grupos de tecnologías: cada grupo se lee como un bloque aparte */
+.skcol{display:grid;gap:var(--rg,clamp(56px,7.4vh,80px))}
+/* escritorio: filas de la misma altura (--row) y columnas desplazadas (--mt) para que las líneas lleguen al eje
+   a intervalos iguales, con la derecha siempre igual de desfasada y el conjunto centrado con el orbe (layoutMap) */
+@media (min-width:821px){
+  #skills{align-items:start}
+  #skills .skcol{grid-auto-rows:var(--row,auto);margin-top:var(--mt,0px)}
+  #skills .hub{margin-top:var(--mt,0px)}
+  /* «Mi stack principal» sobre el eje, en el tramo bajo la última línea (--ky lo calcula layoutMap) */
+  .hub .k{margin-top:52px}
+  .hub .k:where([style*="--ky"]){position:absolute;top:var(--ky);left:50%;translate:-50% -50%;margin:0;white-space:nowrap}
+}
 #skills .sg{padding:0;border:0;background:none;overflow:visible}
 #skills .sg::before{display:none}
 #skills .sg::after{content:"";position:absolute;top:14px;width:calc(var(--g) + var(--hw) / 2);height:1px;background:var(--line);transition:background .3s}
@@ -664,7 +679,17 @@ a.tj.ms:is(:hover,:focus-visible) .tt .ui{color:var(--accent);transform:translat
 .skcol.l .sg header{justify-content:flex-end;text-align:end}
 .skcol.l .sg .pills{justify-content:flex-end}
 .skcol.l .sg header .ui{order:2}
-#skills .sg:hover::after{background:var(--accent)}
+#skills .sg:hover::after,#skills .sg:has(:focus-visible)::after{background:var(--accent)}
+/* al pasar sobre un grupo se ilumina todo el camino: la línea horizontal y el tramo del eje hasta el orbe.
+   --tt y --th (arranque y largo del tramo, respecto al grupo) los calcula layoutMap */
+@media (min-width:821px){
+  #skills .sg::before{display:block;content:"";position:absolute;top:var(--tt,0);height:var(--th,0);width:1px;background:var(--accent);opacity:0;pointer-events:none;transition:opacity .3s}
+  .skcol.l .sg::before{left:calc(100% + var(--g) + var(--hw) / 2);right:auto}
+  .skcol.r .sg::before{left:auto;right:calc(100% + var(--g) + var(--hw) / 2 - 1px)}
+  [dir=rtl] .skcol.l .sg::before{left:auto;right:calc(100% + var(--g) + var(--hw) / 2 - 1px)}
+  [dir=rtl] .skcol.r .sg::before{right:auto;left:calc(100% + var(--g) + var(--hw) / 2)}
+  #skills .sg:hover::before,#skills .sg:has(:focus-visible)::before{opacity:1}
+}
 .hub{position:relative;z-index:1;display:grid;justify-items:center;align-content:center;padding-block:20px 0}
 /* orbe: una esfera violeta con brillo en el centro; alrededor, la órbita (una pista fina con una estela que gira)
    y las seis tecnologías base sobre ella */
@@ -824,7 +849,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   .creds::before{top:calc(28px + 26px)}
   .facts{margin-top:14px}
   .tj.ms{padding-block:5px}
-  .skcol{gap:12px}
+  .skcol{gap:var(--rg,44px)}
   .skfoot{margin-top:10px}
   .pjn{margin-top:12px}
   .pn{padding-block:8px}
@@ -912,8 +937,7 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
 }
 @media (max-width:820px){
 
-  /* ficha de una tecnología: flota sobre el contenido para que se vea al pulsar cualquier tecnología */
-  .skfoot:has(.skinfo:not([hidden])){position:sticky;bottom:10px;z-index:3}
+  /* ficha de una tecnología: se abre en el sitio de «También he trabajado con» (no flota); si queda fuera de pantalla, showSkill la trae a la vista */
   .skinfo{padding:12px 44px 12px 14px;border-radius:16px;background:var(--glass-hi);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow)}
   .skinfo p{font-size:14px}
   .skinfo .x{top:8px;right:8px}
@@ -955,17 +979,17 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   #habilidades .xsh,#skills{display:contents}
   #habilidades .xsh h2{order:1;margin-bottom:0}
   #skills .hub{order:2;padding-block:clamp(32px,8.5vw,40px) 28px}
-  #habilidades .flt{order:3;margin:6px 0 4px}
+  #habilidades .flt{order:3;margin:6px 0 16px}
   /* selector segmentado dentro de los márgenes: pastilla que se desliza hasta la categoría elegida y bordes difuminados si queda más por ver */
-  #skills .skbar{order:4;display:flex;align-items:stretch;min-width:0;margin:0 0 14px;padding:3px;border:1px solid var(--line);border-radius:14px}
+  #skills .skbar{order:4;display:flex;align-items:stretch;min-width:0;margin:0 0 22px;padding:3px;border:1px solid var(--line);border-radius:14px}
   .sktabs{--fl:0px;--fr:0px;flex:1;min-width:0;position:relative;display:flex;gap:2px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:11px;
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent)}
   .sktabs::-webkit-scrollbar{display:none}
   .sktabs.more-l{--fl:36px}
   .sktabs.more-r{--fr:36px}
-  .skind{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:11px;background:var(--accent);transition:transform .45s var(--ease),width .45s var(--ease)}
+  .skind{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:11px;background:var(--accent-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 55%,transparent);transition:transform .45s var(--ease),width .45s var(--ease)}
   .skt{position:relative;z-index:1;flex:1 0 auto;min-height:44px;padding:0 14px;border:0;border-radius:11px;background:none;color:var(--muted);font:600 14.5px var(--font);font-stretch:90%;white-space:nowrap;cursor:pointer;transition:color .3s}
-  .skt[aria-pressed=true]{color:var(--on-accent)}
+  .skt[aria-pressed=true]{color:var(--ink)}
   /* flecha fija a la derecha: avisa de que hay más categorías; al final apunta atrás y vuelve al principio */
   .skmore{flex:none;display:grid;place-items:center;width:44px;margin-inline-start:3px;padding:0;border:0;border-inline-start:1px solid var(--line);background:none;color:var(--accent);cursor:pointer}
   .skmore[hidden]{display:none}
@@ -978,7 +1002,8 @@ a.md:is(:hover,:focus-visible) strong,a.md:is(:hover,:focus-visible) span{color:
   #skills .sg.on{display:block;animation:rise .45s var(--ease) both}
   #skills .sg > header{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   #habilidades .sr{order:6}
-  #habilidades .skfoot{order:7}
+  /* hueco fijo (no depende del alto de la ventana) entre las tecnologías y «También he trabajado con» */
+  #habilidades .skfoot{order:7;margin-top:36px}
   .lgd li{min-height:44px}
   /* tecnologías: objetivos táctiles más altos en móvil */
   .pills{gap:8px}
@@ -1805,6 +1830,7 @@ html.lock{overflow:hidden}
         <ul class="core">${core.map((i, k) => `<li style="--a:${k * 360 / core.length - 90}deg"><button class="pb" type="button" aria-pressed="false" data-t="${esc(i)}" title="${esc(i)}" aria-label="${esc(i)}">${ic(i)}</button></li>`).join('')}</ul></div><span class="k">${esc(L().core)}</span></div>
       <div class="skcol r">${[1, 4, 5].map(k => group(skills[k], k)).join('')}</div>`;
     watchTabs();
+    watchSkew();
   }
   // móvil: solo se ve la categoría elegida; las demás se eligen con las pestañas
   let skTab = 0, tabsRO = null;
@@ -1830,6 +1856,55 @@ html.lock{overflow:hidden}
     tabsRO = new ResizeObserver(placeTab);
     [bar, ...bar.querySelectorAll('.skt')].forEach(e => tabsRO.observe(e));
     bar.addEventListener('scroll', () => edgeTabs(bar), {passive: true});
+  }
+  // escritorio: los seis grupos se colocan en filas de la misma altura (la del grupo más alto), así sus líneas llegan
+  // al eje a intervalos iguales; la columna derecha va SKEW px más baja que la izquierda (el mismo desfase en las tres
+  // parejas) y el conjunto de líneas queda centrado con el orbe. La altura de los grupos cambia con el ancho y el
+  // idioma, así que se mide. offsetTop no incluye las transformaciones de la entrada al hacer scroll.
+  function layoutMap() {
+    const SKEW = 36, LINE = 14;   // LINE: altura de la línea dentro de cada grupo (top del ::after)
+    const sk = $('skills'), hub = sk.querySelector('.hub'), sys = sk.querySelector('.sys'), cols = [...sk.querySelectorAll('.skcol')];
+    if (!sys || cols.length !== 2) return;
+    const label = hub.querySelector('.k');
+    sk.style.removeProperty('--row');
+    sk.style.removeProperty('--rg');
+    [hub, ...cols].forEach(e => e.style.removeProperty('--mt'));
+    label?.style.removeProperty('--ky');
+    if (matchMedia('(max-width:820px)').matches) return;
+    const groups = [...sk.querySelectorAll('.sg')];
+    const row = Math.ceil(Math.max(...groups.map(g => g.offsetHeight)));
+    sk.style.setProperty('--row', row + 'px');
+    // todo en píxeles enteros: con posiciones fraccionarias algunas líneas de 1 px se pintan borrosas y parecen más gruesas
+    const gap = Math.round(parseFloat(getComputedStyle(cols[0]).rowGap));
+    sk.style.setProperty('--rg', gap + 'px');
+    const pitch = row + gap;
+    const mid = (cols[0].querySelectorAll('.sg').length - 1) / 2;
+    const cy = Math.round(sys.offsetTop + sys.offsetWidth / 2);      // centro del orbe, desde lo alto del hub
+    const top = {l: Math.round(cy - SKEW / 2 - mid * pitch - LINE), r: Math.round(cy + SKEW / 2 - mid * pitch - LINE)};
+    const k = Math.max(0, -Math.min(top.l, top.r));                  // si una columna sube por encima del hub, baja todo
+    hub.style.setProperty('--mt', k + 'px');
+    cols.forEach(c => c.style.setProperty('--mt', (top[c.classList.contains('l') ? 'l' : 'r'] + k) + 'px'));
+    // camino iluminado al pasar por un grupo: de su línea al centro del orbe, por el eje (tramo --tt/--th del ::before)
+    cols.forEach(c => {
+      const t = top[c.classList.contains('l') ? 'l' : 'r'];
+      c.querySelectorAll('.sg').forEach((g, i) => {
+        const dy = cy - (t + i * pitch + LINE);                      // >0: el orbe queda más abajo que la línea
+        g.style.setProperty('--tt', (LINE + Math.min(0, dy)) + 'px');
+        g.style.setProperty('--th', Math.abs(dy) + 'px');
+      });
+    });
+    // «Mi stack principal», sobre el eje: en el tramo entre la línea más baja (la del último grupo de la derecha) y
+    // el final de ese grupo, algo por encima de su centro para que debajo quede más eje. Medido desde lo alto del hub,
+    // que está k px más abajo, igual que las columnas.
+    const n = cols[0].querySelectorAll('.sg').length, lowLine = top.r + (n - 1) * pitch + LINE, end = top.r + (n - 1) * pitch + row;
+    label?.style.setProperty('--ky', Math.round((lowLine + end) / 2 - 14) + 'px');
+  }
+  // se crea al primer uso: renderSkills() puede ejecutarse antes de llegar a esta línea.
+  // Se vigila el contenido de cada grupo (cabecera y pastillas), que no se estira con la fila.
+  function watchSkew() {
+    const ro = watchSkew.ro || (watchSkew.ro = new ResizeObserver(() => layoutMap()));
+    ro.disconnect();
+    [$('skills'), ...$('skills').querySelectorAll('.sg > header, .sg > .pills')].forEach(e => ro.observe(e));
   }
   $('skills').addEventListener('click', e => {
     if (e.target.closest('.skmore')) {
@@ -2064,6 +2139,9 @@ html.lock{overflow:hidden}
     const desc = (lang in XI ? DESC_X[t]?.[XI[lang]] : DESC[t]?.[LANGS.indexOf(lang)]) ?? '';
     info.innerHTML = `<p><strong>${ic(t)}${esc(tn(t))}</strong>${desc ? `<span class="desc">${esc(desc)}</span>` : ''}<span class="use">${esc(txt)}</span></p><div class="acts">${acts.join('')}<button class="x" type="button" aria-label="${esc(d.close)}"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`;
     info.hidden = false; also.hidden = true;
+    // la ficha ocupa el lugar de «También he trabajado con»; si ese sitio queda fuera de la pantalla, se desplaza lo justo para verla
+    const r = info.getBoundingClientRect(), hh = parseFloat(getComputedStyle(info.parentElement).scrollMarginTop) || 0;
+    if (r.bottom > innerHeight - 16 || r.top < hh) info.parentElement.scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   }
   $('skills').addEventListener('click', e => { const b = e.target.closest('.pb'); if (b) showSkill(b.dataset.t); });
   $('skinfo').addEventListener('click', e => { if (e.target.closest('.x')) showSkill(skSel); });
